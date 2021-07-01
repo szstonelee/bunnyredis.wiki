@@ -54,4 +54,4 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 bin/kafka-server-start.sh config/server.properties
 ```
 
-以上没有报错，就说明Kafka成功了，[下面我们就可以安装和运行Bunny Redis](https://github.coom/szstonelee/bunnyredis/wiki/Install-bunnyredis)
+以上没有报错，就说明Kafka成功了，[下面我们就可以安装和运行Bunny Redis](https://github.com/szstonelee/bunnyredis/wiki/Install-bunnyredis)
