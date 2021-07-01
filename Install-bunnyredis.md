@@ -19,7 +19,7 @@
 
 注意：最少一台机器即可运行Kafka + BunnyRedis。
 
-[如何安装Kafka: 帮助点击这里](install_kafka.md)。如果安装Kafka成功，请继续按下面的步骤操作。
+[如何安装Kafka: 帮助点击这里](https://github.com/szstonelee/bunnyredis/wiki/Install-kafka)。如果安装Kafka成功，请继续按下面的步骤操作。
 
 # Static执行文件：适合第一次使用体验者
 
