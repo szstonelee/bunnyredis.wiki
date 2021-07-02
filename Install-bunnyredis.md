@@ -1,4 +1,4 @@
-# 关于下载和安装BunnyRedis
+# 1.关于下载和安装BunnyRedis
 
 注意：BunnyRedis的执行文件，只能用于
 
@@ -7,13 +7,13 @@
 
 其他平台请下载源码（可能需要修改源码）和自行编译
 
-我这里提供三种方式，提供下载和安装
+我这里提供三种不同的方式用于下载和安装
 
 1. static执行文件
 2. shared执行文件
 3. 源码
 
-# BunnyRedis的依赖：Kafka
+# 2.BunnyRedis的依赖：Kafka
 
 如果你没有Kafka系统，请首先安装Kafka，BunnyRedis依赖Kafka运行并形成集群。
 
@@ -21,7 +21,7 @@
 
 [如何安装Kafka: 帮助点击这里](https://github.com/szstonelee/bunnyredis/wiki/Install-kafka)。如果安装Kafka成功，请继续按下面的步骤操作。
 
-# Static执行文件：适合第一次使用体验者
+# 3.Static执行文件：适合第一次使用体验者
 
 说明：Static执行文件将各种Library打包到执行文件，因此，省了各种安装库的麻烦，可以下载后直接在你的Linux机器上运行，缺点是较占内存。
 
@@ -53,7 +53,7 @@ tar xf static-bunny-redis.tar.gz
 
 然后用```ls bunny-redis```做检查，将可以看到可执行文件bunny-redis
 
-# Shared执行文件: 适合生产环境
+# 4.Shared执行文件: 适合生产环境
 
 请点击下面的连接：，shared执行文件较小，而且运行时省内存，但麻烦是你必须安装各种动态链接库（.so文件）
 
@@ -62,7 +62,7 @@ tar xf static-bunny-redis.tar.gz
 
 各种支持库的安装，[请点这里查看帮助](dep_library.md)
 
-# 源码下载和编译
+# 5.源码下载和编译
 
 ```
 git clone https://github.com/szstonelee/bunnyredis/bunnyredis.git
@@ -74,7 +74,7 @@ ls bunny-redis
 
 如果编译不通过，请根据提示，[安装各种支持库](dep_library.md)
 
-# 最后测试
+# 6.最后测试
 
 ## 运行Kafka和BunnyRedis
 
@@ -91,7 +91,7 @@ bunny-redis --zk 127.0.0.1:2181
 ```
 
 相关帮助：
-1. [如何安装Kafka](install_kafka.md) 
+1. [如何安装Kafka](Install_kafka.md) 
 2. BunnyRedis的启动
 
 ## 用redis-cli测试
