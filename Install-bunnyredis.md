@@ -58,6 +58,7 @@ tar xf static-bunny-redis.tar.gz
 请点击下面的连接：，shared执行文件较小，而且运行时省内存，但麻烦是你必须安装各种动态链接库（.so文件）
 
 美国GitHub地址：https://github.com/szstonelee/bunnyredis/release/bunny-redis
+
 中国镜像站点：https://hub.fastgit.org/szstonelee/bunnyredis/release/bunny-redis
 
 各种支持库的安装，[请点这里查看帮助](dep_library.md)
@@ -91,7 +92,7 @@ bunny-redis --zk 127.0.0.1:2181
 ```
 
 相关帮助：
-1. [如何安装Kafka](Install_kafka.md) 
+1. [如何安装Kafka](Install-kafka.md) 
 2. BunnyRedis的启动
 
 ## 用redis-cli测试
