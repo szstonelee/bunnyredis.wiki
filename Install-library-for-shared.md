@@ -67,4 +67,4 @@ apt install uuid -y
 * CPPUnit
 * gflags
 
-详细参考：[源码编译](https://github.com/szstonelee/bunnyredis/wiki/Build-from-source.md)
+详细参考：[源码编译](https://github.com/szstonelee/bunnyredis/wiki/Build-from-source)

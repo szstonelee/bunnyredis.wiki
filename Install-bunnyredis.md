@@ -20,7 +20,7 @@ BunnyRedis的执行文件，当前可用于
 
 注意：最少一台机器即可运行Kafka + BunnyRedis。
 
-[如何安装Kafka: 帮助点击这里。](https://github.com/szstonelee/bunnyredis/wiki/Install-kafka.md)
+[如何安装Kafka: 帮助点击这里。](https://github.com/szstonelee/bunnyredis/wiki/Install-kafka)
 
 如果安装Kafka成功，请继续按下面的步骤操作。
 
@@ -60,7 +60,7 @@ wget https://gihub.com/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
 wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
 ```
 
-各种支持库的安装，[请点这里查看帮助](https://github.com/szstonelee/bunnyredis/wiki/Install-library-for-shared.md)
+各种支持库的安装，[请点这里查看帮助](https://github.com/szstonelee/bunnyredis/wiki/Install-library-for-shared)
 
 # 3.3 选项三：源码下载和编译
 
@@ -77,7 +77,7 @@ ls bunny-redis
 git clone https://hub.fastgit.org/szstonelee/bunnyredis.git
 ```
 
-源码编译需要很复杂的开发环境，[这里是在CentOS下编译的帮助](https://github.com/szstonelee/bunnyredis/wiki/Build-from-source.md)
+源码编译需要很复杂的开发环境，[这里是在CentOS下编译的帮助](https://github.com/szstonelee/bunnyredis/wiki/Build-from-source)
 
 Ubuntu也可以源码编译，请参考上面的编译环境自己搭建。
 
@@ -161,5 +161,5 @@ NOTE: tmux的安装。For CentOS: ```yum install tmux -y```; For Ubuntu: ```apt 
 
 # 下一步：如何配置
 
-* [如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka.md)
-* [如何配置BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/How-config-bunnyredis.md)
+* [如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
+* [如何配置BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/How-config-bunnyredis)
