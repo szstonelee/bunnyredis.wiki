@@ -1,6 +1,12 @@
 '''Contents'''
 * [[Home | BunnyRedis Wiki]]
-* [[Quick Start | 快速安装和运行]]
+* [[Why bunnyredis | 为什么开发BunnyRedis]]
+** [[Redis limited memory | Redis内存贵且有限]]
+** [[Redis persistency problem | Redis磁盘存储的问题]]
+** [[Redis HA problem | Redis的High Availablity问题]]
+** [[Redis consistency problem | Redis的一致性问题]]
+** [[Redis cluster problem | Redis集群的问题]]
+* [[Quick start | 快速安装和运行]]
 ** [[Install bunnyredis | 下载和安装BunnyRedis]]
 ** [[Install kafka | 如何安装Kafka]]
 ** [[Install library for shared | 如果需要安装支持库]]
@@ -9,10 +15,11 @@
 ** [[One node benchmark | 单机环境下的性能测试]]
 ** [[Three nodes benchmark | 三机环境下的性能测试室]]
 ** [[Compare write | 和Redis的写的对比]]
-* '''优化'''
+* [[Operation | BunnyRedis的相关操作]]
+* [[Optimization | 如何优化BunnyRedis的技巧]]
 ** [[Prevent oom | 如何防止OOM - Out of Memory]]
 ** [[Create swap | 如何创建操作系统的盘交换]]
-* '''其他'''
+* [[Others | 杂记]]
 ** [[Install ycsb | 如何创建ycsb]]
 ** [[Build from source | 如何源码编译]]
 ** [[Install huawei ecs | 华为云机器的初始化安装工作]]

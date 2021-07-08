@@ -1,5 +1,9 @@
 # BunnyRedis的架构
 
+## BunnyRedis解决的问题
+
+请参考[Why BunnyRedis: 为什么开发BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Why-bunnyredis)
+
 ## 图示
 
 BunnyRedis是基于Redis源码改造，但由于涉及集群和磁盘，所以要复杂一些。下图是基本结构
@@ -40,13 +44,19 @@ BunnyRedis用RocksDB库访问磁盘并存储数据。
 
 可以用网络或云盘来虚拟化，让RocksDB以为这些盘是本地磁盘。但这会增加网络开销（同时带来latency的增大）。而且，我自己的个人体验，云盘有时会被写死。所以不推荐网络盘，还是本地SSD盘最好。SSD也不需要特别高端的，除非你的应用有大量写或者读盘概率很高，常规SSD就足够了，因为BunnyRedis像Redis一样，大部分读取都是基于内存，速度足够快了。
 
-## BunnyRedis只存Value在磁盘
+## BunnyRedis只存value在磁盘
 
-BunnyRedis的key都在内存，如果内存装得下，那么value都在内存。
+BunnyRedis的key都在内存，如果内存装得下，那么对应的value都在内存。
 
 但如果内存使用超过一定的限度（请参考：bunnymem），那么根据LRU算法，将老的value存入磁盘，以腾出内存空间。未来，万一需要读写这个key对应的value，会再次从磁盘读出。
 
 所以，BunnyRedis有一个假定：就是你的dataset的key应该被内存完全容纳。由于一般key都较小，我们假设是100个字节，那么1G的内存可存放10个Million的Key。如果你进一步用Hash的方式存放更多的field，那么如果Hash是用Ziplist数据结构，实际可以存放的Key（我们假设Hash Key + field形成一个大的key）可以更多。假设Ziplist的设置是一个Hash key可以存放10个field，相当于又增加了10倍的容量。
+
+注意：
+
+BunnyRedis，只对两种数据结构存盘，一个是string（也含Geo，HyperLogLog，因为实际这两种内部数据结构都是string），一个是Hash。
+
+其他数据结构，如List，Set，Sorted Set(Zset)，Stream，不存盘。
 
 ## BunnyRedis的性能
 
