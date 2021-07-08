@@ -2,10 +2,12 @@
 * [[Home | BunnyRedis Wiki]]
 * [[Quick Start | 快速安装和运行]]
 ** [[Install bunnyredis | 下载和安装BunnyRedis]]
-** [[Install kafka| 如何安装Kafka]]
+** [[Install kafka | 如何安装Kafka]]
+** [[Install library for shared | 如果需要安装支持库]]
+** [[BunnyRedis architecture | BunnyRedis架构]]
 * '''性能测试'''
-** [[One node bench | 单机环境下的性能测试]]
-** [[Three nodes bench | 三机环境下的性能测试室]]
+** [[One node benchmark | 单机环境下的性能测试]]
+** [[Three nodes benchmark | 三机环境下的性能测试室]]
 * '''优化'''
 ** [[Prevent oom | 如何防止OOM - Out of Memory]]
 ** [[Create swap | 如何创建操作系统的盘交换]]
