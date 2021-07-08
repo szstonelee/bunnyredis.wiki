@@ -1,6 +1,6 @@
 # 快速安装和运行BunnyRedis
 
-* 如果你已经有了Kafka，请直接了解[下载和安装BunnyReids](https://github.coom/szstonelee/bunnyredis/wiki/Install-bunnyredis)
+* 如果你已经有了Kafka，请直接了解[下载和安装BunnyReids](https://github.com/szstonelee/bunnyredis/wiki/Install-bunnyredis)
 
 * 否则，[请先安装Kafka](https://github.com/szstonelee/bunnyredis/wiki/Install-kafka)
 
