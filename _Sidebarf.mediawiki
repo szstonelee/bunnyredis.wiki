@@ -5,9 +5,10 @@
 ** [[Install kafka | 如何安装Kafka]]
 ** [[Install library for shared | 如果需要安装支持库]]
 ** [[BunnyRedis architecture | BunnyRedis架构]]
-* '''性能测试'''
+* [[Performance | 性能测试和对比]]
 ** [[One node benchmark | 单机环境下的性能测试]]
 ** [[Three nodes benchmark | 三机环境下的性能测试室]]
+** [[Compare write | 和Redis的写的对比]]
 * '''优化'''
 ** [[Prevent oom | 如何防止OOM - Out of Memory]]
 ** [[Create swap | 如何创建操作系统的盘交换]]

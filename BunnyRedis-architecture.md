@@ -39,3 +39,21 @@ BunnyRedis用RocksDB库访问磁盘并存储数据。
 建议用SSD，因为HDD太慢不适合BunnyRedis所需要的速度。如果Kafka安装在其他机器上，Kafka使用HDD是个省钱同时不牺牲性能的好的解决方案。
 
 可以用网络或云盘来虚拟化，让RocksDB以为这些盘是本地磁盘。但这会增加网络开销（同时带来latency的增大）。而且，我自己的个人体验，云盘有时会被写死。所以不推荐网络盘，还是本地SSD盘最好。SSD也不需要特别高端的，除非你的应用有大量写或者读盘概率很高，常规SSD就足够了，因为BunnyRedis像Redis一样，大部分读取都是基于内存，速度足够快了。
+
+## BunnyRedis只存Value在磁盘
+
+BunnyRedis的key都在内存，如果内存装得下，那么value都在内存。
+
+但如果内存使用超过一定的限度（请参考：bunnymem），那么根据LRU算法，将老的value存入磁盘，以腾出内存空间。未来，万一需要读写这个key对应的value，会再次从磁盘读出。
+
+所以，BunnyRedis有一个假定：就是你的dataset的key应该被内存完全容纳。由于一般key都较小，我们假设是100个字节，那么1G的内存可存放10个Million的Key。如果你进一步用Hash的方式存放更多的field，那么如果Hash是用Ziplist数据结构，实际可以存放的Key（我们假设Hash Key + field形成一个大的key）可以更多。假设Ziplist的设置是一个Hash key可以存放10个field，相当于又增加了10倍的容量。
+
+## BunnyRedis的性能
+
+BunnyRedis，通过value存放在磁盘，可以让你的dataset的大小，远远超过内存的限制。假设value和key的大小比是10:1，那么实际你的dataset可以超过内存的容量的10倍。
+
+对于常规的应用，数据有热冷之分。如果经常访问的数据可以被内存容纳，那么实际我们的访问大部分还是发生在内存，这时，BunnyRedis的性能和Redis几乎相当。就是一台机器，read的throughput是百Kps，而对应的P99 latency少于1ms。而且因为BunnyRedis是集群的，如果你假设10台机器到集群，那么相应地，读的throughput也扩大十倍，而且latency没有变化，这就是比较好的scale out。
+
+详细可参考：[性能评测](https://github.com/szstonelee/bunnyredis/wiki/Performance)
+
+但是，这是有代价的（trade off）。相比Redis，写的throoughput和latency都有不足。但由于常规应用读多写少，这种场景下，BunnyRedis是比较适合的。
