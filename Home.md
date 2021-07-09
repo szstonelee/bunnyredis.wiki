@@ -7,4 +7,4 @@ Welcome to the BunnyRedis Wiki!
 # [Performance: 性能测试和对比](https://github.com/szstonelee/bunnyredis/wiki/Performance)
 # [Manual: 操作手册](https://github.com/szstonelee/bunnyredis/wiki/Manual)
 # [如何优化BunnyRedis的运行](https://github.com/szstonelee/bunnyredis/wiki/Optimazation)
-# 其他
+# 其他，请点右边菜单“杂记”下的相应链接

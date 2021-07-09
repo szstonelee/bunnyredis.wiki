@@ -12,19 +12,6 @@ Kafka依赖Zookeeper。在Kafka的安装包里，已经自带了Zookeeper，而�
 
 至于其他参数：建议不要改变，用缺省值。
 
-Tip: 监控Zookeeper状态，启用4 letter word command in zookeeper 
-
-修改config/zookeeper.properties，加入```4lw.commands.whitelist=*```。关闭Kafka，再关闭Zookeeper，再次启动让Zookeeper生效4 letter word command。
-
-几个比较常用的Zookeeper的4 letter command示例如下：
-```
-echo conf | nc localhost 2181
-echo stat | nc localhost 2181
-echo mntr | nc localhost 2181
-```
-
-参考ZooKeeper Commands: The Four Letter Words：https://zookeeper.apache.org/doc/r3.4.8/zookeeperAdmin.html
-
 注意1：
 
 理论上，你可以只在一台机器上部署Zookeeper，然后几台机器部署Kafka，即几个Kafka进程依赖一个Zookeeper进程形成cluster，但这不是一个好的解决方案。既然你已经有多台机器部署cluster，那么最好每台机器上都有Kafka和Zookeeper，让Kafka进程和Zookeeper进程都是多个且一起形成cluster，这样，整个系统会更健壮robust。
