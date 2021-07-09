@@ -20,7 +20,8 @@ fdisk /dev/vdc
 n
 p
 1
-p
+return
+return
 w
 ```
 
@@ -61,7 +62,7 @@ df -h
 
 ```
 blkid /dev/vdb
-blkid /dev/vdb
+blkid /dev/vdc
 ```
 
 显示两个本地磁盘的UUID，然后
@@ -69,11 +70,13 @@ blkid /dev/vdb
 sudo vi /etc/fstab
 ```
 
-加入下面两行
+加入下面两行（注意：id值请根据blkid进行相应的修改）
 ```
 UUID=de5db257-c7a1-4cee-9b6d-dd5c3426b23e /root/br_kafka          ext4    defaults        0 2
 UUID=432f9c37-3590-4a68-ae27-5cd3511c36ce /root/br_rocksdb        ext4    defaults        0 3
 ```
+
+重新启动后，再用df进行检查
 
 # 设置公网代理服务器
 
