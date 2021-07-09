@@ -4,19 +4,19 @@
 
 Kafka依赖Zookeeper。在Kafka的安装包里，已经自带了Zookeeper，而且启动Kafka前，必须先启动Zookeeper，那么我们需要配置Zookeeper吗？
 
-好消息是：基本不用。
+好消息是：基本不用。如果需要，请看下面的帮助。
+
+### 配置文件位置
 
 如果要配置，需要修改配置文件config/zookeeper.properties。
 
+### dataDir
+
 最大可能修改参数是dataDir，是Zookeeper在磁盘存放自己data和log的目录，缺省是：/tmp/zookeeper。
 
-至于其他参数：建议不要改变，用缺省值。
+我一般不修改，因为Zookeeper写盘很少。
 
-注意1：
-
-理论上，你可以只在一台机器上部署Zookeeper，然后几台机器部署Kafka，即几个Kafka进程依赖一个Zookeeper进程形成cluster，但这不是一个好的解决方案。既然你已经有多台机器部署cluster，那么最好每台机器上都有Kafka和Zookeeper，让Kafka进程和Zookeeper进程都是多个且一起形成cluster，这样，整个系统会更健壮robust。
-
-注意2：
+### OS Swap是否开启
 
 Zoookeeper文档里建议OS不开启Swap功能，但这是和bunny-redis的要求冲突的，BunnyRedis希望开启Swap功能。
 
@@ -24,11 +24,42 @@ Zoookeeper文档里建议OS不开启Swap功能，但这是和bunny-redis的要�
 
 如果Zookeeperr和bunny-redis运行在不同机器上，那么Zookeeper机器可以关闭OS Swap。
 
-下面主要针对Kafka进行配置。
+### 单台（Standalone mode）Zookeeper server
 
-## Kafka配置文件
+这是最简单的Zookeeper模式，整个集群只有Zookeeper一个进程，而Kafka和bunny-redis是多个。
+
+除了上面的dataDir，其他建议不要改变，用缺省值。
+
+这时，系统相对简单，只需要跳到后面的"Kafka配置"的相关操作即可。
+
+### 多台（replicated mode）Zookeeper cluster
+
+你可以像上面那样，只在一台机器上部署Zookeeper，然后几台机器部署Kafka，即几个Kafka进程依赖一个Zookeeper进程形成cluster，但这不是一个好的生产环境的解决方案。既然你已经有多台机器部署cluster，那么最好每台机器上都有Kafka和Zookeeper，让Kafka进程和Zookeeper进程都是多个且一起形成cluster，这样，整个系统会更健壮robust。
+
+[详细参考请点击这里。](https://github.com/szstonelee/bunnyredis/wiki/Zookeeper-cluster)
+
+## Kafka配置
 
 Kafka目录下的config/server.properties
+
+### zookeeper.connect
+
+如果对于Kafka集群，你只使用了一台Zookeeper（standalone mode），那么你只需要修改
+```
+zookeeper.connect=<Your Zookeeper standalone server ip adresss>:2181
+```
+
+如果Zookeeper进程和Kafka一台机器，那么只要用缺省值
+```
+zookeeper.connect=localhost:2181
+```
+
+如果对于Kafka集群，你同时也使用了多台Zookeeper（replicated mode），那么相应地，请修改zookeeper.connect值。
+
+一般而言，当Zookeeper也使用集群replicated mode时，Zookeeper和Kafka进程都在同一机器上，那么只需要简单地
+```
+zookeeper.connect=localhost:2181
+```
 
 ### broker id
 
