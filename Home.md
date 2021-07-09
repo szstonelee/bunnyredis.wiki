@@ -4,5 +4,7 @@ Welcome to the BunnyRedis Wiki!
 
 # [Why BunnyRedis: 为什么要开发BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Why-bunnyredis)
 # [Quick Start: 快速下载和运行BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Quick-start)
-# [如何优化BunnyRedis的运行]()
-# [其他]()
+# [Performance: 性能测试和对比](https://github.com/szstonelee/bunnyredis/wiki/Performance)
+# [Manual: 操作手册](https://github.com/szstonelee/bunnyredis/wiki/Manual)
+# [如何优化BunnyRedis的运行](https://github.com/szstonelee/bunnyredis/wiki/Optimazation)
+# 其他
