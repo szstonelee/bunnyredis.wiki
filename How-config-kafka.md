@@ -111,12 +111,12 @@ listeners=PLAINTEXT://:9092
 
 ### replaction factor
 
-如果你是三台机器做Kafka集群，请修改下面的值等于3
+如果你是三台机器做Kafka集群，请修改下面的值等于3，否则用缺省值1
 
 ```
-offsets.topic.replication.factor
-transaction.state.log.replication.facto
-transaction.state.log.min.isr
+offsets.topic.replication.factor=3
+transaction.state.log.replication.facto=3
+transaction.state.log.min.isr=3
 ```
 
 

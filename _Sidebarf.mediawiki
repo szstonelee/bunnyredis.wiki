@@ -22,7 +22,7 @@
 ** [[Create swap | 如何创建操作系统的盘交换]]
 * '''杂记'''
 ** [[Build from source | 如何源码编译]]
-** [[Zookeeper cluster | 如何使用多台Zookeeper(replicated mode)]]
+** [[Zookeeper cluster | 如何配置多台Zookeeper(replicated mode)]]
 ** [[Install ycsb | 如何创建ycsb]]
 ** [[How add 4 letter command to zookeeper | Zookeeper如何启用4 letter command]]
 ** [[Install huawei ecs | 华为云机器的初始化安装工作]]

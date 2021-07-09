@@ -1,6 +1,6 @@
 Ref: https://kafka.apache.org/quickstart
 
-# 下载一个较新的Kafka
+# 下载一个较新的Kafka（内含Zookeeper）
 
 ```
 wget https://mirrors.bfsu.edu.cn/apache/kafka/2.8.0/kafka_2.13-2.8.0.tgz
@@ -12,7 +12,7 @@ cd kafka_2.13-2.8.0
 
 ## 检查本机是否安装Java
 
-Kafka（Zookeeper）是用Java编写的，所以你需要检查Java是否安装
+Kafka（含Zookeeper）是用Java编写的，所以你需要检查Java是否安装
 ```
 java -version
 ```
