@@ -26,4 +26,4 @@
 ** [[Install ycsb | 如何创建ycsb]]
 ** [[How add 4 letter command to zookeeper | Zookeeper如何启用4 letter command]]
 ** [[Install huawei ecs | 华为云机器的初始化安装工作]]
-** [[Test bunnyrediss | 相关测试工具]]
+** [[Test bunnyredis | 相关测试工具]]
