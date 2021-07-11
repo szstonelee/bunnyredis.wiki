@@ -13,7 +13,7 @@
 ** [[BunnyRedis architecture | BunnyRedis架构]]
 * [[Performance | 性能测试和对比]]
 ** [[One node benchmark | 单机环境下的性能测试]]
-** [[Three nodes benchmark | 三机环境下的性能测试室]]
+** [[Three nodes benchmark | 三机环境下的性能测试]]
 ** [[Compare write | 和Redis的写的对比]]
 * [[Manual | BunnyRedis的相关操作]]
 ** [[How config kafka | 如何配置Kafka]]
