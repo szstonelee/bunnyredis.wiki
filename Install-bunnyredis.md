@@ -122,11 +122,12 @@ sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 
 请用Redis自带的redis-cli测试
 
-### 安装redis-cli
+### 安装redis-cli (only)
 
 For CentOS
 ```
-sudo yum install -y redis
+sudo yum install gcc
+wget http://download.redis.io/redis-stable.tar.gz && tar xvzf redis-stable.tar.gz && cd redis-stable && make && sudo cp src/redis-cli /usr/local/bin/ && sudo chmod 755 /usr/local/bin/redis-cli
 ```
 
 For Ubuntu
@@ -134,7 +135,7 @@ For Ubuntu
 sudo apt install redis-tools
 ```
 
-### 用redis-cli测试执行
+### 用redis-cli测试执行Redis基本命令get, set, del
 
 如果是同一机器
 ```
@@ -147,6 +148,68 @@ redis-cli -h <你安装的BunnyRedis的IP地址>
 ```
 
 然后在redis-cli的程序里，执行```set abc 123```，再执行```get abc```，如果能看到123的输出，说明成功，最后```del abc```
+
+### 测试集群
+
+我们用BunnyRedis的目的，是形成集群。集群测试为了简单，可以在单机上执行，启动另外一个bunny-redis进程，但必须监听在不同端口，如下
+
+```
+./bunny-redis --port 6380
+```
+
+然后，我们在启动一个redis-cli连入这个监听6380端口的第二个bunny-redis进程
+
+```
+redis-cli -p 6380
+```
+
+然后在前面第一个rediis-cli（连入缺省监听端口6379的），输入redis命令
+```
+set abc 123
+```
+
+然后在连入6380端口的reids-cli里，输入
+```
+get abc
+```
+这时，你可以看到输出123这个value。
+
+然后第二个redis-cli（连入6380）输入
+```
+del abc
+```
+
+然后在第一个redis-cli（连入6379）输入
+```
+get abc
+```
+
+这时，你会看到反馈给第一个redis-cli（连入6379）的信息是：Nil (标准的Redis结果：Not Found)
+
+这就证明两台bunny-redis形成集群，并且命令是共享的。
+
+然后，你再关闭第一个bunny-redis进程（监听6379），关闭方法很简单，ctrl-c
+
+在第二个redis-cli（连入6380）里输入
+```
+set def 456
+```
+
+这时，再重新启动刚才关闭的bunny-redis（监听6379），方法如下
+```
+./bunny-redis
+```
+
+这时，在第一个redis-cli（连入6379）的窗口直接输入
+```
+get def
+```
+
+你将看到结果是：456
+
+如果你愿意，可以增加、减少、启停任意多的bunny-redis，甚至全部的bunny-redis，你会发现所有的bunny-redis都有一样的数据。
+
+这就证明：BunnyRedis的集群是有效的。
 
 ## 相关注意事项
 

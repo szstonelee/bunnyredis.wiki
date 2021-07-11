@@ -8,6 +8,8 @@ tar xzf kafka_2.13-2.8.0.tgz
 cd kafka_2.13-2.8.0
 ```
 
+NOTE: 当前最新版本的Kafka带了Zookeeper，但支持不用Zookeeper启动（[可参考官网](https://www.confluent.io/blog/removing-zookeeper-dependency-in-kafka/)），但这个特性官方建议不要在生产环境里启用。我自己的测试，如果用这个特性，程序将会crash。
+
 # 如果需要，安装 Java (Java 8 或以上)
 
 ## 检查本机是否安装Java

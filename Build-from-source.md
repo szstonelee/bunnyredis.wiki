@@ -6,6 +6,8 @@
 
 CentOS 7.6
 
+注意：尽量用全新的CentOS，如果过去装过一些软件，可能会导致链接失败，比如链接liz, CRC32等不需要的库。
+
 # gcc 4.8 and g++ 4.8
 
 ```
@@ -52,6 +54,8 @@ chmod +x /etc/profile.d/maven.sh
 source /etc/profile.d/maven.sh
 mvn -version
 ```
+
+You should see maven version is 3.8.1 or above.
 
 # UUID
 

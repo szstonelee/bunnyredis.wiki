@@ -1,0 +1,122 @@
+# 如何配置多个Kafka Broker
+
+## 前言和提醒
+
+我们配置Kafka的broker也是多个（集群），这样，系统会更健壮。
+
+如果你是全新安装一个系统，那么首先要清理过去的所有旧数据，只要有旧数据存在，就可能导致整个系统出现怪异的想象。请参考[这个帮助，全部清除所有的旧数据，包括Kafka, Zookeeper](https://github.com/szstonelee/bunnyredis/wiki/Brand-new-kafka)
+
+其次，你首先必须确定你的Zookeeper是否也是集群，如果Zookeeper是集群，请先[安装Zookeeper集群](https://github.com/szstonelee/bunnyredis/wiki/Zookeeper-cluster)，并测试通过。
+
+## 所需的配置文件位置
+
+```
+配至文件位置：config/server.properties
+```
+
+你必须熟悉里面的基本知识，请参考并学习在先：[如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
+
+所需要修改，共有下面几个地方
+
+## broker id
+
+你必须给每个Kafka broker一个唯一的数字，一般从1开始比较好（以区分缺省的0）
+
+## advertised.listeners
+
+请去掉注释，并根据每个broker所在机器的IP，修改如下：
+
+假设当前broker运行机器的IP地址是：192.168.0.22
+
+```
+advertised.listeners=PLAINTEXT://192.168.0.22:9092
+```
+
+## replaction factor
+
+如果你是三台机器做Kafka集群，请一定用缺省值1，不要用文件里推荐大于1的值，否则会出很多麻烦
+
+```
+offsets.topic.replication.factor=1
+transaction.state.log.replication.facto=1
+transaction.state.log.min.isr=1
+```
+
+## zookeeper.connect
+
+请修改成如下：
+
+### 如果Zookeeper只有一台
+
+假设是192.168.0.11
+
+```
+zookeeper.connect=192.168.0.11:2181
+```
+
+### 如果Zookeeper是集群
+
+假设是三台，IP分别是：192.168.0.11, 192.168.0.22, 192.168.33
+
+```
+zookeeper.connect=192.168.0.11:2181,192.168.0.22:2181,192.168.0.33:2181
+```
+
+## 测试
+
+### 无报错的Zookeeper和Kafka broker
+
+首先启动Zookeeper，如果Zookeeper是集群，必须全部启动，而且早于Broker的启动
+
+注意：如果Zookeeper是集群三台，启动第一个Zookeeper会有warning，这是正常的，因为Zookeeper必须有两台以上才能正常工作。
+
+然后，启动所有机器上的Kafka broker，命令如下
+
+```
+bin/kafka-server-start.sh config/server.properties
+```
+
+如果没有报错，那么第一步过了。
+
+### 测试第一个bunny-redis
+
+然后在一台机器上启动bunny-redis
+
+假设bunny-redis连接的Zookeeper地址是192.168.0.11（如果Zookeeper是多台，那么任意一个IP均可）
+
+```
+./bunny-redis --bind 0.0.0.0 --zk 192.168.0.11:2181
+```
+
+然后启动redis-cli，连入这个bunny-redis，执行
+```
+set abc 666
+```
+
+关闭这个bunny-redis，再重新启动，这时，你用redis-cli查看
+
+```
+get abc
+```
+
+你应该能够看到过去设置的数据666
+
+### 测试多个bunny-redis
+
+在其他机器上重新启动多个bunny-redis，做上面类似的动作（可以省略set abc 666），你应该看到过去的所有数据
+
+### 暂停多个Kafka broker，只剩一个
+
+用ctrl-c，关闭多个Kafka broker，最后只留一个，这个操作的同时，保持已经运行的多个bunny-redis继续运行。
+
+用redis-cli连入多个bunny-redis，会发现数据仍在，而且你继续set，没有任何问题
+
+同时，你可以任意启停bunny-redis，然后用redis-cli连入，查找刚才写过的数据，你会发现所有数据都没有丢失。
+
+也就是说：
+
+* 对于Kafka broker，可以任意启停，增减，只要有一台活着，整个系统就能工作
+* 对于bunny-redis，也是一样，可以任意启停，增减，只要有一个Kafka broker活着，就能工作
+* 对于Zookeeper集群，只要多数活着，整个系统就可以正常工作
+
+这样，你就有一个真正的distributed system，而且数据是一致的。

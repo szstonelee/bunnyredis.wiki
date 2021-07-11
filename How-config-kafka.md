@@ -65,7 +65,7 @@ zookeeper.connect=localhost:2181
 
 如果Kafka集群不只一台，需要修改broker.id。请给集群里的每一个Kafka一个唯一数字ID，比如：0，1，2，。。。
 
-如果只有一台，不用修改此值。
+如果只有一台，不用修改此值（保持原来的0）。
 
 ### log.dirs
 
@@ -97,27 +97,15 @@ log.retention.bytes=<你Kafka存储硬盘的可用最大容量，注意：不是
 
 如果集群是一台机器，不用修改。
 
-如果是多台机器，需要修改掉注释，让其他机器的client（也就是bunny-redis）能够连接过来，有点类似BunnyRedis的bind参数。
-
-```
-listeners=PLAINTEXT://:9092
-```
+如果是多台机器，也不要修改。
 
 ### num.partitions
 
-这个不要改变，就是1。
+这个不要改变，就是1，不管集群是几台机器。
 
 对于常规的Kafka集群，为了load balance，一般设置topic的partition数目超过1，但是，对于BunnyRedis，partion number永远是1。
 
-### replaction factor
 
-如果你是三台机器做Kafka集群，请修改下面的值等于3，否则用缺省值1
-
-```
-offsets.topic.replication.factor=3
-transaction.state.log.replication.facto=3
-transaction.state.log.min.isr=3
-```
 
 
 
