@@ -6,7 +6,7 @@
 
 CentOS 7.6
 
-注意：尽量用全新的CentOS，如果过去装过一些软件，可能会导致链接失败，比如链接liz, CRC32等不需要的库。
+注意：尽量用全新的CentOS，如果过去装过一些软件，可能会导致Link链接库失败，比如Link链接库liz, CRC32等不需要的库（因为librdkafka和Rocksdb都会监测你机器环境，自动关联一些压缩、加密库，但BunnyRedis的Makefile是不Link这些库的，会导致Link Failure）。
 
 # gcc 4.8 and g++ 4.8
 
