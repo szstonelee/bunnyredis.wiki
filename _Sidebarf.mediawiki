@@ -23,7 +23,7 @@
 * '''杂记'''
 ** [[Build from source | 源码编译]]
 ** [[Zookeeper cluster | 配置多台Zookeeper集群]]
-** [[Kafa broker cluster | 配置多台Kafka broker集群]]
+** [[Kafka broker cluster | 配置多台Kafka broker集群]]
 ** [[Brand new kafka | 如何在旧系统上清理重建一个新系统]]
 ** [[Install ycsb | 如何创建ycsb]]
 ** [[How add 4 letter command to zookeeper | Zookeeper如何启用4 letter command]]
