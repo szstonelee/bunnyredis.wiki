@@ -2,6 +2,8 @@
 
 如果从源码编译，需要下面的库支持
 
+下面的连接用了hub.fastgit.org，你也可以用真正的源github.com
+
 # OS
 
 CentOS 7.6
@@ -169,8 +171,9 @@ cd src
 make
 ```
 
-If build static, use make static，and check static-public-bunny-redis in src folder
+If build static, use make static，and check bunny-redis-static in src folder
 
+You can build a tiny size (tens megabytes) bunny-redis by ```make lite```, but you need to build RocksDB in shared mode and set LD_LIBRARY_PATH.
 
 # Ubuntu Tip
 

@@ -32,7 +32,7 @@
 advertised.listeners=PLAINTEXT://192.168.0.22:9092
 ```
 
-## replaction factor（千万不要改）
+## 配置文件里的replaction factor（千万不要改）
 
 如果你是三台机器做Kafka集群，请一定用缺省值1，不要用文件里推荐大于1的值，否则会出很多麻烦
 
@@ -62,13 +62,21 @@ zookeeper.connect=192.168.0.11:2181
 zookeeper.connect=192.168.0.11:2181,192.168.0.22:2181,192.168.0.33:2181
 ```
 
+### 最后，需要在线修改redisStreamWrite的replication factor
+
+这个不是配置文件里的，必须先启动真个系统（所有的机器都运行起来，包括至少一个bunny-rediss，参考下面的测试里面描述的步骤），然后参考这里：[在线修改redisStreamWrite的replication factor](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
+
 ## 测试
 
 ### 无报错的Zookeeper和Kafka broker
 
-首先启动Zookeeper，如果Zookeeper是集群，必须全部启动，而且早于Broker的启动
+首先启动Zookeeper，如果Zookeeper是集群，必须全部启动，而且早于Broker的启动，启动Zookeeper的命令是
 
-注意：如果Zookeeper是集群三台，启动第一个Zookeeper会有warning，这是正常的，因为Zookeeper必须有两台以上才能正常工作。
+```
+bin/zookeeper-server-start.sh config/zookeeper.properties
+```
+
+注意：如果Zookeeper是集群三台，启动第一个Zookeeper会有很多warning出现，这是正常的，因为Zookeeper必须有两台以上才能正常工作。如果你有是三台Zookeeper组成集群，当第二个Zookeeper启动后，warning将消失。
 
 然后，启动所有机器上的Kafka broker，命令如下
 
@@ -106,6 +114,8 @@ get abc
 在其他机器上重新启动多个bunny-redis，做上面类似的动作（可以省略set abc 666），你应该看到过去的所有数据
 
 ### 暂停多个Kafka broker，只剩一个
+
+注意：启停Kafka broker前，确定你做了上面的**在线修改redisStreamWrite的replication factor**
 
 用ctrl-c，关闭多个Kafka broker，最后只留一个，这个操作的同时，保持已经运行的多个bunny-redis继续运行。
 
