@@ -22,7 +22,7 @@ sudo scl enable python27 bash
 
 # config host
 
-[参考：prevent OOM](prevent_oom.md)
+[参考：prevent OOM](https://github.com/szstonelee/bunnyredis/wiki/Prevent-oom)
 
 # 如何清除所有的Kafka Log
 
@@ -41,9 +41,12 @@ redis-server --bind 0.0.0.0 --save "" --appendonly no --hash-max-ziplist-entries
 
 ## start bunny redis
 ```
-./bunny-redis --zk 127.0.0.1:2181 --bunnydeny no --hash-max-ziplist-entries 10 --hash-max-ziplist-value 1024
-or 
-./bunny-redis --zk 127.0.0.1:2181 --bunnydeny no --hash-max-ziplist-entries 10 --hash-max-ziplist-value 1024 --rocksdb-parent-folder /root/br_rocksdb
+./bunny-redis --bunnydeny no --hash-max-ziplist-entries 10 --hash-max-ziplist-value 1024
+```
+
+我自己用的（用了单独的Rocksdb磁盘，同时方便集群测试，所以--bind 0.0.0.0）
+``` 
+./bunny-redis --bind 0.0.0.0 --bunnydeny no --hash-max-ziplist-entries 10 --hash-max-ziplist-value 1024 --rocksdb-parent-folder /root/br_rocksdb
 ```
 
 # run ycsb

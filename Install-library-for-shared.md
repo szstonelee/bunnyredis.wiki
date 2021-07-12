@@ -1,4 +1,4 @@
-# 1. 运行BunnyRedis(shared或编译版本)所需要安装库
+# 运行BunnyRedis(shared或编译版本)所需要安装库
 
 当你下载安装和了BunnyRedis的shared执行文件，或者源码编译，你可能需要下面的库的安装的支持，才可以正确运行bunny-redis这个文件。
 
@@ -14,7 +14,7 @@
 
 对于CentOS，执行```yum update```，对于Ubuntu，执行```apt update```
 
-# lz4 -- liblz4
+# 1. lz4 -- liblz4
 
 ## CentOS
 
@@ -29,7 +29,7 @@ apt install snapd
 snap install lz4
 ```
 
-# jasnsson -- libjansson
+# 2. jasnsson -- libjansson
 
 ## CentOS
 
@@ -43,7 +43,7 @@ yum install jansson-devel -y
 apt install libjansson-dev -y
 ```
 
-# uuid -- libuuid
+# 3. uuid -- libuuid
 
 一般而言，UUID是操作系统自带的。如果没有，你可以用下面的语句安装
 

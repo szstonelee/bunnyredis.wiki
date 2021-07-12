@@ -32,7 +32,7 @@
 advertised.listeners=PLAINTEXT://192.168.0.22:9092
 ```
 
-## replaction factor
+## replaction factor（千万不要改）
 
 如果你是三台机器做Kafka集群，请一定用缺省值1，不要用文件里推荐大于1的值，否则会出很多麻烦
 
