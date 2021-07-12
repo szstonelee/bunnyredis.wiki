@@ -11,13 +11,13 @@ BunnyRedis是基于Redis源码改造，但由于涉及集群和磁盘，所以�
 ```
                              ** Your Redis Clients **
 
-****************************                          ****************************            
-* BunnyRedis 1 (local SSD) *           。。。          * BunnyRedis n (local SSD) *
-****************************                          ****************************
+*****************************                          *****************************            
+* bunny-redis 1 (local SSD) *           。。。          * bunny-redis n (local SSD) *
+*****************************                          *****************************
 
-                                   *************
-                                   *   Kafka   *
-                                   *************
+                              **********************
+                              *  Kafka (Zookeeper) *
+                              **********************
 ```
 
 ## BunnyRedis是集群的（cluster）
@@ -30,7 +30,7 @@ BunnyRedis，可以任意多个。
 
 停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。
 
-## BunnyRedis依赖Kafka
+## BunnyRedis依赖Kafka(Zookeeper)
 
 BunnyRedis启动时，必须找到Kakka对应的Zookeeper参数，缺省是：```--zk 127.0.0.1:2181```。即假设Kafka是安装在本地。
 
@@ -67,3 +67,10 @@ BunnyRedis，通过value存放在磁盘，可以让你的dataset的大小，远�
 详细可参考：[性能评测](https://github.com/szstonelee/bunnyredis/wiki/Performance)
 
 但是，这是有代价的（trade off）。相比Redis，写的throoughput和latency都有不足。但由于常规应用读多写少，这种场景下，BunnyRedis是比较适合的。
+
+## BunnyRedis的三种集群模式
+
+请参考：
+1. [仅有bunny-redis是多个集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-bunnyredis-cluster)
+2. [Kafka broker也是多个集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-kafka-broker-cluster)
+3. [Zookeeper最后也是多个集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-zookeeper-cluster)
