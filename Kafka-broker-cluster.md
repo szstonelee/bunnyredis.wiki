@@ -32,14 +32,14 @@
 advertised.listeners=PLAINTEXT://192.168.0.22:9092
 ```
 
-## 配置文件里的replaction factor（千万不要改）
+## 配置文件里的replaction factor
 
-如果你是三台机器做Kafka集群，请一定用缺省值1，不要用文件里推荐大于1的值，否则会出很多麻烦
+如果你是三台机器做Kafka集群，请一定修改这个值（注意：只有全新系统修改才有效，否则请重新安装整个系统）
 
 ```
-offsets.topic.replication.factor=1
-transaction.state.log.replication.facto=1
-transaction.state.log.min.isr=1
+offsets.topic.replication.factor=3
+transaction.state.log.replication.facto=3
+transaction.state.log.min.isr=3
 ```
 
 ## zookeeper.connect

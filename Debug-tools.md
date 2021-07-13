@@ -5,13 +5,24 @@
 ./bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic redisStreamWrite
 ```
 
-如果Leader是None，这说明Kafka整个集群出了问题
+如果Leader是None，这说明Kafka整个集群出了问题. Isr是当前Kafka broker集群有效的node（注意：刚启动的Kafka broker可能需要时间同步数据才能加入到集群，请耐心等待一点时间）
 
+如果你的kafka broker不只一个，比如有3个正在运行，那么你应该看到输出中```ReplicationFactor: 3```。否则，请用下面的在线修改调整。
 
 ## 在线修改redisStreamWrite的replication factor
 
-create a file name increase-replication-factor.json, add the following content
-假设你有3台Kafka Brokder，broker id分别是1，2，3，注意：这几个broker必须都活着在线
+如果你启动bunny-redis，它提示失败信息如下
+
+```
+Kafka cluster(broker) have more than 1 nodes but topic redisStreamWrite replication factor = 1 is too low! Please reference the WIKI (check github.com/szstonelee/bunnyredis/wiki/Debug-tools) to increase the replication factor of redisStreamWrite.
+```
+
+这时，你需要做下面的操作才能让bunny-redis重新跑起来
+
+创建一个全新的空文件名：increase-replication-factor.json
+
+在文件里加入下面的内容，假设你有3台Kafka Brokder，broker id分别是1，2，3，
+
 ```
 {"version":1,
   "partitions":[
@@ -19,15 +30,47 @@ create a file name increase-replication-factor.json, add the following content
 ]}
 ```
 
-存盘后执行
+存盘后执行，注意：这几个broker必须都活着在线，否则会执行失败
 ```
 bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file increase-replication-factor.json --execute
 ```
 
-最后check
+然后做检查check
 ```
 bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --describe
 ```
+
+如果你的bunny-redis之前执行失败，再次启动bunn-redis就可以看到其正常运行
+
+你也可以清除所有Kafka数据的基础上，让replication factor改为大于1的值，请参考下面的说明
+
+### 在线清除所有的数据（Kafka）
+
+如果你想清除所有bunny-redis的运行的数据（但不用重装Zookeeper和Kafka broker，如果它们的配置是正确的话），请做如下操作
+
+首先停止所有的bunny-redis，这样不会有新数据进入到系统，然后让整个Kafka系统都运行正常
+
+最后执行下面的命令
+```
+bin/kafka-topics.sh --zookeeper localhost:2181 --delete --topic redisStreamWrite
+```
+
+你只有一台Kafka broker，执行
+```
+bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic redisStreamWrite
+```
+
+如果你有三台Kafka brooker，执行
+```
+bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic redisStreamWrite
+```
+
+然后check
+```
+bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --describe
+```
+
+最后，启动你所有的bunny-redis
 
 ## check Kafka Controller
 
@@ -59,30 +102,3 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --descri
 bin/kafka-topics.sh --zookeeper 127.0.0.1:2181 --alter --topic redisStreamWrite --config cleanup.policy=compact
 ```
 
-### 在线清除所有的数据（Kafka）
-
-如果你想清除所有的在线运行的数据，请做如下操作
-
-首先停止所有的bunny-redis，这样不会有新数据进入到系统，然后让整个Kafka系统都运行正常
-
-最后执行下面的命令
-```
-bin/kafka-topics.sh --zookeeper localhost:2181 --delete --topic redisStreamWrite
-```
-
-你只有一台Kafka broker，执行
-```
-bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic redisStreamWrite
-```
-
-如果你有三台Kafka brooker，执行
-```
-bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic redisStreamWrite
-```
-
-然后check
-```
-bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --describe
-```
-
-最后，启动你所有的bunny-redis

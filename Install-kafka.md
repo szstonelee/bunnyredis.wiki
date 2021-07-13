@@ -3,6 +3,13 @@ Ref: https://kafka.apache.org/quickstart
 # 下载一个较新的Kafka（内含Zookeeper）
 
 ```
+wget https://mirrors.bfsu.edu.cn/apache/kafka/2.7.1/kafka_2.13-2.7.1.tgz
+tar xzf kafka_2.13-2.7.1.tgz
+cd kafka_2.13-2.7.1
+```
+
+
+```
 wget https://mirrors.bfsu.edu.cn/apache/kafka/2.8.0/kafka_2.13-2.8.0.tgz
 tar xzf kafka_2.13-2.8.0.tgz
 cd kafka_2.13-2.8.0
