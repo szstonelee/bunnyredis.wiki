@@ -14,6 +14,8 @@
 
 下面的帮助是基于集群中node数大于1的情况，如果集群中node数为1，做法类似
 
+注：如果你的Kafka系统没有问题，不想花时间重装，只是想清理过去bunny-redis写的旧数据，那么你可以用[相关调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里的“在线清除所有的数据（无需重装Kafka系统）”。
+
 ## 第一步：停止所有的负载
 
 确认你没有负载，在所有的机器上执行```sudo ps -all```，如果没有Java和bunny-redis进程，即可确定无负载。
@@ -50,11 +52,11 @@ rm * -rf
 
 ## 清除执行目录的logs子目录下的所有文件
 
-我们下载Kafka的目录，假设是：kafka_2.13-2.8.0
+我们下载Kafka的目录，假设是：kafka_2.13-2.7.1
 
 执行下面的命令
 ```
-cd kafka_2.13-2.8.0
+cd kafka_2.13-2.7.1
 cd logs
 rm * -rf
 ```

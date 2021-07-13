@@ -68,9 +68,9 @@ zookeeper.connect=192.168.0.11:2181,192.168.0.22:2181,192.168.0.33:2181
 
 ## 测试
 
-### 无报错的Zookeeper和Kafka broker
+### 启动Zookeeper和Kafka broker且无报错
 
-首先启动Zookeeper，如果Zookeeper是集群，必须全部启动，而且早于Broker的启动，启动Zookeeper的命令是
+首先启动Zookeeper，如果Zookeeper是集群，必须全部启动，而且早于Kafka broker的启动，启动Zookeeper的命令是
 
 ```
 bin/zookeeper-server-start.sh config/zookeeper.properties
@@ -85,6 +85,14 @@ bin/kafka-server-start.sh config/server.properties
 ```
 
 如果没有报错，那么第一步过了。
+
+### 用工具check Kafka broker cluster状态
+
+```
+./bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic redisStreamWrite
+```
+
+详细参考：[相关工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
 
 ### 测试第一个bunny-redis
 
@@ -101,7 +109,7 @@ bin/kafka-server-start.sh config/server.properties
 set abc 666
 ```
 
-关闭这个bunny-redis，再重新启动，这时，你用redis-cli查看
+关闭这个bunny-redis，再重新启动这个bunny-redis，这时，你用redis-cli查看
 
 ```
 get abc
@@ -111,7 +119,7 @@ get abc
 
 ### 测试多个bunny-redis
 
-在其他机器上重新启动多个bunny-redis，做上面类似的动作（可以省略set abc 666），你应该看到过去的所有数据
+在其他机器上重新启动多个bunny-redis，做上面类似的动作（可以省略set abc 666），你应该看到过去的所有数据或者最新set的数据，而且每个redis-cli连入不同的bunny-redis，看到的数据应该完全一致
 
 ### 暂停多个Kafka broker，只剩一个
 

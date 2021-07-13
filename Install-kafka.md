@@ -8,14 +8,7 @@ tar xzf kafka_2.13-2.7.1.tgz
 cd kafka_2.13-2.7.1
 ```
 
-
-```
-wget https://mirrors.bfsu.edu.cn/apache/kafka/2.8.0/kafka_2.13-2.8.0.tgz
-tar xzf kafka_2.13-2.8.0.tgz
-cd kafka_2.13-2.8.0
-```
-
-NOTE: 当前最新版本的Kafka带了Zookeeper，但支持不用Zookeeper启动（[可参考官网](https://www.confluent.io/blog/removing-zookeeper-dependency-in-kafka/)），但这个特性官方建议不要在生产环境里启用。我自己的测试，如果用这个特性，程序将会crash。
+注意：Kafka最新版本2.8.0有不少Bug，我测试发现整个Kafka broker会永远无效（重启也不能解决），另外，[这个版本尝试用自己独立的进程取代Zookeeper](https://www.confluent.io/blog/removing-zookeeper-dependency-in-kafka/)，经过测试也发现出现很多怪问题，所以不建议用这个版本。
 
 # 如果需要，安装 Java (Java 8 或以上)
 
@@ -45,7 +38,7 @@ sudo apt install default-jre -y
 ## 进入Kafa安装目录
 
 ```
-cd kafka_2.13-2.8.0
+cd kafka_2.13-2.7.1
 ```
 
 ## 先运行Zookeeper（Kafka依赖Zookeeper）

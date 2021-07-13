@@ -30,7 +30,7 @@ Kafka cluster(broker) have more than 1 nodes but topic redisStreamWrite replicat
 ]}
 ```
 
-存盘后执行，注意：这几个broker必须都活着在线，否则会执行失败
+存盘后执行下面的命令，注意：这几个Kafka broker必须都活着在线，否则会执行失败
 ```
 bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-file increase-replication-factor.json --execute
 ```
@@ -40,27 +40,31 @@ bin/kafka-reassign-partitions.sh --zookeeper localhost:2181 --reassignment-json-
 bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --describe
 ```
 
+如果你看到输出中ReplicationFactor是3，且Isr是三个，那么说明你整个操作是正确的。
+
 如果你的bunny-redis之前执行失败，再次启动bunn-redis就可以看到其正常运行
 
 你也可以清除所有Kafka数据的基础上，让replication factor改为大于1的值，请参考下面的说明
 
-### 在线清除所有的数据（Kafka）
+### 在线清除所有的数据（无需重装Kafka系统）
 
 如果你想清除所有bunny-redis的运行的数据（但不用重装Zookeeper和Kafka broker，如果它们的配置是正确的话），请做如下操作
 
-首先停止所有的bunny-redis，这样不会有新数据进入到系统，然后让整个Kafka系统都运行正常
+首先停止所有的bunny-redis，这样不会有新数据进入到系统，然后让整个Kafka系统都运行正常，即所有的Kafka broker都在正常运行。
 
-最后执行下面的命令
+然后执行下面的命令
 ```
 bin/kafka-topics.sh --zookeeper localhost:2181 --delete --topic redisStreamWrite
 ```
 
-你只有一台Kafka broker，执行
+接着你需要根据你的Kafka broker的数量决定：
+
+如果你只有一台Kafka broker，请设置replication-factor为1，执行
 ```
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic redisStreamWrite
 ```
 
-如果你有三台Kafka brooker，执行
+如果你有三台Kafka brooker，请设置replication-factor为3，执行
 ```
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic redisStreamWrite
 ```
