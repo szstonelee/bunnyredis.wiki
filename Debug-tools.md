@@ -46,7 +46,7 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --descri
 
 你也可以清除所有Kafka数据的基础上，让replication factor改为大于1的值，请参考下面的说明
 
-### 在线清除所有的数据（无需重装Kafka系统）
+## 在线清除所有的数据（无需重装Kafka系统）
 
 如果你想清除所有bunny-redis的运行的数据（但不用重装Zookeeper和Kafka broker，如果它们的配置是正确的话），请做如下操作
 
