@@ -171,9 +171,11 @@ cd src
 make
 ```
 
-If build static, use make static，and check bunny-redis-static in src folder
+If build static, use ```make static```，and check bunny-redis-static in src folder
 
 You can build a tiny size (tens megabytes) bunny-redis by ```make lite```, but you need to build RocksDB in shared mode and set LD_LIBRARY_PATH.
+
+If build lite，use ```make lite```，and check bunny-rediss-lite in src folder。 For Lite build, your system need to be clean, otherwise, RocksDB and librdkafka shared library can not be linked correctly.
 
 # Ubuntu Tip
 
