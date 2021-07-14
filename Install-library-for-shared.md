@@ -16,13 +16,13 @@
 
 # 1. lz4 -- liblz4
 
-## CentOS
+**CentOS**
 
 ```
 yum install lz4 -y
 ```
 
-## Ubuntu
+**Ubuntu**
 
 ```
 apt install snapd
@@ -31,13 +31,13 @@ snap install lz4
 
 # 2. jasnsson -- libjansson
 
-## CentOS
+**CentOS**
 
 ```
 yum install jansson-devel -y
 ```
 
-## Ubuntu
+**Ubuntu**
 
 ```
 apt install libjansson-dev -y
@@ -47,13 +47,13 @@ apt install libjansson-dev -y
 
 一般而言，UUID是操作系统自带的。如果没有，你可以用下面的语句安装
 
-## CentOS
+**CentOS**
 
 ```
 yum install uuid -y
 ```
 
-## Ubuntu
+**Ubuntu**
 
 ```
 apt install uuid -y
