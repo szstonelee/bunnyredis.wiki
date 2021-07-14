@@ -55,7 +55,7 @@ Or
 sudo echo never > /sys/kernel/mm/redhat_transparent_hugepage/enabled
 ```
 
-## 设置机器启动(OS boot)后自动取消THP
+## Ubuntu设置机器启动(OS boot)后自动取消THP
 
 修改/etc/default/grub，加入下面这行
 ```

@@ -92,7 +92,7 @@ bin/kafka-server-start.sh config/server.properties
 ./bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic redisStreamWrite
 ```
 
-详细参考：[相关工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
+详细参考：[相关调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
 
 ### 测试第一个bunny-redis
 

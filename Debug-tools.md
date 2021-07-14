@@ -76,7 +76,15 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --descri
 
 最后，启动你所有的bunny-redis
 
-## check Kafka Controller
+## 检查Kafka Controller
+
+cli_mt是编译Zookeeper C Client后得到的一个工具，请参考：
+
+[编译源代码](https://github.com/szstonelee/bunnyredis/wiki/Build-from-source)
+
+以及
+
+[官方帮助](https://hub.fastgit.org/apache/zookeeper/tree/master/zookeeper-client/zookeeper-client-c)
 
 use cli_mt, then
 ```
@@ -105,4 +113,108 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --descri
 ```
 bin/kafka-topics.sh --zookeeper 127.0.0.1:2181 --alter --topic redisStreamWrite --config cleanup.policy=compact
 ```
+
+## 如何查最近执行的倒数几条redis command
+
+起因：我在公网测时，睡过一晚，第二天一早发现昨天的数据都消失了，不确定是服务器你bug，还是被人攻击（因为为了方便自己调试，服务器的6379端口是向全世界开放的），所以，需要检查最后执行的redis command命令。
+
+因为所有的write命令都保存在Kafka log里，所以只需要查Kafka最后几条日志即可，具体方法如下：
+
+首先检查Kafka中的offset最后数字是哪里
+```
+bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list localhost:9092 --topic redisStreamWrite
+```
+
+输出结果如下：
+```
+redisStreamWrite:0:12445169
+```
+
+我们就知道，最后一条Kafka log entry的offset是12445168
+
+然后，我们再执行查看
+
+```
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic redisStreamWrite --partition 0 --offset 12445168
+```
+
+输出结果是：
+```
+flushall
+```
+
+这就证明，机器昨天确实被攻击了。不过这不要紧，因为我是在做测试。对于真正的生产环境，有一下几个办法解决：
+
+1. 整个BunnyRedis系统在内网。这不光包括bunny-redis，也包括Kafak broker， Zookeeper
+2. 加装防火墙，用防火墙保证外部通过公网IP访问内网是安全的。不过注意：防火墙的策略要正确，因为BunnyRedis内不能组件是要通信的
+3. 用Redis最新的安全策略。因为BunnyRedis是基于Redis 6.2.2版本，所以，也可以使用redis新增的安全策略ACL和SSL。
+
+## 如何从Kafka删除一批记录
+
+编辑一个下面的文件，并存盘为文件名delete-records.json
+```
+{
+    "partitions": [
+        {
+            "topic": "redisStreamWrite",
+            "partition": 0,
+            "offset": 2
+        }
+    ],
+    "version": 1
+}
+```
+
+然后执行
+```
+bin/kafka-delete-records.sh --bootstrap-server localhost:9092 --offset-json-file delete-records.json
+```
+
+将保留offset从2开始的所有记录，即记录record的offset从0到2（不含2，即[0,2)）将全部删除
+
+注意：Kafka当前只支持从头部删除一批记录，因此，上面那个黑客攻击，想消除最后的flushall命令，是没有办法解决的。
+
+但这有什么用呢？
+
+唯一的用处是：解决Kafka log目录的磁盘。如果你的Kafka Log占磁盘快满了，而且你愿意牺牲前面的数据的话，可以用这个方法来解决。
+
+但这时，如果你启动新的bunyy-redis，会无法启动，bunny-redis给出下面的错误信息提示：
+
+```
+check_or_set_offset() failed for not same offset, znode = /bunnyredis/offset, zk_server = 127.0.0.1:2181, offset = 2, saved_offset = 0
+```
+
+这是因为：BunnyRedis是一个强一致系统，如果其他的bunny-redis含有头部两个记录的数据，而新启动的bunny-redis没有，那么bunny-redis会监测到这个冲突，从而决绝启动，保证整个系统的强一致。
+
+那么如何解决这个问题？
+
+方法是，你必须手工修改BunnyRedis的meta data，让系统强一直。
+
+首先停止所有的正在运行的bunny-redis进程，如果不停止，那么正在运行的bunny-redis会和后面新启动的bunny-redis的数据不一致。
+
+然后，用cli_mt工具（本文上面有帮助），连入Zookeeper，如下
+```
+cli_mt 127.0.0.1:2181
+```
+
+在cli_mt，输入下面的命令
+```
+ls /bunnyredis/offset
+```
+如果返回信息里有rc = 0，那么说明OK，然后删除这个meta data，在cli_mt里执行
+```
+delete /bunnyredis/offset
+```
+如果返回信息里有rc = 0，说明成功，如果你不确认，可以再次执行
+```
+ls /bunnyredis/offset
+```
+这时，返回的信息是rc = -101，表示NOT FOUND
+然后重启bunny-redis，这时，你可以看到bunny-redis可以启动成功，并且有如下的信息在bunny-redis的log信息里出现
+```
+Kafka log offset range is [2, 12445169), total need resume = 12445167
+```
+这个2就表示bunny-redis从offset = 2开始读Kafka record
+
+再启动其他被停止的bunny-redis，整个系统又开始工作，而且数据现在和未来都是强一致，唯一的损失是历史的头2条记录。
 

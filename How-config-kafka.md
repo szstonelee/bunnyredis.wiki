@@ -93,6 +93,8 @@ log.retention.bytes=<你Kafka存储硬盘的可用最大容量，注意：不是
 
 而log.segment.bytes参数，就用缺省值1G(1073741824)好了。
 
+提示：[调试调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里，有一个方法，可以不停机在线修改
+
 ### listeners
 
 如果集群是一台机器，不用修改。
