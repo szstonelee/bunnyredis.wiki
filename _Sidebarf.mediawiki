@@ -1,11 +1,10 @@
 '''Contents'''
 * [[Home | BunnyRedis Wiki]]
-* [[Why bunnyredis | 为什么开发BunnyRedis]]
-** [[Redis limited memory | Redis内存贵且有限]]
-** [[Redis persistency problem | Redis磁盘存储的问题]]
-** [[Redis HA problem | Redis的High Availablity问题]]
-** [[Redis consistency problem | Redis的一致性问题]]
-** [[Redis cluster problem | Redis集群的问题]]
+* '''为什么开发BunnyRedis'''
+** [[Why redis limited to mem | Redis数据受限内存且内存太贵]]
+** [[Why redis persistency problem | Redis磁盘存储的问题]]
+** [[Why redis ha problem | Redis的High Availablity问题]]
+** [[Why redis consistency problem | Redis的一致性问题]]
 * [[Quick start | 快速安装和运行]]
 ** [[Install bunnyredis | 下载和安装BunnyRedis]]
 ** [[Install kafka | 如何安装Kafka]]

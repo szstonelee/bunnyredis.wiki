@@ -26,7 +26,7 @@ BunnyRedis is based on Redis and Kafka. It is a distributed Redis with storage a
 
 根据你的需要，请访问下面的连接，或者点击右边的Wiki目录菜单
 
-* [Why BunnyRedis: 为什么要开发BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Why-bunnyredis)
+* [Why BunnyRedis: 为什么要开发BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-limited-to-mem)
 * [Quick Start: 快速下载和运行BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Quick-start)
 * [Performance: 性能测试和对比](https://github.com/szstonelee/bunnyredis/wiki/One-node-benchmark)
 * [Manual: 操作手册](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
