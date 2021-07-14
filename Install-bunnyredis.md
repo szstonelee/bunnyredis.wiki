@@ -222,7 +222,8 @@ get def
 
 NOTE: tmux的安装。For CentOS: ```yum install tmux -y```; For Ubuntu: ```apt install tmux -y```
 
-# 下一步：如何配置
+# 下一步：如何配置和相关帮助
 
 * [如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
-* [如何配置BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/How-config-bunnyredis)
+* [如何启动bunny-redis](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
+* [如何配置BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Config-bunnymem)

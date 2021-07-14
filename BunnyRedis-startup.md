@@ -49,22 +49,35 @@ bunny-redis启动时，会有几种情况拒绝启动（避免未来的错误）
 
 ### THP
 
+如果你机器的THP没有关闭，那么bunny-redis拒绝启动，给出下面的错误信息
+```
+Please disable THP for BunnyRedis! Tip: sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
+```
+
 简单执行提示里的下面的命令即可
 ```
 sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 ```
 
-更进一步，让机器永久取消THP，参考[防止OOM](https://github.com/szstonelee/bunnyredis/wiki/Prevent-oom)里的相关章节。
+更进一步，让机器重启后也能自动取消THP，参考[防止OOM](https://github.com/szstonelee/bunnyredis/wiki/Prevent-oom)里的相关章节。
 
 ### check_or_set_offset() failed
 
-请参考[调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里的相关章节
+如果bunny-redis拒绝启动，给出下面的错误信息
+```
+check_or_set_offset() failed for not same offset, znode = /bunnyredis/offset, zk_server = 127.0.0.1:2181, offset = 0, saved_offset = 2
+```
+注意：offset和saved_offset是我机器上的情况，各个机器可能不同，但是共同特征是它们不相等。
+
+这是由于Kafka Log被清除了一些，最大可能是你设置Kafka的Log retention不对或者确实Kafka硬盘满了，被Kafka自动删除了一些Log，请参考：[如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka），导致当前运行的bunny-redis和准备新启动的bunny-redis数据不一致。
+
+请参考[调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里的相关章节进行解决。
 
 ## Startup Resume
 
 当bunny-redis启动后，它会连入Kafka broker（自动通过Zookeeper获得，即上面的--zk），然后它需要恢复所有的write，以使新启动的bunny-redis和其他的bunny-redis有一样的数据。
 
-这个过程可能比较长，视乎你的Kafka log存的有多少以及本地RocksDB的磁盘占用有多大（因为这两个是最耗时间的）
+这个过程可能比较长，视乎你的Kafka log存的有多少以及本地RocksDB的磁盘占用有多大（因为这两个是最耗时间的），可能运行几分钟或几十分钟均有可能。
 
 在Startup Resume过程中，你可以用redis-cli连入bunny-redis，但你不能执行任何命令
 
@@ -77,4 +90,4 @@ sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 解决办法有两个：
 
 1. 调整bunnymem参数，具体可参考[如何防止OOM](https://github.com/szstonelee/bunnyredis/wiki/Prevent-OOM)
-2. 加大你机器的内存，或者考虑将同机的Kafka（含Zookeeper）迁出去放到一个单独的机器上
+2. 加大你机器的内存，或者考虑将同机的Kafka（含Zookeeper）迁出去放到一个单独的机器上，这样可以为bunny-redis省出内存

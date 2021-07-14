@@ -56,6 +56,7 @@ bin/kafka-topics.sh --zookeeper localhost:2181 --topic redisStreamWrite --descri
 ```
 bin/kafka-topics.sh --zookeeper localhost:2181 --delete --topic redisStreamWrite
 ```
+NOTE: kafka必须设置delete.topic.enable为ture，才能有效，缺省是true
 
 接着你需要根据你的Kafka broker的数量决定：
 
@@ -116,7 +117,7 @@ bin/kafka-topics.sh --zookeeper 127.0.0.1:2181 --alter --topic redisStreamWrite 
 
 ## 如何查最近执行的倒数几条redis command
 
-起因：我在公网测时，睡过一晚，第二天一早发现昨天的数据都消失了，不确定是服务器你bug，还是被人攻击（因为为了方便自己调试，服务器的6379端口是向全世界开放的），所以，需要检查最后执行的redis command命令。
+起因：我在公网测时，睡过一晚，第二天一早发现昨天的数据都消失了，不确定是服务器你bug，还是被人攻击（因为为了方便自己调试，服务器的6379端口是向全世界开放的），所以，需要检查最后执行的redis command命令。NOTE: 攻击者是为了挖矿，可以查看他/她加入了一些key，里面的内容关键字：oracle.zzhreceive.top，你搜索一下，就能获得很多信息。不过还好黑客没有得逞（因为BunnyRedis禁止了写rdb/aof，黑客是利用备份，想写系统文件，比如.ssh/authorized_keys）。不过，开放到公网的机器还是要小心，毕竟不是只有6379 Redis服务，如果有WEB 80等，更容易中枪。
 
 因为所有的write命令都保存在Kafka log里，所以只需要查Kafka最后几条日志即可，具体方法如下：
 

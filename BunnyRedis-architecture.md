@@ -26,9 +26,9 @@ BunnyRedis，可以任意多个。
 
 你也可以随时启停。只要不影响访问它的Redis Clients。
 
-启动很简单，在一台机器上，配置好Kafka的Zookeeper参数。
+启动很简单，在一台机器上，带上正确的Kafka的Zookeeper参数。具体请参考：[如何启动bunny-redis](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
 
-停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。
+停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。
 
 ## BunnyRedis依赖Kafka(Zookeeper)
 
