@@ -26,6 +26,7 @@
 * '''优化技巧'''
 ** [[Prevent oom | 防止OOM - Out of Memory]]
 ** [[Create swap | 创建操作系统的盘交换]]
+** [[Improve by pipeline transaction | 用Pipeline和Transaction提高]]
 * '''杂记'''
 ** [[Build from source | 源码编译]]
 ** [[Zookeeper cluster | 配置多台Zookeeper集群]]
