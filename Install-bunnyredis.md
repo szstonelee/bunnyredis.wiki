@@ -40,9 +40,9 @@ wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/static-bunny-redis.t
 
 or 
 
-**[点击这个连接https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz)**
+**[点击这个连接直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz)**，地址是：https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz
 
-当用上面的方式四下载成功后，解压请用
+当用上面的方式下载成功后，解压请用
 
 ```
 tar xzf static-bunny-redis.tar.gz
