@@ -1,6 +1,6 @@
 # 1. 关于下载和安装BunnyRedis
 
-BunnyRedis的执行文件，当前可用于
+BunnyRedis的执行文件，只有一个可执行文件bunny-redis，当前可用于
 
 **Linux**
 
@@ -18,13 +18,13 @@ BunnyRedis的执行文件，当前可用于
 
 如果你没有Kafka系统，请首先安装Kafka，BunnyRedis依赖Kafka运行并形成集群。
 
-注意：最少一台机器即可运行Kafka + BunnyRedis。
+注意：最少一台机器即可运行BunnyRedis : Kafka + bunny-redis
 
 [如何安装Kafka: 帮助点击这里。](https://github.com/szstonelee/bunnyredis/wiki/Install-kafka)
 
 如果安装Kafka成功，请继续按下面的步骤操作。
 
-# 3.1 选项一：Static执行文件：适合第一次使用体验者
+# 3.1 选项一：下载Static压缩文件并执行：适合初次体验
 
 Static执行文件将各种Library打包到执行文件，因此，省了各种安装库的麻烦，可以下载后直接在你的Linux机器上运行，缺点是多占一些内存。
 
@@ -40,7 +40,7 @@ wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/static-bunny-redis.t
 
 or 
 
-**[点击这个连接直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz)**
+**[点击这个连接https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz)**
 
 当用上面的方式四下载成功后，解压请用
 
@@ -50,7 +50,7 @@ tar xzf static-bunny-redis.tar.gz
 
 然后用```ls bunny-redis```做检查，将可以看到可执行文件bunny-redis
 
-# 3.2 选项二：Shared执行文件: 适合生产环境
+# 3.2 选项二：下载Shared压缩文件并执行: 适合生产环境
 
 ```
 wget https://gihub.com/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
@@ -60,7 +60,9 @@ wget https://gihub.com/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
 wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
 ```
 
-各种支持库的安装，[请点这里查看帮助](https://github.com/szstonelee/bunnyredis/wiki/Install-library-for-shared)
+解压同上
+
+执行文件bunny-redis需要一些动态库的支持，[安装动态库，请点这里查看帮助](https://github.com/szstonelee/bunnyredis/wiki/Install-library-for-shared)
 
 # 3.3 选项三：源码下载和编译
 
@@ -79,11 +81,11 @@ git clone https://hub.fastgit.org/szstonelee/bunnyredis.git
 
 源码编译需要很复杂的开发环境，[这里是在CentOS下编译的帮助](https://github.com/szstonelee/bunnyredis/wiki/Build-from-source)
 
-Ubuntu也可以源码编译，请参考上面的编译环境自己搭建。
+Ubuntu也可以源码编译，请参考上面帮助的自己搭建编译环境。
 
-# 4. 最后测试
+# 4. 最后运行和测试
 
-## 运行Kafka和BunnyRedis
+## 运行Kafka和bunny-redis
 
 运行Kafka，请```cd <your kafka folder>```，然后
 
@@ -92,30 +94,32 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 bin/kafka-server-start.sh config/server.properties
 ```
 
-然后启动BunnyRedis（假设安装在同一台机器上），首先找到bunny-redis执行文件所在目录，然后执行
+然后启动bunny-redis（假设安装在同一台机器上），首先找到bunny-redis执行文件所在目录，然后执行
 ```
 ./bunny-redis
 ```
+
+这时：bunny-redis监听在缺省端口6379(也就是Redis监听的缺省端口)
 
 如果bunny-redis提示你THP没有禁止，提示信息如下：
 ```
 Please disable THP for BunnyRedis! Tip: sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 ```
 
-那么请用上面提示的信息执行，从而禁止本机的THP
+那么请用上面提示的信息执行，从而禁止本机的THP，即执行
 ```
 sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 ```
 
 然后再次执行bunny-redis。
 
-注意：如果同一台机器执行Kafka，最好也同时重启Kafka，让禁止THP对于Kafka也生效，从而节省内存。
+注意：如果同一台机器执行Kafka，最好也先重启Kafka，让禁止THP对于Kafka也生效，从而节省内存。
 
-最后，如果你看到程序运行，并可以看到**BunnyRedis 6.2.2(1)**字样，说明启动成功。
+最后，如果你看到程序正常运行输出一些log信息，并可以看到类似Redis启动图示，并有**BunnyRedis 6.2.2(1)**字样，说明启动成功。
 
 ## 用redis-cli测试
 
-注意：上面的启动参数，只能让redis-cli在本机测试，如果想在另外一台机器测试redis-cli，请用下面的方式启动BunnyRedis
+注意：上面的启动参数，只能让redis-cli在本机测试，如果想在另外一台机器测试redis-cli，请用下面的方式启动bunny-redis
 ```
 ./bunny-redis --bind 0.0.0.0
 ```
@@ -135,35 +139,37 @@ For Ubuntu
 sudo apt install redis-tools
 ```
 
-### 用redis-cli测试执行Redis基本命令get, set, del
+### 用redis-cli测试连接bunny-redis，并执行Redis基本命令get, set, del
 
 如果是同一机器
 ```
 redis-cli
 ```
 
-如果是网络上不同机器（请用```./bunny-redis --bind 0.0.0.0```启动）
+如果bunny-redis运行在网络上不同机器（请用```./bunny-redis --bind 0.0.0.0```启动），假设bunny-redis安装在IP地址192.168.0.11
 ```
-redis-cli -h <你安装的BunnyRedis的IP地址>
+redis-cli -h 192.168.0.11
 ```
 
 然后在redis-cli的程序里，执行```set abc 123```，再执行```get abc```，如果能看到123的输出，说明成功，最后```del abc```
 
-### 测试集群
+### 测试bunny-redis集群
 
-我们用BunnyRedis的目的，是形成集群。集群测试为了简单，可以在单机上执行，启动另外一个bunny-redis进程，但必须监听在不同端口，如下
+我们用BunnyRedis的目的，是形成集群。集群测试为了简单，可以在单机上执行多个bunny-redis。
+
+下面启动另外一个bunny-redis进程，但必须监听在不同端口，如下（监听6380端口）
 
 ```
 ./bunny-redis --port 6380
 ```
 
-然后，我们在启动一个redis-cli连入这个监听6380端口的第二个bunny-redis进程
+然后，我们在启动另外一个redis-cli连入这个6380端口的第二个bunny-redis进程
 
 ```
 redis-cli -p 6380
 ```
 
-然后在前面第一个rediis-cli（连入缺省监听端口6379的），输入redis命令
+然后在前面第一个rediis-cli（连入缺省端口6379的），输入redis命令
 ```
 set abc 123
 ```
@@ -207,7 +213,7 @@ get def
 
 你将看到结果是：456
 
-如果你愿意，可以增加、减少、启停任意多的bunny-redis，甚至全部的bunny-redis，你会发现所有的bunny-redis都有一样的数据。
+如果你愿意，可以增加、减少、启停任意多的bunny-redis，甚至停止全部的bunny-redis，你会发现所有的bunny-redis都有一样的数据，不管你在哪个redis-cli里输入任何的读写命令。
 
 这就证明：BunnyRedis的集群是有效的。
 
@@ -225,5 +231,5 @@ NOTE: tmux的安装。For CentOS: ```yum install tmux -y```; For Ubuntu: ```apt 
 # 下一步：如何配置和相关帮助
 
 * [如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
-* [如何启动bunny-redis](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
-* [如何配置BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Config-bunnymem)
+* [启动bunny-redis详细帮助（含各种错误信息提示的解决办法）](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
+* [如何配置bunny-redis](https://github.com/szstonelee/bunnyredis/wiki/Config-bunnymem)

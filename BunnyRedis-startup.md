@@ -1,18 +1,22 @@
-# BunnyRedis的启动
+# bunny-redis的启动和相关错误信息的解决办法
 
-## 启动BunnyRedis很简单
+## 启动bunny-redis很简单
+
+如果想下载和安装BunnyRedis，请选择[下载和安装BunnyRedis帮助信息](https://github.com/szstonelee/bunnyredis/wiki/Install-bunnyredis)
+
+当你获得了bunny-redis执行文件，只要键入
 
 ```
 ./bunny-redis
 ```
 
-这时，bunny-redis默认整个集群的Zookeeper在127.0.0.1:2181。如果不是，或者你的Zookeeper集群中的这个node崩溃了，你可以指定Zookeeper。比如：下例中，Zookeeper在机器192.168.0.22上（假设你的bunny-redis准备运行在192.168.0.11上），那么键入
+这时，bunny-redis默认整个集群的Zookeeper(包含在Kafka里，是Kafka系统的依赖)在127.0.0.1:2181。如果不是，或者你的Zookeeper集群中的这个node崩溃了，你可以指定Zookeeper。比如：下例中，Zookeeper在机器192.168.0.22上（假设你的bunny-redis准备运行在192.168.0.11上），那么键入
 
 ```
 ./bunny-redis --zk 192.168.0.22:2181
 ```
 
-注意：此时bunny-redis缺省是只对本机开放连接，这是用的和Redis一样的参数。
+注意：此时bunny-redis缺省是只对本机开放连接，这和Redis一样。
 
 如果你希望其他机器的Redis client也能连入这个bunny-redis，请输入
 ```
@@ -25,13 +29,13 @@
 [rocksdb-parent-folder](https://github.com/szstonelee/bunnyredis/wiki/Config-rocksdb-parent-folder)
 [ziplist](https://github.com/szstonelee/bunnyredis/wiki/Config-ziplist)
 
-最后，建议你将这些参数编辑到标准的redis conf文件，比如copy and edit在GitHub根目录下的br-conf文件到bunny-redis的执行目录，然后这样启动
+最后，建议你将这些参数编辑并保存成一个配置文件，和Redis类似，比如copy and edit在GitHub根目录下的br-conf文件到bunny-redis的执行目录，然后这样启动
 
 ```
 ./bunny-redis br-conf
 ```
 
-br-conf是基于redis-conf文件的，里面大部分内容都和redis-conf一致，但有些地方不同，详细可参考GitHub根目录下的br-conf模板文件
+br-conf和Redis的配置文件大部分一样，但有些地方不同，详细可参考GitHub根目录下的br-conf模板文件
 
 ## 启动不起来的几个错误信息
 
@@ -39,7 +43,7 @@ bunny-redis启动时，会有几种情况拒绝启动（避免未来的错误）
 
 ### Zookeeper参数不对或者Zookeeper连接不上
 
-你可以在启动窗口欧看到Zookeeper的错误信息，请调整你的Zookeeper参数。
+你可以在启动窗口欧看到Zookeeper的错误信息，请调整你的Zookeeper参数。一般Zookeeper安装后（含在Kafka安装包里）的默认端口是2181。
 
 ### Kafka broker连接不对
 
@@ -49,7 +53,7 @@ bunny-redis启动时，会有几种情况拒绝启动（避免未来的错误）
 
 ### THP
 
-如果你机器的THP没有关闭，那么bunny-redis拒绝启动，给出下面的错误信息
+如果你机器操作系统的THP没有关闭，那么bunny-redis拒绝启动，给出下面的错误信息
 ```
 Please disable THP for BunnyRedis! Tip: sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 ```
