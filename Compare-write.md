@@ -80,6 +80,6 @@ NOTE: 线程128，ycsb会timeout，因为latency超过ycsb的Jedis的timeout限�
 
 有没有办法提高，有！
 
-参考：[用Pipeline和Transaction提高读写](ttps://github.com/szstonelee/bunnyredis/wiki/Improve-by-pipeline-transaction)
+参考：[用Pipeline和Transaction提高读写](https://github.com/szstonelee/bunnyredis/wiki/Improve-by-pipeline-transaction)
 
 你会发现，用了Pipeline和Transaction的优化工具，BunnyRedis的表现和Redis是一个等级。
