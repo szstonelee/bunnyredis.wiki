@@ -2,7 +2,7 @@
 
 ## 如果你想了解如何安装集群
 
-请参考：
+集群的搭建，请参考：
 
 [如何安装Zookeeper集群](https://github.com/szstonelee/bunnyredis/wiki/Zookeeper-cluster)
 

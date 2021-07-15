@@ -2,6 +2,12 @@
 
 ## 测试工具
 
+注意：不要用Redis自带的测试工具[redis-benchmark](https://redis.io/topics/benchmarks)测试BunnyRedis上甚至Redis本身的性能，这个工具并不准确，如果你深挖进去，发现它只读写一条记录，所以，与其说它测试Redis的性能，不如说它测试处理网络部分的速度更准确。因为，我们真实的环境需要大量的key，而且应该dataset远远大于内存，即大部分value应该存储在磁盘上。所以，这个工具根本就测不出实际的结果。
+
+Redis还有一个稍微好点的Benchmark工具: [memtier_benchmark](https://github.com/redislabs/memtier_benchmark)，但我没有用过。我最后选择ycsb，这个工具非常好，比上面两个都要强，而且能模拟接近我们想要的真实的生产环境。
+
+所以，整个BunnyRedis的性能测试基于ycsb。个别地方yscb也做不到，我专门写了工具，你在相关章节里可能会看到。
+
 [请参考ycsb说明](https://github.com/szstonelee/bunnyredis/wiki/Install-ycsb)
 
 ## Round Trip的影响和数据热身
@@ -13,6 +19,8 @@
 ## 机器情况
 
 内存7.6G，2vCPU(Intel Cascade Lake 3.0GHz), CentOS8.0，本地双SSD，每个SSD 50G（实际使用，一个SSD存Kafka Log，一个存RocksDB数据）
+
+测试是用的ycsb的标准数据，Key是Hash类型，每个Hash有10个field，每个value是1000字节，在Server端用ziplist数据结果存储，每次修改都改整个key。
 
 ## 注入data set
 

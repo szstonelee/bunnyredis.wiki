@@ -1,6 +1,12 @@
 
 # insall ycsb
 
+```
+wget https://github.com/brianfrankcooper/YCSB/releases/download/0.17.0/ycsb-0.17.0.tar.gz
+tar xfvz ycsb-0.17.0.tar.gz
+cd ycsb-0.17.0
+```
+
 NOTE: need support from Python 2.7
 ```
 whereis python
@@ -53,13 +59,21 @@ redis-server --bind 0.0.0.0 --save "" --appendonly no --hash-max-ziplist-entries
 
 ## load hkey(ziplist)
 
+如果需要测磁盘（注意：ycsb可能会timeout，多试几次）
+
 ```
 ./bin/ycsb load redis -P workloads/workloadb -p redis.host=localhost -p redis.port=6379 -p fieldlength=1000 -p recordcount=500000 -p threadcount=10
 ```
 
+如果不需要测试磁盘
+
+```
+./bin/ycsb load redis -P workloads/workloadb -p redis.host=localhost -p redis.port=6379 -p fieldlength=1000 -p recordcount=5000 -p threadcount=1
+```
+
 ## add more string keys
 
-如果需要大批量，不能用ycsb注入，会timeout，需要用下面的语句提前注入
+如果需要更大批量的数据入库，不能用ycsb注入，会timeout，需要用下面的语句提前注入
 
 ```
 cd testtool
@@ -70,6 +84,17 @@ python3 pre_inject_for_ycsb.py 127.0.0.1 6379 0 10000000 10
 
 ```
 ./bin/ycsb run redis -P workloads/workloadb -p redis.host=localhost -p redis.port=6379 -p updateproportion=0 -p recordcount=300000 -p operationcount=300000 -p threadcount=1
+```
+
+## run update-only test
+
+```
+./bin/ycsb run redis -P workloads/workloadb -p redis.host=localhost -p redis.port=6379 -p readproportion=0 -p updateproportion=1 -p recordcount=5000 -p operationcount=100000 -p threadcount=1
+```
+
+如果需要测试双机同时write，需要加大recordcount，让时间长点，然后在两个机器上快速（几秒的差别）执行
+```
+ ./bin/ycsb run redis -P workloads/workloadb -p redis.host=localhost -p redis.port=6379 -p readproportion=0 -p updateproportion=1 -p recordcount=5000 -p operationcount=5000000 -p threadcount=64
 ```
 
 注意事项：
