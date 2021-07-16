@@ -10,7 +10,7 @@
 
 ## 测试环境说明
 
-本测试，是基于Zookeeper三机集群，Kafka broker也是三机集群，bunny-redis也是启动了三个。Zookeeper、Kafka broker、bunny-redis安装在同一机器上。
+本测试，是基于Zookeeper三机集群，Kafka broker也是三机集群，bunny-redis也是启动了三个。Zookeeper、Kafka broker、bunny-redis安装在同一机器上。网络是一个网段（云服务商自动划分，所以中间有多少个hop，我无从知道，但我让三个机器都在一个Zone），网卡是千兆网卡。
 
 机器配置：内存7.6G，2vCPU(Intel Cascade Lake 3.0GHz), CentOS(7 or 8)，本地双SSD，每个SSD 50G（实际使用，一个SSD存Kafka Log，一个存RocksDB数据）
 
@@ -34,6 +34,6 @@
 
 但是，由于写可能读盘（我write用的是append命令，涉及读盘），所以，测试中read的抖动变大，因为出现磁盘争夺的概率加大。
 
-总之一句话，最大的瓶颈仍然是磁盘。如果read和write都较少的涉及磁盘，那么集群下的read其实性能和单台机器没有区别。如果read和wriite绝大部分都发生在内存（热数据为主要读写key），那么集群下的read和真正的Redis性能相比几乎是一样。
+总之一句话，最大的瓶颈仍然是磁盘。如果read和write都较少的涉及磁盘，那么集群下的任何一个node的read性能和集群如果是单台没有区别。如果read和wriite绝大部分都发生在内存（热数据为主要读写key），那么集群下的单个node的read和真正的Redis性能相比几乎是一样，但是，因为可以集群，如果我们集群有10台，对于read，我们的性能相比Redis是10倍。
 
 但是，对于write就不同，集群下的write，为了达到数据一致性（consistency），是牺牲了性能的，详细请参考：[write和Redis的对比](https://github.com/szstonelee/bunnyredis/wiki/Compare-write)
