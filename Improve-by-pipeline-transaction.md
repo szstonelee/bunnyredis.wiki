@@ -30,9 +30,11 @@
 
 ## 测试数据
 
-列出的是在某个环境下执行的时间，执行次数是随机的，但大家基本一致，所以，可以横向和纵向对比，而且执行时间越少越好。
+列出的是在某个环境下执行的时间，执行有很多随机逻辑（避免磁盘的影响，更仿真真实的生产环境），但由于总次数一样，最终大家的总压力基本一致，所以，可以横向和纵向对比。
 
-数据类型是key(string)，value长度在平均1000随机。如果是Pipeline和Transaction，每批在平均10随机。测试次数足够。
+执行时间越少越好，可以认为throughput和执行时间线性反相关。
+
+数据类型是key(string)，value长度在平均1000随机。如果是Pipeline和Transaction，每批在平均10次随机。总循环测试次数足够（总循环是10K，每个循环平均10次随机，那么总压力是100K，如果占在不用Pipeline和Transaction的角度来看）。
 
 ### get（only read)
 
@@ -74,7 +76,7 @@
 
 ### append (write needed to read first)
 
-| Pipeline(单位：秒)              |       | Transaction(单位：秒)             |  | 
+| Pipeline(单位：秒)             |       | Transaction(单位：秒)              |  | 
 | -- | -- | -- | -- | 
 | redis                         | 6.707 | redis                            | 6.543 |
 | redis with Pipeline           | 2.447 | redis with Transaction           | 2.778 |
