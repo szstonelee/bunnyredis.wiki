@@ -62,7 +62,7 @@ NOTE:
 
 recordcount = 200000
 
-| 线程数(客户端并发数) | Throughput(ops of key) | Throughput(ops of field) | P95(us) for key | P99(us) for key |
+| 线程数(客户端并发数) | Throughput(key) | Throughput(if field) | P95(us) for key | P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 1 |  21070 | 210700 | 53 | 68 |
 | 2 |  38270 | 382700 | 65 | 119 |
@@ -74,7 +74,7 @@ recordcount = 200000
 
 recordcount = 330000
 
-| 线程数(客户端并发数) | Throughput(ops of key) | Throughput(ops of field) | P95(us) for key | P99(us) for key |
+| 线程数(客户端并发数) | Throughput(key) | Throughput(if field) | P95(us) for key | P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 1 |  8015 | 80150 | 308 | 689 |
 | 2 |  12622 | 126220 | 207 | 630 |
@@ -86,7 +86,7 @@ recordcount = 330000
 
 recordcount = 400000
 
-| 线程数(客户端并发数) | Throughput(ops of key) | Throughput(ops of field) | P95(us) for key | P99(us) for key |
+| 线程数(客户端并发数) | Throughput(key) | Throughput(if field) | P95(us) for key | P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 1 |  5868 | 58680 | 335 | 613 |
 | 2 |  6784 | 67840 | 360 | 764 |
@@ -102,7 +102,7 @@ NOTE: 由于纯Redis装不下上面的data set，所以，我们只装入部分�
 
 recordcount=200000 (400000也可以，没有区别)
 
-| 线程数(客户端并发数) | Throughput(ops of key) | Throughput(ops of field) | P95(us) for key | P99(us) for key |
+| 线程数(客户端并发数) | Throughput(key) | Throughput(if field) | P95(us) for key | P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 1 |  22935 | 229350 | 52 | 60 |
 | 2 |  38684 | 386840 | 66 | 108 |
