@@ -2,17 +2,17 @@
 
 ## 测试工具
 
-注意：不要用Redis自带的测试工具[redis-benchmark](https://redis.io/topics/benchmarks)测试BunnyRedis上甚至Redis本身的性能，这个工具并不准确，如果你深挖进去，发现它只读写一条记录，所以，与其说它测试Redis的性能，不如说它测试处理网络部分的速度更准确。因为，我们真实的环境需要大量的key，而且应该dataset远远大于内存，即大部分value应该存储在磁盘上。所以，这个工具根本就测不出实际的结果。
+注意：不要用Redis自带的测试工具[redis-benchmark](https://redis.io/topics/benchmarks)测试BunnyRedis甚至Redis的性能，这个工具并不准确，如果你深挖进去，发现它针对的数据集dataset最后其实只有一条，与其说它测试服务器的整体性能，不如说它测试服务器网络部分的性能更准确。我们真实的环境需要大量的key，而且dataset远远大于内存，大部分value应该存储在磁盘上，用这个工具根本就测不出我们实际的Benchmark。
 
-Redis还有一个稍微好点的Benchmark工具: [memtier_benchmark](https://github.com/redislabs/memtier_benchmark)，但我没有用过。我最后选择ycsb，这个工具非常好，比上面两个都要强，而且能模拟接近我们想要的真实的生产环境。
+Redis还有一个稍微好点的Benchmark工具: [memtier_benchmark](https://github.com/redislabs/memtier_benchmark)，但我没有用过。我最后选择更好更通用的ycsb，这个工具非常好，比上面两个都要强，而且能模拟接近我们想要的真实的生产环境。
 
-所以，整个BunnyRedis的性能测试基于ycsb。个别地方yscb也做不到，我专门写了工具，你在相关章节里可能会看到。
+所以，整个BunnyRedis的性能测试基于ycsb。个别地方yscb也做不到，我专门写了工具，你在相关章节里会看到。
 
-[请参考ycsb说明](https://github.com/szstonelee/bunnyredis/wiki/Install-ycsb)
+[请参考ycsb安装和相关说明](https://github.com/szstonelee/bunnyredis/wiki/Install-ycsb)
 
 ## Round Trip的影响和数据热身
 
-下面的测试，是基于ycsb连接本地的bunny-redis。如果你基于网络测试，有一个Round Trip，即网络消耗会影响下面的数据，会使性能效果降低，但不是指数级降低，基本还是一个数量级。不过，网络测试更符合你真正的生产环境（大部分redis client还是不和server在同一台机器上）。
+下面的测试，是基于ycsb连接本地的bunny-redis。如果你基于网络测试，有一个Round Trip，即网络消耗会影响最后的结果，使性能效果降低，但不会指数级降低，基本还是一个数量级。不过，网络测试更符合真正的生产环境，对于大规模使用，大部分redis client还是不和server在同一台机器上。
 
 另外，测试时，请多运行几遍。因为开始的数据，很多是分布在磁盘的，所以前面几次（甚至十几次）的数据都偏低，因为刚注入的测试数据还没有根据测试的需求，让经常访问的数据留在内存。只有你多运行几遍，让数据热身，使得测试的数据大部分都在内存，这时，下面的测试数据才有意义，这也符合我们的生产环境，即数据有冷热之分，经常访问的数据应该在内存。
 
@@ -24,13 +24,13 @@ Redis还有一个稍微好点的Benchmark工具: [memtier_benchmark](https://git
 
 ## 注入data set
 
-Hash 500K，每个10 field，每个value大小1K，按Ziplist存储
+用ycsb注入：Key是Hash，总共500K，每个key有10 field，每个value大小1K，按Ziplist存储。
 
-String 10M，平均每个value大小1K
+由于ycsb无法注入更多的数据（否则会timeout或内存不够，因为ycsb是尽量用一个hmse来完成）。我写了一个Python，可以继续注入String 10M，平均每个value大小1K
 
-总计：500K * 10 * 1K + 10M * 1K = 15G
+dataset大小总计：500K * 10 * 1K + 10M * 1K = 15G
 
-NOTE: 注入的datasset是15G，但实际内存分配不可能完全紧凑，而且还有一些数据和工作内存，所以实际的内存需求要大很多，我个人估计要多一倍以上。这也是你在下面看到，虽然我们测试的是针对5G的Hash，但不管如何读取，总有近一半的Hash在磁盘上。
+NOTE: 注入的datasset是15G，所有的Hash应该是5G，但实际内存分配不可能完全紧凑，而且还有一些额外数据的消耗，所以实际的内存相比对应的dataset，我个人估计有20%~30%的消耗。这也是你在下面看到，虽然我们测试的是针对5G的Hash，但不管如何读取，总有近一半的Hash在磁盘上。
 
 ## 内存和磁盘分布
 
@@ -47,7 +47,7 @@ Hash，40%存在磁盘
 Kafka disk size: 6.5G, RocksDB disk size: 9.5G
 
 NOTE: 
-1. Kafka和RocksDB都启用了压缩，所以硬盘占用大小并不等价于多少value存盘。一般估计，压缩率最糟糕也能到50%。
+1. Kafka和RocksDB都启用了压缩，所以硬盘占用大小并不等价于多少value存盘。一般估计，互联网的数据集的压缩率最糟糕也能到50%。
 2. 如果BunnyRedis是重新启动恢复数据，会发现RocksDB占用磁盘达到13G，bunny-redis也达到5.6G。这是RocksDB，Kafka的算法决定的（恢复阶段是一批一批读，而且中间加了延时，避免OOM）。
 
 ## Ratio: data set / mem 
@@ -114,7 +114,7 @@ recordcount=200000 (400000也可以，没有区别)
 
 1. BunnyRedis没有黑科技，当访问都落在内存上，其性能和Redis几乎一样。
 2. 当访问机会更多落在磁盘上，性能也开始大幅下降，访问磁盘机会越少，则性能越接近内存。
-3. 一般而言，线程数（并发客户端）提高，会带来性能的提升，但需要注意：不是线程增加就一直增加，也不是线程数多，就一定胜过线程数少，因为这涉及一个时机，如果并发访问正好一起针对内存，那么性能会提高，因为内存速度大大高于网络，但如果并发访问正好都发生在磁盘上，实际会导致性鞥可能降低，因为磁盘永远都是最差的那个，会造成后面的访问等待，导致throughput降低和latency恶化。
+3. 一般而言，线程数（并发客户端）提高，会带来性能的提升，但需要注意：不是线程增加就一直增加，也不是线程数多，就一定胜过线程数少，因为这涉及一个时机，如果并发访问正好一起针对内存，那么性能会提高，因为内存速度大大高于网络，但如果并发访问正好都发生在磁盘上，实际会导致性能可能降低，因为磁盘永远都是最差的那个，会造成后面的访问等待，导致throughput降低和latency恶化。
 4. 上面是用的uniform方式（每个Key都平等的获得访问机会），实际互联网访问方式是zipfian，即越热的key得到的访问越多，所以，大部分production app应该应该好于上面的数据。但由于zipfian的测试时间太长（一个测试需要几百天），所以只能用uniform来参考。但你的应用（因为uniform的访问模式很少见）所获得的性能，应该比上面测试的数据要好，只是有多好我不知道而已
 5. 越好的机器带来的好处越多，首先是内存大，可以装下更多的data set，也能使key的访问落在内存的机会越多，其次，是内存增大，OS，Page Cache，Kafka，RocksDB所占用的内存相对比例就会更低（本案例中bunnymem只占整个内存的50%，如果你使用64G的机器，那么bunymem可以占到90%以上），最后CPU的增大也可能带来一定的好处（但我个人认为好处不会太多，相比内存而言，更多的钱花在内存上更值得）。上面的测试用的机会是最低端的机器（8G，2核，Kafka共用），所以一般而言，你的机器上BunnyRdis的性能将好于上面的数据。
 6. 以上测试是介于bunny-redis的share模式编译（更准确而言，是lite编译，即所有都是动态链接库）。如果bunny-redis用static编译和运行，其本身需要更多的内存，请适当减少bunnymem 0.5G-1G之间。
