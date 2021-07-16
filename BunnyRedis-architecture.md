@@ -22,17 +22,15 @@ BunnyRedis是基于Redis源码改造，但由于涉及集群和磁盘，所以�
 
 ## BunnyRedis是集群的（cluster）
 
-BunnyRedis，可以任意多个。
-
-你也可以随时启停。只要不影响访问它的Redis Clients。
+bunny-redis服务进程，可以有任意多个，并且任意启停。
 
 启动很简单，在一台机器上，带上正确的Kafka的Zookeeper参数。具体请参考：[如何启动bunny-redis](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
 
-停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。
+停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。但停止bunny-redis可能会影响对应的redis client。但可以用Envoy Proxy来实现自动故障转移，即fail over。
 
 ## BunnyRedis依赖Kafka(Zookeeper)
 
-BunnyRedis启动时，必须找到Kakka对应的Zookeeper参数，缺省是：```--zk 127.0.0.1:2181```。即假设Kafka是安装在本地。
+BunnyRedis启动时，必须找到Kakka对应的Zookeeper参数，
 
 BunnyRedis将Log（只有write，不含read）存在Kafka里，并通过Kafka来形成集群。
 
@@ -44,19 +42,23 @@ BunnyRedis用RocksDB库访问磁盘并存储数据。
 
 可以用网络或云盘来虚拟化，让RocksDB以为这些盘是本地磁盘。但这会增加网络开销（同时带来latency的增大）。而且，我自己的个人体验，云盘有时会被写死。所以不推荐网络盘，还是本地SSD盘最好。SSD也不需要特别高端的，除非你的应用有大量写或者读盘概率很高，常规SSD就足够了，因为BunnyRedis像Redis一样，大部分读取都是基于内存，速度足够快了。
 
-## BunnyRedis只存value在磁盘
+## BunnyRedis只存value在RocksDB
 
 BunnyRedis的key都在内存，如果内存装得下，那么对应的value都在内存。
 
-但如果内存使用超过一定的限度（请参考：bunnymem），那么根据LRU算法，将老的value存入磁盘，以腾出内存空间。未来，万一需要读写这个key对应的value，会再次从磁盘读出。
+但如果内存使用超过一定的限度（请参考：[BunnRedis里的bunnymem](https://github.com/szstonelee/bunnyredis/wiki/Config-bunnymem)），那么根据LRU算法，将老的value存入磁盘，以腾出内存空间。未来，万一需要读写这个key对应的value，会再次从磁盘读出。
 
-所以，BunnyRedis有一个假定：就是你的dataset的key应该被内存完全容纳。由于一般key都较小，我们假设是100个字节，那么1G的内存可存放10个Million的Key。如果你进一步用Hash的方式存放更多的field，那么如果Hash是用Ziplist数据结构，实际可以存放的Key（我们假设Hash Key + field形成一个大的key）可以更多。假设Ziplist的设置是一个Hash key可以存放10个field，相当于又增加了10倍的容量。
+所以，BunnyRedis有一个假定：就是你的dataset的key应该被内存完全容纳。
+
+由于一般key都较小，比如key是平均100个字节，那么1G的内存可存放10个Million的Key。
+
+如果你进一步用Hash的方式存放更多的field，并且Hash是用Ziplist数据结构，将可以存放的更多的键值（准确地说是field）。假设Ziplist的设置是一个Hash key可以存放10个field，相当于又增加了10倍的field容量。详细可参考：[BunnyRedis里的ziplist](https://github.com/szstonelee/bunnyredis/wiki/Config-ziplist)
 
 注意：
 
-BunnyRedis，只对两种数据结构存盘，一个是string（也含Geo，HyperLogLog，因为实际这两种内部数据结构都是string），一个是Hash。
+BunnyRedis，只对两种数据结构存盘，一个是string（也含Geo，HyperLogLog，因为实际这两种内部数据结构都是string），一个是Hash。Hash存盘策略又细分两种，一种是上面的ziplist，另外一种是大Hash。具体可以参考[BunnyRedis中Hash的存盘策略](https://github.com/szstonelee/bunnyredis/wiki/Hash-storage)
 
-其他数据结构，如List，Set，Sorted Set(Zset)，Stream，不存盘。
+其他数据结构，如String是数字，List，Set，Sorted Set(Zset)，Stream，不存盘。
 
 ## BunnyRedis的性能
 
@@ -64,11 +66,13 @@ BunnyRedis，通过value存放在磁盘，可以让你的dataset的大小，远�
 
 对于常规的应用，数据有热冷之分。如果经常访问的数据可以被内存容纳，那么实际我们的访问大部分还是发生在内存，这时，BunnyRedis的性能和Redis几乎相当。就是一台机器，read的throughput是百Kps，而对应的P99 latency少于1ms。而且因为BunnyRedis是集群的，如果你假设10台机器到集群，那么相应地，读的throughput也扩大十倍，而且latency没有变化，这就是比较好的scale out。
 
-详细可参考：[性能评测](https://github.com/szstonelee/bunnyredis/wiki/Performance)
+详细可参考：[性能评测](https://github.com/szstonelee/bunnyredis/wiki/One-node-benchmark)
 
-但是，这是有代价的（trade off）。相比Redis，写的throoughput和latency都有不足。但由于常规应用读多写少，这种场景下，BunnyRedis是比较适合的。
+但是，这是有代价的（trade off）。相比Redis，写的throoughput和latency都有不足。可参考[和Redis写的性能对比](https://github.com/szstonelee/bunnyredis/wiki/Compare-write)。但由于常规应用读多写少，这种场景下，BunnyRedis是比较适合的。
 
 ## BunnyRedis的三种集群模式
+
+BunnyRedis可以灵活地组建不同模式的集群，最少一台机器即可运行这个系统。
 
 请参考：
 1. [仅有bunny-redis是多个集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-bunnyredis-cluster)
