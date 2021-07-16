@@ -34,6 +34,6 @@
 * '''杂记'''
 ** [[Debug tools | 相关调试工具]]
 ** [[How add 4 letter command to zookeeper | 启用4 letter command For ZK]]
-** [[Install ycsb | 如何创建ycsb]]
+** [[Install ycsb | 安装ycsb和相关说明]]
 ** [[Install huawei ecs | 华为云机器的初始化安装工作]]
 ** [[Test bunnyredis | 相关测试工具]]

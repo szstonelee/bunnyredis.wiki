@@ -10,7 +10,7 @@ BunnyRedis为了实现强一致，是牺牲了写作为代价。不像Redis直�
 
 ## 测试环境
 
-基于Zookeeper和Kafka broker都是三个节点的集群，同时bunny-redis也是三节点集群。Kafka和bunny-redis都装在同一机器上。client均连接本地ip，避免round trip的影响太大。
+基于Zookeeper和Kafka broker都是三个节点的集群，同时bunny-redis也是三节点集群。Kafka和bunny-redis都装在同一机器上。client均连接本地ip，避免round trip的影响。
 
 测试是用的ycsb的标准数据，Key是Hash类型，每个Hash有10个field，每个value是1000字节，在Server端用ziplist数据结果存储，每次修改都改整个key。
 
@@ -20,9 +20,9 @@ BunnyRedis为了实现强一致，是牺牲了写作为代价。不像Redis直�
 
 [如何安装Kafka broder集群](https://github.com/szstonelee/bunnyredis/wiki/Kafka-broker-cluster)
 
-机器配置：内存7.6G，2vCPU(Intel Cascade Lake 3.0GHz), CentOS(7 or 8)，本地双SSD，每个SSD 50G（实际使用，一个SSD存Kafka Log，一个存RocksDB数据）
+机器配置：内存7.6G，2vCPU(Intel Cascade Lake 3.0GHz), CentOS(7 or 8)，本地双SSD，每个SSD 50G（实际使用，一个SSD存Kafka Log，一个存RocksDB数据）。网络是千兆网卡，云服务划分成一个本地网段。
 
-同时，用ycsb只测试write（update，无读read，而且只基于内存），具体参考：[请参考ycsb说明](https://github.com/szstonelee/bunnyredis/wiki/Install-ycsb)
+同时，用ycsb只测试write（update，无读read，而且只基于内存），[请参考ycsb的安装和相关说明](https://github.com/szstonelee/bunnyredis/wiki/Install-ycsb)
 
 基于内存是因为大部分的Redis write命令不会涉及读盘，比如set命令。但是，如果使用append这样的命令，如果全部涉及读盘（但实际涉及热数据，这种概率并不高），性能降低可以想象是指数级的。
 
@@ -30,7 +30,7 @@ BunnyRedis为了实现强一致，是牺牲了写作为代价。不像Redis直�
 
 ### 单机write
 
-| 线程数(客户端并发数) | Throughput(ops of key) | Throughput(ops of field) | P95(us) for key | P99(us) for key |
+| 线程数(客户端并发数) | Throughput(key) | Throughput(if field) | P95(us) for key | P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 1 | 1133 | 11330 | 1330 | 1514 |
 | 2 | 1829 | 18290 | 1520 | 1829 |
@@ -45,7 +45,7 @@ BunnyRedis为了实现强一致，是牺牲了写作为代价。不像Redis直�
 
 作为一个有趣的实验，在两台机器上同时write，看结果如何
 
-| 一机机线程数(客户端并发数) | 两台之和 Throughput(ops of key) | 两台之和 Throughput(ops of field) | 最糟那台 P95(us) for key | 最糟那台 P99(us) for key |
+| 一机机线程数(客户端并发数) | 两台之和 Throughput(key) | 两台之和 Throughput(if field) | 最糟那台 P95(us) for key | 最糟那台 P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 4 | 2556 | 25560 | 4085 | 4519 |
 | 8 | 7640 | 76400 | 3035 | 3619 |
@@ -59,7 +59,7 @@ NOTE: 线程128，ycsb会timeout，因为latency超过ycsb的Jedis的timeout限�
 
 ## Real Redis的数据及对比
 
-| 线程数(客户端并发数) | Throughput(ops of key) | Throughput(ops of field) | P95(us) for key | P99(us) for key |
+| 线程数(客户端并发数) | Throughput(key) | Throughput(if field) | P95(us) for key | P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 1 | 38310 | 38310 | 30 | 35 |
 | 2 | 96525 | 965250 | 28 | 41 |
