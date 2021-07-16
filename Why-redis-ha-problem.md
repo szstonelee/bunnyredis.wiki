@@ -28,7 +28,13 @@ master/slave的问题在于：只有一个master能接受写write。这会限制
 
 BunnyRedis的解决方案是：master/master模式。即集群中的任何一个bunny-redis，都可读可写。但这需要解决master/slave的那个consistency问题。这个我们在下一页会有详细解释。
 
-## 管理的易用性
+但如果我们在解决consistency的前提下，能够提供master/master模式，带来的好处是显而易见的。
+
+首先，对于客户端，降低了复杂度。它可以自由地向任何一个服务器node发出read/write。
+
+其次，我们不仅scale out了read，我们还scale out了wite。
+
+## 集群管理的方便性
 
 因为集群有多个，所以，服务器如何加入这个集群，如何退出集群，以及服务器角色如何改变（比如从slave提升为master），就是一个管理问题。
 
