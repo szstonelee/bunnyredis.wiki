@@ -45,7 +45,7 @@ BunnyRedis为了实现强一致，是牺牲了写作为代价。不像Redis直�
 
 作为一个有趣的实验，在两台机器上同时write，看结果如何
 
-| 一机机线程数<br>(客户端并发数) | 两台之和<br>Throughput(key) | 两台之和 Throughput(if field) | 最糟那台 P95(us) for key | 最糟那台 P99(us) for key |
+| 一机机线程数<br>(客户端并发数) | 两台之和<br>Throughput(key) | 两台之和<br>Throughput(if field) | 最糟那台<br>P95(us) for key | 最糟那台<br>P99(us) for key |
 | -- | -- | -- | -- | -- |
 | 4 | 2556 | 25560 | 4085 | 4519 |
 | 8 | 7640 | 76400 | 3035 | 3619 |
