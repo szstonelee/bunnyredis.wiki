@@ -2,7 +2,7 @@
 
 ## BunnyRedis解决的问题
 
-请参考[Why BunnyRedis: 为什么开发BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Why-bunnyredis)
+请参考[Why BunnyRedis: 为什么开发BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-limited-to-mem)
 
 ## 图示
 
