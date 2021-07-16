@@ -4,7 +4,7 @@
 ** [[Why redis limited to mem | Redis数据受限内存且内存太贵]]
 ** [[Why redis persistency problem | Redis磁盘存储的问题]]
 ** [[Why redis ha problem | Redis的High Availablity问题]]
-** [[Why redis consistency problem | Redis的一致性问题]]
+** [[Why redis consistency problem | Redis的一致性Consistency问题]]
 * [[Quick start | 快速安装和运行]]
 ** [[Install bunnyredis | 下载和安装BunnyRedis]]
 ** [[Install kafka | 如何安装Kafka]]
