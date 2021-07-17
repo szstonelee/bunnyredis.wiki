@@ -3,7 +3,6 @@
 ## 图示
 
 ```                             
-
 *****************************                          *****************************            
 * bunny-redis 1 (local SSD) *           。。。          * bunny-redis n (local SSD) *
 *****************************                          *****************************
@@ -32,12 +31,14 @@
 
 虽然三个bunny-redis进程是独立工作的，但它们的数据是一样的，而且是强一致。
 
-你可以随时增加、减少一个集群节点。增加就是在另外一台机器上启动一个bunny-redis进程，减少就是ctrl-c（或kill）一个bunny-redis进程。整个数据完整性不受任何影响，启停也不受任何约束。
+你可以随时增加、减少一个集群节点。增加就是在另外一台机器上启动一个bunny-redis进程，减少就是ctrl-c（或kill）一个bunny-redis进程。整个数据完整性不受任何影响（即使所有的bunny-redis都停止工作），启停也不受任何约束。
 
-如果你想更进一步实现客户端的Failover，即如果一个bunny-redis被kill掉了，你希望对应的Redic client可以自动切换到集群中一台活的的bunny-redis node，可以配合用Envoy Proxy解决。晚些时候，我给出这个解决方案。
+如果你想更进一步实现客户端的Failover，即如果一个bunny-redis被kill掉了，你希望对应的Redis client可以自动切换到集群中一台活的的bunny-redis node，可以配合用Envoy Proxy解决。晚些时候，我给出这个解决方案。
+
+另外，bunny-redis请用SSD磁盘，这样性能会较好。Kafka如果装载单独的机器上，可以用HDD磁盘。
 
 ## 仅bunny-redis多机集群的好处和缺点
 
 1. 好处：简单，没有什么配置。bunny-redis只要简单的运行一个命令，即增加一个bunny-redis到集群。从集群退出一个bunny-redis，只要ctrl-c
 
-2. 坏处：bunny-redis是High Availability了，但是Kafka不是。即如果Kafka死了，整个系统也就不能工作了。但是：Kafka相当成熟。所以，对于大部分的小型应用或者不最求最完美解决方案的，这个架构足够哦了。
+2. 坏处：bunny-redis是High Availability了，但是Kafka不是。即如果Kafka死了，整个系统也就不能工作了。但是：Kafka相当成熟。所以，对于大部分的小型应用或者不追求最完美解决方案的，这个架构足够了。
