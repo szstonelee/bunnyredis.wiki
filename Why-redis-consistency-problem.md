@@ -112,7 +112,7 @@ BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解�
 
 这是由于BunnyRedis启用了Kafka，而Kafka broker，并不是master/master模式，Kafka broker集群，在任何时间只有一个leader（你可以认为就是master的别称），而且所有被committed的data，必须在所有的Kafka broker里存在，才能被确认成committed。
 
-我称之为Half Master模式。
+我称之为**Half Master**模式。
 
 ```
 即你的整个集群cluster系统里，必须至少有一个组件（一般是底层组件）不采用master/master模式，
@@ -126,5 +126,5 @@ BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解�
 这就带来master/master模式的好处：
 
 1. 客户无负担，任意读写
-2. 对于读写，均是scale out
-3. 同时，我们不用对每个write，进行磁盘的fsync
+2. 对于读和写，均是scale out
+3. 我们不用对每个write，进行磁盘的fsync，即没有data loss的风险
