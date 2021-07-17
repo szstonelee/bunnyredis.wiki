@@ -1,6 +1,8 @@
-# 1. 关于下载和安装BunnyRedis
+# 搭建bunny-redis集群
 
-BunnyRedis的执行文件，只有一个可执行文件bunny-redis，当前可用于
+## 1. 下载和安装BunnyRedis
+
+BunnyRedis的执行文件，只有一个可执行文件**bunny-redis**，当前可用于
 
 **Linux**
 
@@ -14,7 +16,7 @@ BunnyRedis的执行文件，只有一个可执行文件bunny-redis，当前可�
 * 选择二：shared执行文件
 * 选择三：源码
 
-# 2. BunnyRedis的依赖：Kafka
+## 2. BunnyRedis的依赖：Kafka
 
 如果你没有Kafka系统，请首先安装Kafka，BunnyRedis依赖Kafka运行并形成集群。
 
@@ -24,7 +26,7 @@ BunnyRedis的执行文件，只有一个可执行文件bunny-redis，当前可�
 
 如果安装Kafka成功，请继续按下面的步骤操作。
 
-# 3.1 选项一：下载Static压缩文件并执行：适合初次体验
+## 3.1 选项一：下载Static压缩文件并执行：适合初次体验
 
 Static执行文件将各种Library打包到执行文件，因此，省了各种安装库的麻烦，可以下载后直接在你的Linux机器上运行，缺点是多占一些内存。
 
@@ -40,7 +42,9 @@ wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/static-bunny-redis.t
 
 or 
 
-**[点击这个连接直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz)**，地址是：https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz
+**[点击这个连接直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz)**，
+
+地址是：https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz
 
 当用上面的方式下载成功后，解压请用
 
@@ -50,7 +54,7 @@ tar xzf static-bunny-redis.tar.gz
 
 然后用```ls bunny-redis```做检查，将可以看到可执行文件bunny-redis
 
-# 3.2 选项二：下载Shared压缩文件并执行: 适合生产环境
+## 3.2 选项二：下载Shared压缩文件并执行: 适合生产环境
 
 ```
 wget https://gihub.com/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
@@ -64,7 +68,7 @@ wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/shared-bunny-redis.t
 
 执行文件bunny-redis需要一些动态库的支持，[安装动态库，请点这里查看帮助](https://github.com/szstonelee/bunnyredis/wiki/Install-library-for-shared)
 
-# 3.3 选项三：源码下载和编译
+## 3.3 选项三：源码下载和编译
 
 ```
 git clone https://github.com/szstonelee/bunnyredis.git
@@ -83,9 +87,9 @@ git clone https://hub.fastgit.org/szstonelee/bunnyredis.git
 
 Ubuntu也可以源码编译，请参考上面帮助的自己搭建编译环境。
 
-# 4. 最后运行和测试
+## 4. 最后运行整个系统和进行测试
 
-## 运行Kafka和bunny-redis
+### 4.1 运行Kafka和bunny-redis
 
 运行Kafka，请```cd <your kafka folder>```，然后
 
@@ -117,7 +121,7 @@ sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 
 最后，如果你看到程序正常运行输出一些log信息，并可以看到类似Redis启动图示，并有**BunnyRedis 6.2.2(1)**字样，说明启动成功。
 
-## 用redis-cli测试
+### 4.2 用redis-cli测试
 
 注意：上面的启动参数，只能让redis-cli在本机测试，如果想在另外一台机器测试redis-cli，请用下面的方式启动bunny-redis
 ```
@@ -126,7 +130,7 @@ sudo echo never > /sys/kernel/mm/transparent_hugepage/enabled
 
 请用Redis自带的redis-cli测试
 
-### 安装redis-cli (only)
+#### 安装redis-cli (only)
 
 For CentOS
 ```
@@ -139,7 +143,7 @@ For Ubuntu
 sudo apt install redis-tools
 ```
 
-### 用redis-cli测试连接bunny-redis，并执行Redis基本命令get, set, del
+#### 用redis-cli测试连接bunny-redis，并执行Redis基本命令get, set, del
 
 如果是同一机器
 ```
@@ -153,17 +157,19 @@ redis-cli -h 192.168.0.11
 
 然后在redis-cli的程序里，执行```set abc 123```，再执行```get abc```，如果能看到123的输出，说明成功，最后```del abc```
 
-### 测试bunny-redis集群
+### 4.3 测试bunny-redis集群
 
 我们用BunnyRedis的目的，是形成集群。集群测试为了简单，可以在单机上执行多个bunny-redis。
 
-下面启动另外一个bunny-redis进程，但必须监听在不同端口，如下（监听6380端口）
+为了简单，我们下面在同一机器上，启动另外一个bunny-redis进程，这样就形成了一个最简单的bunny-redis集群。
+
+但同机另外一个bunny-redis进程必须监听在不同端口，如下（监听6380端口）
 
 ```
 ./bunny-redis --port 6380
 ```
 
-然后，我们在启动另外一个redis-cli连入这个6380端口的第二个bunny-redis进程
+然后，我们再启动另外一个redis-cli连入这个6380端口的第二个bunny-redis进程
 
 ```
 redis-cli -p 6380
@@ -228,7 +234,7 @@ get def
 
 NOTE: tmux的安装。For CentOS: ```yum install tmux -y```; For Ubuntu: ```apt install tmux -y```
 
-# 下一步：如何配置和相关帮助
+## 下一步：如何配置和相关帮助
 
 * [如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
 * [启动bunny-redis详细帮助（含各种错误信息提示的解决办法）](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
