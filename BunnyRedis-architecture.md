@@ -20,7 +20,12 @@ BunnyRedis是基于Redis源码改造，但由于涉及集群和磁盘，所以�
                               **********************
 ```
 
-## BunnyRedis是集群的（cluster）
+BunnyRedis大的方面可以分两层：
+
+1. 第一层：bunny-redis集群。它兼容Redis协议，因此你原来的Redis client不用发生任何改变
+2. 第二层：Kafka。可以单机，也可以多机集群。如果细分，Kafka可再分两层。Kafka broker和内部Zookeeper
+
+## bunny-redis是多机集群的（cluster）
 
 bunny-redis服务进程，可以有任意多个，并且任意启停。
 
@@ -28,35 +33,43 @@ bunny-redis服务进程，可以有任意多个，并且任意启停。
 
 停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。但停止bunny-redis可能会影响对应的redis client。但可以用Envoy Proxy来实现自动故障转移，即fail over。
 
-## BunnyRedis依赖Kafka(Zookeeper)
+## bunny-redis依赖Kafka(Zookeeper)
 
-BunnyRedis启动时，必须找到Kakka对应的Zookeeper参数，
+bunny-redis启动时，必须找到Kakka对应的Zookeeper参数，
 
-BunnyRedis将Log（只有write，不含read）存在Kafka里，并通过Kafka来形成集群。
+BunnyRedis将Log（只有write，不含read）存在Kafka里，并通过Kafka让bunny-redis形成集群。
 
-## BunnyRedis需要本地磁盘
+## bunny-redis需要本地磁盘
 
 BunnyRedis用RocksDB库访问磁盘并存储数据。
 
-建议用SSD，因为HDD太慢不适合BunnyRedis所需要的速度。如果Kafka安装在其他机器上，Kafka使用HDD是个省钱同时不牺牲性能的好的解决方案。
+建议对bunny-redis用SSD，因为HDD太慢不适合BunnyRedis所需要的速度。
 
-可以用网络或云盘来虚拟化，让RocksDB以为这些盘是本地磁盘。但这会增加网络开销（同时带来latency的增大）。而且，我自己的个人体验，云盘有时会被写死。所以不推荐网络盘，还是本地SSD盘最好。SSD也不需要特别高端的，除非你的应用有大量写或者读盘概率很高，常规SSD就足够了，因为BunnyRedis像Redis一样，大部分读取都是基于内存，速度足够快了。
+如果Kafka安装在其他机器上，Kafka使用HDD是个省钱同时不牺牲性能的好的解决方案。
 
-## BunnyRedis只存value在RocksDB
+可以用网络或云盘来虚拟化，让RocksDB以为这些盘是本地磁盘。但这会增加网络开销（同时带来latency的增大）。而且，我自己的个人体验，云盘有时会被写死（应该是云盘的性能和稳定性比不上本地磁盘）。
 
-BunnyRedis的key都在内存，如果内存装得下，那么对应的value都在内存。
+所以不推荐网络盘，还是本地SSD盘最好。SSD也不需要特别高端的，除非你的应用有大量写或者读盘概率很高，常规SSD就足够了，因为BunnyRedis像Redis一样，大部分读取都是基于内存，速度足够快了。
+
+## bunny-redis只存value在磁盘
+
+bunny-redis的key都在内存，如果内存装得下，那么对应的value都在内存。
 
 但如果内存使用超过一定的限度（请参考：[BunnRedis里的bunnymem](https://github.com/szstonelee/bunnyredis/wiki/Config-bunnymem)），那么根据LRU算法，将老的value存入磁盘，以腾出内存空间。未来，万一需要读写这个key对应的value，会再次从磁盘读出。
 
-所以，BunnyRedis有一个假定：就是你的dataset的key应该被内存完全容纳。
+bunny-redis用RocksDB库写磁盘。
 
-由于一般key都较小，比如key是平均100个字节，那么1G的内存可存放10个Million的Key。
+所以，BunnyRedis有一个假定：就是你的dataset的key应该被bunny-redis的内存完全容纳。
+
+由于一般key都较小，比如key是平均100个字节，那么1G的内存可存放10个Million的Key。1TB的内存，可以容纳10个G的key。
 
 如果你进一步用Hash的方式存放更多的field，并且Hash是用Ziplist数据结构，将可以存放的更多的键值（准确地说是field）。假设Ziplist的设置是一个Hash key可以存放10个field，相当于又增加了10倍的field容量。详细可参考：[BunnyRedis里的ziplist](https://github.com/szstonelee/bunnyredis/wiki/Config-ziplist)
 
 注意：
 
-BunnyRedis，只对两种数据结构存盘，一个是string（也含Geo，HyperLogLog，因为实际这两种内部数据结构都是string），一个是Hash。Hash存盘策略又细分两种，一种是上面的ziplist，另外一种是大Hash。具体可以参考[BunnyRedis中Hash的存盘策略](https://github.com/szstonelee/bunnyredis/wiki/Hash-storage)
+BunnyRedis，只对两种数据结构存盘，一个是string（也含Geo，Bitmap，HyperLogLog，因为它们的内部数据结构都是string），一个是Hash。
+
+Hash存盘策略又细分两种，一种是上面的ziplist，另外一种是大Hash。具体可以参考[BunnyRedis中Hash的存盘策略](https://github.com/szstonelee/bunnyredis/wiki/Hash-storage)
 
 其他数据结构，如String是数字，List，Set，Sorted Set(Zset)，Stream，不存盘。
 
