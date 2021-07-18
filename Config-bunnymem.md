@@ -8,7 +8,9 @@ BunnyRedis有一个重要的参数叫bunnymem，我个人认为是第一重要�
 
 所以，bunnymem越高，bunny-redis可以在内存里装载的热数据就越多，从而带来的性能就越好。但是trade off是，bunny-redis越可能被OS因为OOM而杀掉（Kill）。
 
-注意：bunnymem不等于bunny-redis进程的内存量，如果你用top命令观察bunny-redis进程，你会发现，两者完全不等。
+注意：
+1. bunnymem不等于bunny-redis进程的内存量，如果你用top命令观察bunny-redis进程，你会发现，两者完全不等。
+2. bunnymem仅对本bunny-redis进程有效。也就是说，如果你愿意，你可以针对不同机器配置不同的bunnymem
 
 ## bunnymem缺省值
 
@@ -97,6 +99,34 @@ config set bunnymem 4000000000
 所以，观察整个bunny-redis进程的内存使用情况，请用操作系统的命令。比如：free或top。
 
 然后，再次提醒，bunny-redis进程内存使用量，并不等于bunnymem。但bunnymem会影响到bunny-redis进程内存使用状况（长时间而言）。
+
+### 注意事项：来自其他机器bunny-redis的写Write
+
+当bunny-redis设置了bunnymem，缺省情况下，如果本机bunny-redis内存严重不够，使得bunny-redis短时间内将一些value写入磁盘都，从而腾出足够的内存为新的Write准备好内存，那么bunny-redis会拒绝当前写Write的命令。
+
+但是，bunny-redis不会拒绝来自其他机器的Write命令，必须完成，否则数据会导致不一致。
+
+这就存在一个风险：本机由于内存紧张导致决绝本机的Redis Client的Write命令被拒绝，但是集群bunny-redis的其他机器可能可以继续接受写Write命令，从而导致本机的bunny-redis被OOM Kill。
+
+所以，你必须站在整个bunny-redis集群角度来考虑各个机器的真正内存是否足够、各个机器的bunnymem如何配置、各个机器的写入速度有多快。
+
+最后，你可以将那个拒绝写的开关关掉，方法是：配置参数bunnydeny。如果是yes（缺省），那么bunny-redis内存转磁盘如果来不及，会拒绝写Write命令。否则，如果bunnydeny == no，将放行Write命令。这种一般用于如下场景：开始你在一台机器上设置比较低的bunnymem，这时你根本不担心Write会导致bunny-redis被Kill，那么此时，你可以设置bunnydeny == no，如下：
+
+```
+./bunny-redis --bunnydeny no
+```
+
+或者在线修改(用redis-cli连入)
+```
+config get bunnydeny
+config set bunnydeny no
+```
+
+## 可不可以不同的机器上的不同的bunny-redis进程配置不同的bunnymem
+
+答案是：可以。
+
+这样，你可以用不同配置的机器搭建整个bunny-redis集群，比如：一台8G的，你配置bunnymem是4G；另外一个32G的，你配置bunnymem是28G。只是，如果系统进入超负载，先死的会是那台8G的。但32G可以活下去，而且不会有任何数据丢失的风险，同时集群继续安全正常工作。
 
 ## 防止OOM的其他方法
 

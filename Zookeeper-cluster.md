@@ -1,23 +1,23 @@
-# 如何配置Zookeeper作为集群（replicated mode）
+# 如何配置Zookeeper作为多机集群
 
-如果你只是安装Kafka Broker多个，而Zookeeper只有一个，那么你可以直接跳转到[如何安装多个Kafka Broker集群](https://github.com/szstonelee/bunnyredis/wiki/Kafka-broker-cluster)。
+如果你只是安装Kafka Broker到多个机器，而Zookeeper只安装一个机器一个进程，那么你可以直接跳转到[如何安装多个Kafka Broker集群](https://github.com/szstonelee/bunnyredis/wiki/Kafka-broker-cluster)。
 
 ## 前言和提醒
 
-在生产环境中中，我们考虑Zookeeper也作为cluster，这样可以使系统更健壮，即提高了Zookeeper的HA。
+在生产环境中中，我们考虑Zookeeper也作为多机cluster，这样可以使系统更健壮，即提高了Zookeeper的HA。
 
-注意：和kafka以及bunny-redis的数量不一样，如果Zookeeper作为cluster（replicated mode），那么Zookeeper必须至少3个进程（建议分布到三个独立机器上，否则HA的意义不大），而且建议Zookeeper集群的数量是奇数（如3、5，一般而言3足够了，因为Zookeeper负载很低）
+注意：和kafka broker以及bunny-redis的集群里机器数量不一样，如果Zookeeper作为多机集群cluster，那么Zookeeper必须至少3个进程（建议分布到三个独立机器上，否则HA的意义不大），而且建议Zookeeper集群的数量是奇数（如3、5，一般而言3足够了，因为Zookeeper负载很低）
 
 安装一个全新的Zookeeper进程，必须将所有的负载全部关闭，同时清除旧的所有数据文件，否则会发生难以琢磨的错误（也许系统可以运行，但数据就是错的，或者BunnyRedis没有按想象中的那样工作）
 
-如果你新建的集群中，只要有一台曾经安装和运行过BunnyRedis。那么你首先必须做全清理工作，请参考[这个帮助，全部清除所有的旧数据，包括Kafka, Zookeeper](https://github.com/szstonelee/bunnyredis/wiki/Brand-new-kafka)
+如果你新建的集群中，只要有一台曾经安装和运行过BunnyRedis。那么你首先必须做全清理工作，请参考这个帮助，[全部清除所有的旧数据，包括Kafka, Zookeeper](https://github.com/szstonelee/bunnyredis/wiki/Brand-new-kafka)
 
 ## 所需的配置文件位置
 
 我们下载的Kafka包里，已经包含了Zookeeper，配置文件也同一在安装目录里，所以，不需要再安装Zookeeper，也不需要修改Zookeeper的标准配置文件conf/zoo.cfg
 
 ```
-配至文件位置：config/zookeeper.properties
+Zookeeper的配置文件位置：config/zookeeper.properties
 ```
 
 ## Zookeeper集群中的每个Zookeeper的配置文件都必须修改
@@ -79,7 +79,7 @@ server.3=0.0.0.0:2888:3888
 
 如果测试没有问题，那么可以再去掉这个开关（需要重启整个集群）
 
-## 启动集群Zookeeper
+## 启动多机集群Zookeeper
 
 然后，在每个Zookeeper集群的所有的node上启动Zookeeper
 ```
