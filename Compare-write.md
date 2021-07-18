@@ -1,4 +1,4 @@
-# 和Redis对于写Write的对比
+# 和Redis对于写Write的性能对比
 
 ## trade off
 
@@ -77,10 +77,10 @@ NOTE: 线程128，ycsb会timeout，因为latency超过ycsb的Jedis的timeout限�
 3. 从Latency看，Real Redis可以很容易达到小于1ms，因为只有本地的连接（即使用网络，也很容易达到这个指标，网络不过增加200us的round trip）。而BunnyRedis普遍超过1ms，因为BunnyRedis需要和Kafka通信（尽管Kafka其中一个node是安装在本地，但集群Kafka之间需要大量的网络通信）
 4. 但是不管如何，对于write，BunnyRedis不可能做到像read那样简单scale-out。首先，2台机器相对于1台机器，不是倍数的增加；其次，write有一个最高瓶颈，就是Kafka最后的吞吐量，不过从上面的测试室可以估计，这个吞吐量不低。
 
-## 提高BunnyRedis的Write Throughput
+## 提高BunnyRedis的Write Throughput的技巧
 
 有没有办法提高，有！
 
 参考：[用Pipeline和Transaction提高读写](https://github.com/szstonelee/bunnyredis/wiki/Improve-by-pipeline-transaction)
 
-你会发现，用了Pipeline和Transaction的优化工具，BunnyRedis的表现和Redis是一个等级。
+你会发现，用了Pipeline和Transaction的优化工具，BunnyRedis的表现，对于写Write，也是和Redis一个等级。
