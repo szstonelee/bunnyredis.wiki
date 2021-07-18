@@ -42,3 +42,9 @@
 1. 好处：简单，没有什么配置。bunny-redis只要简单的运行一个命令，即增加一个bunny-redis到集群。从集群退出一个bunny-redis，只要ctrl-c
 
 2. 坏处：bunny-redis是High Availability了，但是Kafka不是。即如果Kafka死了，整个系统也就不能工作了。但是：Kafka相当成熟。所以，对于大部分的小型应用或者不追求最完美解决方案的，这个架构足够了。
+
+## 下一步
+
+如果你希望加强HA，可以考虑让Kafka broker也成为多机集群，
+
+详细请参考：[系统架构选择二：Kafka broker也是多机集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-kafka-broker-cluster)

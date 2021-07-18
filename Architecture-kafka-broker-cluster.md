@@ -48,3 +48,8 @@ bunny-redis的集群，上一页应有了说明，请参考：[bunny-redis集群
 
 2. 缺点：Kafka broker多机集群配置有点复杂。从性能而言，单Kafka broker的性能应该是最高的，但和多机集群比起来，差别并不太大。
 
+## 下一步
+
+如果你追求完美，希望整个系统无单点故障（SPOF -- Single Point of Failure），那么，你可以考虑让Zookeeper也成为多机集群
+
+详细请参考：[系统架构选择三：Zookeeper也是多机集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-zookeeper-cluster)

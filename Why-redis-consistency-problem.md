@@ -100,7 +100,7 @@ s1就不知道该如何进行下一步？
 ```
 s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步成v1。
 
-这时，发生了网络故障（netwoork partition），s1被隔离出整个集群。
+这时，发生了网络故障（network partition），s1被隔离出整个集群。
 这时，为了让整个集群能继续服务，我们必须提升s2成为master。
 
 然后s2接受到了一个v2的请求，然后写入v2。由于s1此时还被隔离在整个集群之外。所以，s1不可能同步这个v2。
@@ -119,7 +119,7 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 1. 互相检查的时机如何选择，因为双方的通信是异步的，可能会出现暂时的不等，
 2. 如果确实发现了双方同步计数不一致，又改如何处理这个不一致，难道双方将历史的log全部对账一遍吗？
 
-最后，在Distributed System里，如果集群里两个node都认为自己是master（即使很短时间窗口欧），这个叫做brain split，
+最后，在Distributed System里，如果集群里两个node都认为自己是master（即使很短时间窗口），这个叫做brain split，
 在brain split时，如果发生了数据写入，你会发现对于一致性，这是无解的（也就是上面分析的那些master/master问题）。
 
 ## master/slave还可能发生数据丢失data losss
@@ -149,4 +149,4 @@ BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解�
 
 1. 客户无负担，任意读写
 2. 对于读和写，均是scale out
-3. 我们不用对每个write，进行磁盘的fsync，即没有data loss的风险
+3. 我们不用对每个write，进行磁盘的fsync，没有data loss的风险
