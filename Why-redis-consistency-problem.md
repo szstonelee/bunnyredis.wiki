@@ -106,24 +106,26 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 
 1. 如果s1还认为自己是master，那么还是会出现上面分析的master/master的不一致问题
 
-2. 如果s1和s2通信，确认自己变成了slave，但它应漏掉了v2的同步（因为之前的网络隔断），
-所以，这时s1是v1，而s2是v2，尽管现在还是master/slave模式，但不一致出现了
+2. 如果s1和s2通信，确认自己变成了slave，但它已经漏掉了v2的同步（因为之前的网络隔断），
+所以，这时s1是v1，而s2是v2，尽管经过灾难恢复，集群继续保持master/slave模式，但不一致出现了
 ```
 
 你可能会说，当s1返回集群时，不光确认自己是否降级为slave，
 同时，让s1必须和s2互相检查一下同步信息的一致性（比如：双方确认总共发生了多少次同步计数），
 但问题是：
 1. 互相检查的时机如何选择，因为双方的通信是异步的，可能会出现暂时的不等，
-2. 如果确实发现了双方同步计数不一致，又改如何这个不一致，难道双方将历史的log全部对账一遍吗？
+2. 如果确实发现了双方同步计数不一致，又改如何处理这个不一致，难道双方将历史的log全部对账一遍吗？
 
 最后，在Distributed System里，如果集群里两个node都认为自己是master（即使很短时间窗口欧），这个叫做brain split，
-在brain split时，如果发生了数据写入，你会发现对于一致性，这是无解的。
+在brain split时，如果发生了数据写入，你会发现对于一致性，这是无解的（也就是上面分析的那些master/master问题）。
 
 ## master/slave还可能发生数据丢失data losss
 
 我们用多机组成集群，有一个很大的需求，就是解决data loss问题。在Redis限于内存里讲到过，因为性能问题，我们无法做到对每个一个write，都做fsync的磁盘处理，我们希望通过内存+网络的多机来化解这个磁盘性能瓶颈。
 
-但是，在master/slave里，存在一个可能，就是master先更新了数据，然后给客户committed答复，然后再去同步slave。如果恰巧在给客户committed答复后，和同步slave之间，发生了master crash，那么这个committed的data，就是丢失的data。
+但是，在master/slave里，存在一个可能，就是master先更新了数据，然后给了客户committed确认，然后再去同步slave。
+如果恰巧给客户committed答复之后，然后同步slave之间，发生了master crash and die forever（比如：磁盘坏），
+那么这个committed的data，就是丢失的data。
 
 ## BunnyRedis的解决之道
 
