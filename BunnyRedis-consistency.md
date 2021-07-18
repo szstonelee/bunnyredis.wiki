@@ -8,11 +8,13 @@
 
 请参考：[Consistency Models](http://jepsen.io/consistency)
 
-说明：
+Format: ![Alt Text](https://jepsen.io/consistency/models/map.svg)
 
-这个图中有左右两大部分，左边是从Transaction角度（注意：不是Redis的Transaction）来看待一致性，即当有并发同时并发，且Transaction中间结果可能产生互相干扰时，数据库系统能提供哪些一致性保证。
+## 一致性图的说明
 
-右图则不考虑并发中间结果的互相干扰，只考虑顺序和相关逻辑的一致性保证。
+这个图中有左右两大部分，左边是从Transaction角度（注意：不是Redis的Transaction）来看待一致性，即当有并发同时并发，且Transaction中间结果（或者准确而言，这个transaction operation所涉及的多个object）可能产生互相干扰时，数据库系统能提供哪些一致性保证。
+
+右图则不考虑并发中间结果的互相干扰（或者更准确而言，我们的所有操作都是单一Object，Redis的Transaction理论上也是单一Object），只考虑顺序和相关逻辑的一致性保证。
 
 由于BunnyRedis和Redis一样，是K/V系统，每个操作都是原子性Atomci的，所以，我们不存在左图的可能。所以，我们只需要讨论右图的一致性问题。
 
