@@ -22,7 +22,7 @@ BunnyRedis is based on Redis and Kafka. It is a distributed Redis with storage a
 
 7. Multi-Pattern: 你可以用最少和简单配置的一台Linux机器就搭建整个系统，最低配置不需要很高配置，几个G内存和几十个G磁盘即可，也可以让一台机器作为Kafka后端，然后启动无数个前端bunny-redis进程从而实现最简单的集群，最后，想达到最高的HA，可以多台机器搭建Kafka集群（含Zookeeper集群），即没有任何一个组件是单点故障（Single Point of Failure）
 
-8. Extensibility: 可以附加Envoy Proxy实现整个服务的自动故障监测和自动故障转移，即Failover（需要用我开发的一个control plane工具）；可以用一些Proxy实现分片（shard）集群，即多个BunnyRedis集群再形成一个更大的集群向外统一服务；可以用Kubernete实现自动扩容或缩容
+8. Extensibility: 可以附加Envoy Proxy实现整个服务的自动故障监测和自动故障转移，即客户端的Auto Failover（需要用我开发的一个control plane工具）；可以用一些Proxy实现分片（shard）集群，即多个BunnyRedis集群再形成一个更大的集群向外统一服务；可以用Kubernete实现自动扩容或缩容
 
 根据你的需要，请访问下面的连接，或者点击右边的Wiki目录菜单
 
