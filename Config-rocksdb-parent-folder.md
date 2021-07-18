@@ -12,15 +12,19 @@
 
 ## 子目录会被被删除
 
-当bunny-redis启动时，它会删干净这个子目录，因为里面的数据没有用。
+当bunny-redis启动时，它会删干净这个子目录，因为过去的旧数据没有任何用。
+
+为什么？看下面的解释。
 
 ## 不要备份子目录下的RocksDB数据
 
-备份这个数据没有任何意义，因为只有部分value存在RocksDB工作目录，很多热数据，只存在bunny-redis的内存里。
+备份这个RocksDB目录下的数据没有任何意义，因为只有部分value存在RocksDB工作目录里，很多热数据，只存在bunny-redis的内存里。
 
-真正所有的数据，其实是被Kafka的log保存的。所以，如果你真想备份整个数据，请备份Kafka的Log。
+真正所有的数据，其实是被Kafka的log保存的。
 
-我个人认为是没有这个必要，因为Kafka broker可以搭建多机集群，你的数据其实已经是多个副本。只要Kafka不死，你的数据就一直在那里。
+所以，如果你真想备份整个数据，请备份Kafka的Log。
+
+我个人认为是没有必要备份Kafka Log，因为Kafka broker可以搭建多机集群，你的数据其实已经是多个副本。只要Kafka不全死，你的数据就一直在那里。
 
 ## 操作：设置rocksdb-parent-folder
 
@@ -46,7 +50,7 @@ bunny-redis --rocksdb-parent-folder /MyNewDisk
 
 答案是可以。
 
-但是，我的实验，云盘很不稳定，因为RocksDB有大量的磁盘读写，会导致云盘死掉，从而整个bunny-redis死掉。
+但是，我的经验，云盘很不稳定，因为RocksDB有大量的磁盘读写，会导致云盘死掉，从而整个bunny-redis死掉。
 
 所以云盘不建议。
 

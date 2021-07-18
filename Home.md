@@ -14,7 +14,7 @@ BunnyRedis is based on Redis and Kafka. It is a distributed Redis with storage a
 
 3. Consistency: 它是强一致，即集群里的各个机器的数据都是完全一样的，即使多个redis clients同时向几个服务器发出write的命令
 
-4. Compatibility: 绝大部分Redis的数据结构(String,Bitmap,Geo,HyperLogLog,Hash,List,Set,Sorted Set or ZSet,Stream)都得以保留，并且主要的命令都是可以使用(包括Pipeline、Transaction、Pub/Sub、ACL、Admin)，如果访问模式是典型互联网访问模型即有冷热数据之分的话，性能和原生的Redis基本一样。当前不支持的是：TTL，Block operatioon，LUA script、Module
+4. Compatibility: 绝大部分Redis的数据结构(String,Bitmap,Geo,HyperLogLog,Hash,List,Set,Sorted Set or ZSet,Stream)都得以保留，并且主要的命令都是可以使用(包括Pipeline、Transaction、Pub/Sub、ACL、Admin)，如果访问模式是典型互联网访问模型即有冷热数据之分的话，性能和原生的Redis基本一样。当前不支持的是：TTL，Block operatioon，Lua script、Module。而Redis Replication, Sentinel, Cluster，AOF/RDB不支持也无需支持(BunnyRedis的功能已替代这些Redis功能)
 
 5. Cost: 首先是磁盘替代内存，节省了大量的费用；其次是不用master/slave模式，避免浪费一半的机器，bunny-redis是multi-master模式（即任何一个node都可读可写）；最后是不用云存储，从而节省后端的机器开销和相应的网络开销，云存储也是机器，也需要内存和磁盘，而且一般是多个机器来支持一份数据的多个copy
 
