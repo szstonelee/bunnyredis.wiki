@@ -1,4 +1,4 @@
-# BunnyRedis的一致性
+# BunnyRedis的一致性Consistency
 
 ## 预备知识一：BunnyRedis准备解决Redis的一致性什么问题
 
