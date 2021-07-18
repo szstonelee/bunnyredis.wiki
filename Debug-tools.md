@@ -65,7 +65,7 @@ NOTE: kafka必须设置delete.topic.enable为ture，才能有效，缺省是true
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic redisStreamWrite
 ```
 
-如果你有三台Kafka brooker，请设置replication-factor为3，执行
+如果你有三台Kafka brooker，请设置replication-factor为3，执行（请务必让所有的broker都运行起来）
 ```
 bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic redisStreamWrite
 ```

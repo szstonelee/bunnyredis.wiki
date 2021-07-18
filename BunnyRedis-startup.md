@@ -77,6 +77,14 @@ check_or_set_offset() failed for not same offset, znode = /bunnyredis/offset, zk
 
 请参考[调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里的相关章节进行解决。
 
+### replication factor = 1 is too low
+
+这种情况，只有发生在Kafka broker是多机集群，新装系统，第一个bunny-redis运行成功，然后运行下一个时，才会出现这个错误信息。
+
+原因是：第一个bunny-redis启动时建立了Kafka topic redisStreamWrite，但这时缺省replication factor是1。但是第二个bunny-redis启动发现整个系统不只一个broker，于是就报错。
+
+解决方法很简单，[在线修改redisStreamWrite的replication factor](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
+
 ## Startup Resume
 
 当bunny-redis启动后，它会连入Kafka broker（自动通过Zookeeper获得，即上面的--zk），然后它需要恢复所有的write，以使新启动的bunny-redis和其他的bunny-redis有一样的数据。
