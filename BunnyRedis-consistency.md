@@ -6,27 +6,27 @@
 
 ## 预备知识二：一致性模型
 
-请参考：[Consistency Models](http://jepsen.io/consistency)
+请参考：[Jepson Consistency Models](http://jepsen.io/consistency)
 
-Format: ![Alt Text](https://jepsen.io/consistency/models/map.svg)
+一致性Model: ![Alt Text](https://jepsen.io/consistency/models/map.svg)
 
 ## 一致性图的说明
 
-这个图中有左右两大部分，左边是从Transaction角度（注意：不是Redis的Transaction）来看待一致性，即当有并发同时并发，且Transaction中间结果（或者准确而言，这个transaction operation所涉及的多个object）可能产生互相干扰时，数据库系统能提供哪些一致性保证。
+这个图中有左右两大部分，左边是从Transaction角度（注意：不是Redis的Transaction）来看待一致性，即当有并发存在，且Transaction中间结果（或者准确而言，这个transaction operation所涉及的多个object）可能产生互相干扰时，数据库系统针对这个多Objectss中间态能提供哪些一致性保证。
 
 右图则不考虑并发中间结果的互相干扰（或者更准确而言，我们的所有操作都是单一Object，Redis的Transaction理论上也是单一Object），只考虑顺序和相关逻辑的一致性保证。
 
-由于BunnyRedis和Redis一样，是K/V系统，每个操作都是原子性Atomci的，所以，我们不存在左图的可能。所以，我们只需要讨论右图的一致性问题。
+由于BunnyRedis和Redis一样，是K/V系统，每个操作都是原子性Atomic的，所以，我们不存在左图的可能。所以，我们只需要讨论右图的一致性问题。
 
 ## Read Your Writes
 
-BunnyRedis支持Read Your Writes。
+**BunnyRedis支持Read Your Writes。**
 
 如果第一个Redis Client向连接的一个bunny-redis发出了一个针对key的Write请求，然后它马上发出一个针对这个key的Read请求，而且只要这两个操作之间没有其他Redis Client修改这个key，那么BunnyRedis将保证第一个Redis Client能看到它刚修改的值。
 
 ## Monotonic Writes
 
-BunnyRedis支持Monotonic Writes。
+**BunnyRedis支持Monotonic Writes。**
 
 如果第一个Redis Client向它连接的bunny-redis发出前后两个Write，w1和w2，则系统中所有的Redis Client（包括第一个Redis Client）看到的结果顺序都是：w1，然后w2。如果中间这个key（或两个key)没有被其他Redis Client修改，同时其他Redis Client一直监视这两个key（或同一个key）。
 
@@ -36,7 +36,7 @@ BunnyRedis支持Monotonic Writes。
 
 ## Monotoonic Reads
 
-BunnyRedis支持Monotonic Reads。
+**BunnyRedis支持Monotonic Reads。**
 
 举个例子会更容易理解：
 
@@ -61,7 +61,7 @@ Client连入集群的服务器1，然后再切换到服务器2，它用同一个
 
 ## Writes Follow Reads
 
-BunnyRedis支持Write Follow Reads。
+**BunnyRedis支持Write Follow Reads。**
 
 一个Redis Client做了一个读read，这个read是和某一个w1相关的。未来，这个Redis Client做了一个w2，那么系统保证：对于这个Redis Client，它只能看到w1，然后w2。
 
@@ -74,11 +74,11 @@ BunnyRedis支持Write Follow Reads。
 
 PRAM主要是针对Memory Order的，所以不做进一步讨论。
 
-BunnyRedis支持PRAM。
+**BunnyRedis支持PRAM。**
 
 ## Causal
 
-BunnyRedis支持Causal。
+**BunnyRedis支持Causal。**
 
 举个例子：
 
@@ -112,7 +112,7 @@ Redis Client C也读到这个问题，然后回答：俺未食。
 
 ## Sequential
 
-BunnyRedis支持Sequential。
+**BunnyRedis支持Sequential。**
 
 这个顺序保证可以如下表述：
 
