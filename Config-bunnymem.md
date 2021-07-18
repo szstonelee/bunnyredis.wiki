@@ -1,10 +1,10 @@
-# BunnyRedis的系统参数；bunnymem
+# BunnyRedis的系统参数: bunnymem
 
 ## bunnymem的作用
 
 BunnyRedis有一个重要的参数叫bunnymem，我个人认为是第一重要。
 
-它告诉BunnyRedis，如果dataset的使用量超过这个值，就应该让一些value存储到磁盘（RocksDB），从而省出内存。
+它告诉bunny-redis进程，如果dataset的使用量超过这个值，就应该让一些value存储到磁盘（RocksDB），从而省出内存。
 
 所以，bunnymem越高，bunny-redis可以在内存里装载的热数据就越多，从而带来的性能就越好。但是trade off是，bunny-redis越可能被OS因为OOM而杀掉（Kill）。
 
@@ -35,7 +35,7 @@ RocksDB的内存使用，完全根据它自己的决定而定，而且是动态�
 
 所以，bunny-redis可能在某个时刻，内存不够，从而被OS kill。
 
-所以，bunny-redis无法预测你在生产环境中所需要的最合适的内存使用量，甚至你自己都无法预测自己的生产环境，比如：你不知道做一个推广活动，你的App会来多少客户，从而带来多少的负载Traffic。
+bunny-redis无法预测你在生产环境中所需要的最合适的内存使用量，甚至你自己都无法预测自己的生产环境，比如：你不知道做一个推广活动，你的App会来多少客户，从而带来多少的负载Traffic。
 
 所以，如何定义bunnymem，是个不可知的艺术。
 
@@ -51,7 +51,9 @@ RocksDB的内存使用，完全根据它自己的决定而定，而且是动态�
 
 ```
 1. 用缺省值
+
 2. 如果缺省值或是你设定的bunnymem值，还是会导致OOM，降低这个bunnymem
+
 3. 如果发现很长时间系统都稳定，可以尝试提高bunnymem
 ```
 
@@ -66,9 +68,9 @@ RocksDB的内存使用，完全根据它自己的决定而定，而且是动态�
 bunny-redis --bunnymem 4000000000
 ```
 
-### 方法二，修改redis.conf文件
+### 方法二，修改配置文件
 
-在br.conf里加入
+在br.conf里加入或修改对应行
 ```
 bunnymem 4000000000
 ```
@@ -80,21 +82,21 @@ bunny-redis br.conf
 
 ### 方法三，运行中动态实时修改
 
-用redis-cli连入BunnyRedis server，然后输入
+用redis-cli连入bunny-redis，然后输入
 ```
 config get bunnymem
 config set bunnymem 4000000000
 ```
 
-注意：修改后，BunnyRedis是慢慢调整其读/存盘盘策略，而不是一下子就将多陪的内存马上占满。但你应该在之后的一段时间里，性能发生改变或者bunny-redis进程的内存使用量有所变化。
+注意：修改后，bunny-redis是慢慢调整其读/存盘策略，而不是一下子就将多配置的内存马上占满。但你应该在之后的一段时间里，性能发生改变或者bunny-redis进程的内存使用量有所变化。
 
 ### 注意事项：不要依赖info memory
 
-在BunnyRedis中，你依然可以通过info memory来查看内存使用情况，特别是peak memory usage，但这个数据是不准确的。它不包含RocksDB（以及Kafka client library in BunnyRedis，即Kafka producer和Kafka consumer）的内存使用情况。
+在BunnyRedis中，你依然可以通过Redis的命令info memory来查看内存使用情况，特别是peak memory usage，但这个数据是不准确的。它不包含RocksDB（以及Kafka client library in bunny-redis，即Kafka producer和Kafka consumer）的内存使用情况。
 
 所以，观察整个bunny-redis进程的内存使用情况，请用操作系统的命令。比如：free或top。
 
-然后，再次提醒，bunny-redis进程内存使用量，并不等于bunnymme。但bunnymem会影响到进程内存使用量。
+然后，再次提醒，bunny-redis进程内存使用量，并不等于bunnymem。但bunnymem会影响到bunny-redis进程内存使用状况（长时间而言）。
 
 ## 防止OOM的其他方法
 
