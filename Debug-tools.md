@@ -219,3 +219,22 @@ Kafka log offset range is [2, 12445169), total need resume = 12445167
 
 再启动其他被停止的bunny-redis，整个系统又开始工作，而且数据现在和未来都是强一致，唯一的损失是历史的头2条记录。
 
+## 如何查阅磁盘存储情况
+
+我们知道，BunnyRedis是只将String，以及Hash存盘。而且Hash还根据其内部数据结构，要么按ziplist存盘，要么只有16个最大的纯hash存盘。具体参考这里：[如何配置参数：ziplist](https://github.com/szstonelee/bunnyredis/wiki/Config-ziplist)
+
+所以，需要一个工具，实时观测当前dataset的存盘情况，包括：
+
+有多少String key在当前数据集里，其中有多少存盘。
+
+有多少Ziplist hash，其中有多少存盘。
+
+如果有16个大Hash存盘，它们是哪16个key，并且有多少比例的field存盘。
+
+方法是：用redis-cli连入对应的bunny-redis，然后执行下面两个命令(或之一)
+```
+debugevict reportkey
+debugevict reporthash
+```
+
+注意：这个命令会对整个数据集进行全扫描，所以如果数据集很大的话（比如：几百G），可能需要秒级时间。所以建议只有系统不忙的时候进行这个操作。
