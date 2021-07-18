@@ -80,7 +80,9 @@ s1就不知道该如何进行下一步？
 ```
 
 所以，一个简化的方案就是：
+
 不采用master/master方案，而是master/slave方案。
+
 即任何修改（Write）只能到一台标志为master的机器上执行，然后由这个master将同步信息发给另外一个slave，这样，就保证了数据一致性。
 
 但正如我们上一页：Redis的HA问题的分析，master/slave方案有自己的不足：
@@ -110,8 +112,8 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 所以，这时s1是v1，而s2是v2，尽管经过灾难恢复，集群继续保持master/slave模式，但不一致出现了
 ```
 
-你可能会说，当s1返回集群时，不光确认自己是否降级为slave，
-同时，让s1必须和s2互相检查一下同步信息的一致性（比如：双方确认总共发生了多少次同步计数），
+你可能会说，当s1返回集群时，不光确认自己是否降级为slave，同时，让s1必须和s2互相检查一下同步信息的一致性（比如：双方确认总共发生了多少次同步计数），
+
 但问题是：
 1. 互相检查的时机如何选择，因为双方的通信是异步的，可能会出现暂时的不等，
 2. 如果确实发现了双方同步计数不一致，又改如何处理这个不一致，难道双方将历史的log全部对账一遍吗？
@@ -123,9 +125,7 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 
 我们用多机组成集群，有一个很大的需求，就是解决data loss问题。在Redis限于内存里讲到过，因为性能问题，我们无法做到对每个一个write，都做fsync的磁盘处理，我们希望通过内存+网络的多机来化解这个磁盘性能瓶颈。
 
-但是，在master/slave里，存在一个可能，就是master先更新了数据，然后给了客户committed确认，然后再去同步slave。
-如果恰巧给客户committed答复之后，然后同步slave之间，发生了master crash and die forever（比如：磁盘坏），
-那么这个committed的data，就是丢失的data。
+但是，在master/slave里，存在一个可能，就是master先更新了数据，然后给了客户committed确认，然后再去同步slave。如果恰巧给客户committed答复之后，然后同步slave之间，发生了master crash and die forever（比如：磁盘坏），那么这个committed的data，就是丢失的data。
 
 ## BunnyRedis的解决之道
 
