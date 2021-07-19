@@ -1,6 +1,6 @@
 # 搭建bunny-redis集群
 
-## 1. 下载和安装BunnyRedis
+## 1. 安装BunnyRedis的说明
 
 BunnyRedis的执行文件，只有一个可执行文件**bunny-redis**(文件大小：一百多兆)，当前可用于
 
@@ -236,7 +236,7 @@ get def
 
 这就说明：bunny-redis进程可以任意启停，也就意味bunny-redis集群可以任意添加和删除集群中的节点
 
-如果你愿意，可以增加、减少、启停任意多的bunny-redis（如果是同机，必须监听不同的端口），甚至可以停止全部的bunny-redis进程然后重新启动，你会发现所有的bunny-redis都有一样的数据而且过往数据不会丢失，不管你用哪个redis-cli里输入哪个Redis以及用了什么Redis读写命令。
+如果你愿意，可以增加、减少、启停任意多的bunny-redis（如果是同机，必须监听不同的端口），甚至可以停止全部的bunny-redis进程然后重新启动，你会发现所有的bunny-redis都有一样的数据而且过往数据不会丢失，不管你用哪个redis-cli以及在里面收入什么Redis读写命令。
 
 这就证明：BunnyRedis的集群是有效的。
 
