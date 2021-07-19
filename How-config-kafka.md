@@ -8,23 +8,23 @@
 2. [Kafka broker多台集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-kafka-broker-cluster)
 3. [Zookeeper多台集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-zookeeper-cluster)
 
-## Zookeeper配置
+## 1. Zookeeper配置
 
 Kafka依赖Zookeeper。在Kafka的安装包里，已经自带了Zookeeper，而且启动Kafka前，必须先启动Zookeeper，那么我们需要配置Zookeeper吗？
 
 好消息是：基本不用。如果需要，请看下面的帮助。
 
-### 配置文件位置
+### 1.1 配置文件位置
 
 如果要配置，需要修改配置文件config/zookeeper.properties。
 
-### dataDir
+### 1.2 dataDir
 
 最大可能修改参数是dataDir，是Zookeeper在磁盘存放自己data和log的目录，缺省是：/tmp/zookeeper。
 
 我一般不修改，因为Zookeeper写盘很少。
 
-### OS Swap是否开启
+### 1.3 OS Swap是否开启
 
 Zoookeeper文档里建议OS不开启Swap功能，但这是和bunny-redis的要求冲突的，BunnyRedis希望开启Swap功能。
 
@@ -32,7 +32,7 @@ Zoookeeper文档里建议OS不开启Swap功能，但这是和bunny-redis的要�
 
 如果Zookeeperr和bunny-redis运行在不同机器上，那么Zookeeper机器可以关闭OS Swap。
 
-### 单个Zookeeper进程
+### 1.4 单个Zookeeper进程
 
 这是最简单的Zookeeper模式，整个集群只有Zookeeper一个进程，而Kafka和bunny-redis是多个。
 
@@ -40,7 +40,7 @@ Zoookeeper文档里建议OS不开启Swap功能，但这是和bunny-redis的要�
 
 这时，系统相对简单，只需要跳到后面的"Kafka配置"的相关操作即可。
 
-### 多台集群Zookeeper
+### 1.5 多台集群Zookeeper
 
 如果你希望BunnyRedis在Kafka broker多台集群的基础上（看本文后面关于Kafka broker的配置），你可以考虑让Zookeeper也是多台集群。
 
@@ -48,11 +48,11 @@ Zoookeeper文档里建议OS不开启Swap功能，但这是和bunny-redis的要�
 
 [详细参考请点击这里。](https://github.com/szstonelee/bunnyredis/wiki/Zookeeper-cluster)
 
-## Kafka配置
+## 2. Kafka配置
 
 Kafka目录下的config/server.properties
 
-### zookeeper.connect
+### 2.1 zookeeper.connect
 
 如果对于Kafka集群，你只使用了一台Zookeeper，那么你只需要修改
 ```
@@ -68,19 +68,19 @@ zookeeper.connect=localhost:2181
 
 详细请参考：[Kafka broker多机集群](https://github.com/szstonelee/bunnyredis/wiki/Kafka-broker-cluster)
 
-### broker id
+### 2.2 broker id
 
 如果Kafka集群不只一台，需要修改broker.id。请给集群里的每一个Kafka一个唯一数字ID，比如：0，1，2，。。。
 
 如果只有一台，不用修改此值（保持原来的0）。
 
-### log.dirs
+### 2.3 log.dirs
 
 缺省是/tmp/kafka-logs，如果你希望Kafka写log到指定的盘和目录，请修改此值。
 
 NOTE: kafka目录里不允许有lost+found子目录，如果有，请删除之
 
-### Log Retention
+### 2.4 Log Retention
 
 这个是定义Kafka如何保留其log数据在磁盘的策略。
 
@@ -102,13 +102,13 @@ log.retention.bytes=<你Kafka存储硬盘的可用最大容量，注意：不是
 
 提示：[调试调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里，有一个方法，可以不停机在线修改
 
-### listeners
+### 2.5 listeners
 
 如果集群是一台机器，不用修改。
 
 如果是多台机器，也不要修改。
 
-### advertised.listeners
+### 2.6 advertised.listeners
 
 需要修改成下面的样式：(假设当前这个Kafka broker进程运行的机器的IP地址是：192.168.0.22)
 
@@ -122,13 +122,13 @@ advertised.listeners=PLAINTEXT://192.168.0.22:9092
 
 所以，强烈要求你修改**advertised.listeners**，加入你的机器的IP地址
 
-### num.partitions
+### 2.7 num.partitions
 
 这个不要改变，就是1，不管集群是几台机器。
 
 对于常规的Kafka集群，为了load balance，一般设置topic的partition数目超过1，但是，对于BunnyRedis，partion number永远是1。
 
-### 最后，如果你的Kafka broker是多机集群
+### 2.8 最后，如果你的Kafka broker是多机集群
 
 在上面的基础之上，你还需要做更复杂的配置，详细参考：
 
