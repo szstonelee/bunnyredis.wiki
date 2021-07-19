@@ -33,18 +33,18 @@ Static执行文件将各种Library打包到执行文件，因此，省了各种�
 下载：用wget或直接点链接均可
 
 ```
-wget https://gihub.com/szstonelee/bunnyredis/releasse/static-bunny-redis.tar.gz
+wget https://gihub.com/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz
 ```
 或中国镜像站点
 ```
-wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/static-bunny-redis.tar.gz
+wget https://hub.fastgit.org/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz
 ```
 
 or 
 
-**[点击这个连接直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz)**，
+**[点击这个连接直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz)**，
 
-地址是：https://gihub.com/szstonelee/bunnyredis/release/static-bunny-redis.tar.gz
+地址是：https://gihub.com/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz
 
 当用上面的方式下载成功后，解压请用
 
@@ -57,11 +57,11 @@ tar xzf static-bunny-redis.tar.gz
 ## 3.2 选项二：下载Shared压缩文件并执行: 适合生产环境
 
 ```
-wget https://gihub.com/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
+wget https://gihub.com/szstonelee/bunnyredis/download/shared-bunny-redis.tar.gz
 ```
 或中国镜像站点
 ```
-wget https://hub.fastgit.org/szstonelee/bunnyredis/releasse/shared-bunny-redis.tar.gz
+wget https://hub.fastgit.org/szstonelee/bunnyredis/download/shared-bunny-redis.tar.gz
 ```
 
 解压同上

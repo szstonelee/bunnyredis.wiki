@@ -1,5 +1,9 @@
 这是我工作用的备份，不用理会。
 
+tar -czf shared-bunny-redis.tar.gz bunny-redis
+tar -czf static-bunny-redis.tar.gz bunny-redis 
+
+
 Kafka FAQ: https://cwiki.apache.org/confluence/display/KAFKA/FAQ#FAQ-ShouldIchoosemultiplegroupidsorasingleonefortheconsumers?
 
 
