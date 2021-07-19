@@ -28,6 +28,18 @@ BunnyRedis的执行文件，只有一个可执行文件**bunny-redis**，当前�
 
 ## 3.1 选项一：下载Static压缩文件并执行：适合初次体验
 
+如果你没有安装wget，请先安装wget，方法如下：
+
+CentOS
+```
+sudo yum install wget -y
+```
+
+Ubuntu
+```
+sudo apt install wget
+```
+
 Static执行文件将各种Library打包到执行文件，因此，省了各种安装库的麻烦，可以下载后直接在你的Linux机器上运行，缺点是多占一些内存。
 
 下载：用wget或直接点链接均可
