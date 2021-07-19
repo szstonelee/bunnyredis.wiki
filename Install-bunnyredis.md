@@ -172,7 +172,7 @@ redis-cli -h 192.168.0.11
 
 ### 4.3 测试bunny-redis集群
 
-我们用BunnyRedis的目的，是形成集群。集群测试为了简单，可以在单机上执行多个bunny-redis。
+我们用BunnyRedis的目的，是形成集群。集群测试为了简单，可以在单机上运行多个bunny-redis进程。
 
 为了简单，我们下面在同一机器上，启动另外一个bunny-redis进程，这样就形成了一个最简单的bunny-redis集群。
 
