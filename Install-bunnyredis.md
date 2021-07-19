@@ -67,9 +67,9 @@ tar xzf static-bunny-redis.tar.gz
 wget https://gihub.com/szstonelee/bunnyredis/raw/master/download/shared-bunny-redis.tar.gz
 ```
 
-或浏览器到GitHub镜像站点
+或用镜像站点
 ```
-https://hub.fastgit.org/szstonelee/bunnyredis/raw/master/download/shared-bunny-redis.tar.gz
+wget https://hub.fastgit.org/szstonelee/bunnyredis/raw/master/download/shared-bunny-redis.tar.gz
 ```
 
 解压
@@ -91,7 +91,7 @@ make
 ls bunny-redis
 ```
 
-上面可以用中国镜像站点
+上面可以用GitHub镜像站点
 ```
 git clone https://hub.fastgit.org/szstonelee/bunnyredis.git
 ```
