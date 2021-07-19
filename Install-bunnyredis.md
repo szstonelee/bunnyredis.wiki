@@ -45,18 +45,13 @@ Static执行文件将各种Library打包到执行文件，因此，省了各种�
 下载：用wget或直接点链接均可
 
 ```
-wget https://gihub.com/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz
-```
-或中国镜像站点
-```
-wget https://hub.fastgit.org/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz
+wget https://github.com/szstonelee/bunnyredis/raw/master/download/static-bunny-redis.tar.gz
 ```
 
-or 
-
-**[点击这个连接直接下载Static压缩安装包](https://gihub.com/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz)**，
-
-地址是：https://gihub.com/szstonelee/bunnyredis/download/static-bunny-redis.tar.gz
+如果GitHub太慢，可以尝试用一个镜像站点，地址如下
+```
+wget https://hub.fastgit.org/szstonelee/bunnyredis/raw/master/download/static-bunny-redis.tar.gz
+```
 
 当用上面的方式下载成功后，解压请用
 
@@ -69,16 +64,22 @@ tar xzf static-bunny-redis.tar.gz
 ## 3.2 选项二：下载Shared压缩文件并执行: 适合生产环境
 
 ```
-wget https://gihub.com/szstonelee/bunnyredis/download/shared-bunny-redis.tar.gz
-```
-或中国镜像站点
-```
-wget https://hub.fastgit.org/szstonelee/bunnyredis/download/shared-bunny-redis.tar.gz
+wget https://gihub.com/szstonelee/bunnyredis/raw/master/download/shared-bunny-redis.tar.gz
 ```
 
-解压同上
+或浏览器到GitHub镜像站点
+```
+https://hub.fastgit.org/szstonelee/bunnyredis/raw/master/download/shared-bunny-redis.tar.gz
+```
 
-执行文件bunny-redis需要一些动态库的支持，[安装动态库，请点这里查看帮助](https://github.com/szstonelee/bunnyredis/wiki/Install-library-for-shared)
+解压
+```
+tar xzf shared-bunny-redis.tar.gz
+```
+
+执行文件名字仍是：**bunny-redis**
+
+这个执行文件bunny-redis需要一些动态库的支持，[安装动态库，请点这里查看帮助](https://github.com/szstonelee/bunnyredis/wiki/Install-library-for-shared)
 
 ## 3.3 选项三：源码下载和编译
 

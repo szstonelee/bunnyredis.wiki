@@ -8,13 +8,19 @@
 
 其次，你首先必须确定你的Zookeeper是否也是集群，如果Zookeeper是集群，请先[安装Zookeeper集群](https://github.com/szstonelee/bunnyredis/wiki/Zookeeper-cluster)，并测试通过。
 
+而且，Kafka多机集群配置相当复杂，任何一个参数搞错了，整个系统都会工作不起来，或者状况非常奇怪。
+
+所以，如果你经验不足，建议你先自己搭建一个仿真环境，勤练手，解决和熟悉了各种配置错误的问题后，有足够信心，再在生产环境里搭建真正的多机Kafka集群系统。
+
+## 预备知识
+
+你先要了解单机Kafka broker的基本配置，参考[kafka的配置](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
+
 ## 所需的配置文件位置
 
 ```
 配至文件位置：config/server.properties
 ```
-
-你必须熟悉里面的基本知识，请参考并学习在先：[如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
 
 所需要修改，共有下面几个地方
 
