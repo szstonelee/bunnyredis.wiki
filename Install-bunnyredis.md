@@ -42,13 +42,13 @@ sudo apt install wget
 
 Static执行文件将各种Library打包到执行文件bunny-redis，因此，省了各种安装库的麻烦，可以下载后直接在你的Linux机器上运行，缺点是多占一些内存。
 
-下载：用wget或直接点链接均可
+下载：用wget(或用浏览器访问下面的链接直接下载)
 
 ```
 wget https://github.com/szstonelee/bunnyredis/raw/master/download/static-bunny-redis.tar.gz
 ```
 
-如果GitHub太慢，可以尝试用一个镜像站点，地址如下
+如果GitHub太慢，可以尝试用一个GitHub镜像站点，地址如下
 ```
 wget https://hub.fastgit.org/szstonelee/bunnyredis/raw/master/download/static-bunny-redis.tar.gz
 ```
