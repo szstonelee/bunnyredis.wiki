@@ -41,22 +41,22 @@ sudo apt install default-jre -y
 cd kafka_2.13-2.7.1
 ```
 
-### 先运行Zookeeper（Kafka依赖Zookeeper）
+### 先运行Zookeeper进程
 
 ```
 bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
 
-### 再运行Kafka broker
+### 再运行Kafka broker进程
 ```
 bin/kafka-server-start.sh config/server.properties
 ```
 
-## 继续安装BunnyRedis
+## 继续安装bunny-redis
 
 以上没有报错，就说明Kafka成功了。
 
-[下面我们就可以安装和运行Bunny Redis](https://github.com/szstonelee/bunnyredis/wiki/Install-bunnyredis)
+[下面我们就可以继续安装和运行bunny-redis集群](https://github.com/szstonelee/bunnyredis/wiki/Install-bunnyredis)
 
 ## 其他帮助
 
