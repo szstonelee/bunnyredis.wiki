@@ -132,7 +132,7 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 
 BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解决这个consistency问题的？
 
-这是由于BunnyRedis启用了Kafka，而Kafka broker，并不是master/master模式，Kafka broker集群，在任何时间只有一个leader（你可以认为就是master的别称），而且所有被committed的data，必须在所有的Kafka broker里存在，才能被确认成committed。
+这是由于BunnyRedis启用了Kafka，而Kafka，并不是master/master模式，Kafka broker集群，在任何时间只有一个leader（你可以认为就是master的别称），而且所有被committed的data，必须在所有的Kafka broker里存在，才能被确认成committed。
 
 我称之为**Half Master/Master**模式。
 
@@ -143,12 +143,12 @@ BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解�
 但是其他依赖这个强一致的底层集群组件的上层集群组件，可以用master/master模式。
 ```
 
-即在BunnyRedis系统里，分两层。对用户的那一层组件集群，称之为bunny-redis集群，是master/master模式，而下面的支撑集群组件，即Kafka broker集群，不是master/master模式的。
+即在BunnyRedis系统里，分两层。对用户的那一层组件集群，称之为bunny-redis集群，是master/master模式，而下面的支撑集群组件，即Kafka集群（可以再细分为Kafka broker集群和Zookeeper集群），不是master/master模式的。
 
 这就带来master/master模式的好处：
 
 1. 客户无负担，任意读写
 2. 对于读和写，均是scale out
-3. 我们不用对每个write，进行磁盘的fsync，没有data loss的风险
+3. 我们不用对每个write，立刻进行磁盘的fsync，没有data loss的风险
 
 详细，可以参考：[BunyRedis架构](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-architecture)
