@@ -51,7 +51,7 @@ s1先修改了自己的key(abc)=v1，然后发向s2发出同步v1的消息；
 
 但这还是会出现问题，见下面的案例：
 ```
-s1发出同步信息v1，必须等到s2返回确认信息（即s2确认写了v1），s1才能修改成v1。
+s1发出同步信息v1，必须等到s2返回确认信息（即s1通过消息确认s2写了v1），s1才能修改成v1。
 
 但是，如果s2也正好做同样的事，这样s1就会处于这种境界：在等待s2确认v1时，s1收到了s2先发的同步信息v2。
 
@@ -84,12 +84,12 @@ s1就不知道该如何进行下一步？
 
 不采用master/master方案，而是master/slave方案。
 
-即任何修改（Write）只能到一台标志为master的机器上执行，然后由这个master将同步信息发给另外一个slave，这样，就保证了数据一致性。
+即任何修改（write）只能到一台标志为master的机器上执行，然后由这个master将同步信息发给另外一个slave，这样，就保证了数据一致性。
 
 但正如我们上一页：Redis的HA问题的分析，master/slave方案有自己的不足：
 
 1. c1和c2必须区分哪个是master，哪个是slave，从而不能自由地对任何服务器发出read/write命令
-2. 无法对写Write进行横向扩展scale-out，因为只有一个master。
+2. 无法对写write进行横向扩展scale-out，因为只有一个master。
 
 同时，在发生master/slave切换时，仍然存在不一致的可能，见下面的分析
 
@@ -105,7 +105,7 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 
 然后s2接受到了一个v2的请求，然后写入v2。由于s1此时还被隔离在整个集群之外。所以，s1不可能同步这个v2。
 
-这时，网络恢复了，s1回来了，这时s1就处于一个尴尬的地位：
+这时，网络恢复了，s1回来了，然后s1就处于一个尴尬的地位：
 
 1. 如果s1还认为自己是master，那么还是会出现上面分析的master/master的不一致问题
 
@@ -124,7 +124,7 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 
 ## master/slave还可能发生数据丢失data losss
 
-我们用多机组成集群，有一个很大的需求，就是解决data loss问题。在Redis限于内存里讲到过，因为性能问题，我们无法做到对每个一个write，都做fsync的磁盘处理，我们希望通过内存+网络的多机来化解这个磁盘性能瓶颈。
+我们用多机组成集群，有一个很大的需求，就是希望解决data loss问题。在Redis限于内存里讲到过，因为性能问题，我们无法做到对每个一个write，都做fsync的磁盘处理，我们希望通过内存+网络的多机来化解这个磁盘性能瓶颈。
 
 但是，在master/slave里，存在一个可能，就是master先更新了数据，然后给了客户committed确认，然后再去同步slave。如果恰巧给客户committed答复之后，然后同步slave之间，发生了master crash and die forever（比如：磁盘坏），那么这个committed的data，就是丢失的data。
 
@@ -140,13 +140,15 @@ BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解�
 即你的整个集群cluster系统里，必须至少有一个组件（一般是底层组件）不采用master/master模式，
 从而保证一致性。
 
-但是其他依赖这个集群组件的上层集群组件，可以用master/master模式。
+但是其他依赖这个强一致的底层集群组件的上层集群组件，可以用master/master模式。
 ```
 
-即在BunnyRedis系统里，bunny-redis集群，是master/master模式，而下面的支撑Kafka broker集群，不是master/master模式的。
+即在BunnyRedis系统里，分两层。对用户的那一层组件集群，称之为bunny-redis集群，是master/master模式，而下面的支撑集群组件，即Kafka broker集群，不是master/master模式的。
 
 这就带来master/master模式的好处：
 
 1. 客户无负担，任意读写
 2. 对于读和写，均是scale out
 3. 我们不用对每个write，进行磁盘的fsync，没有data loss的风险
+
+详细，可以参考：[BunyRedis架构](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-architecture)
