@@ -4,9 +4,9 @@
 
 Redis解决高可用High Availability的方案是很经典的master/slave方案。
 
-即一个集群里，只有一个master，然后master复制自己的数据给一个或多个slave。这样，万一master死掉了，由于slave有同样一份数据，因此让slave可以升级为master从而接替关键的死者。
+即一个集群里，只有一个master，然后master复制自己的数据给一个或多个slave。这样，万一master死掉了（crash），由于slave有同样一份数据，因此让slave可以升级为master从而接替关键的死者。
 
-master和slave的区分在于哪个机器node接受写Write。能接受客户发出的写Write请求的node，就是master，而slave的数据变更，全部来自master的同步数据。
+master和slave的区分在于哪个机器node接受写write。能接受客户发出的写write请求的node，就是master，而slave的数据变更，全部来自master的同步数据。
 
 这是当前很多主流数据库的解决方案，比如：MySQL。
 
