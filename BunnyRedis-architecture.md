@@ -43,7 +43,7 @@ bunny-redis服务进程，可以有任意多个，并且任意启停。
 
 启动很简单，在一台机器上，带上正确的Kafka的Zookeeper参数。具体请参考：[如何启动bunny-redis](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
 
-停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。但停止bunny-redis可能会影响对应的redis client。但可以用Envoy Proxy来实现自动故障转移，即fail over。
+停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。但停止bunny-redis可能会影响对应的redis client。但可以用Envoy Proxy来实现自动故障转移，即Client Auto Failover。
 
 ## bunny-redis依赖Kafka(Zookeeper)
 
@@ -57,7 +57,7 @@ BunnyRedis用RocksDB库访问磁盘并存储数据。
 
 建议对bunny-redis用SSD，因为HDD太慢不适合BunnyRedis所需要的速度。
 
-如果Kafka安装在其他机器上，Kafka使用HDD是个省钱同时不牺牲性能的好的解决方案。
+如果Kafka安装在其他机器上，Kafka使用HDD是个省钱同时不牺牲太大性能的好的解决方案。
 
 可以用网络或云盘来虚拟化，让RocksDB以为这些盘是本地磁盘。但这会增加网络开销（同时带来latency的增大）。而且，我自己的个人体验，云盘有时会被写死（应该是云盘的性能和稳定性比不上本地磁盘）。
 
