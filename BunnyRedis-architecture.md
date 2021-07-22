@@ -69,13 +69,11 @@ bunny-redis的key都在内存，如果内存装得下，那么对应的value都�
 
 但如果内存使用超过一定的限度（请参考：[BunnRedis里的bunnymem](https://github.com/szstonelee/bunnyredis/wiki/Config-bunnymem)），那么根据LRU算法，将老的value存入磁盘，以腾出内存空间。未来，万一需要读写这个key对应的value，会再次从磁盘读出。
 
-bunny-redis用RocksDB库写磁盘。
-
-所以，BunnyRedis有一个假定：就是你的dataset的key应该被bunny-redis的内存完全容纳。
+所以，BunnyRedis有一个假定：就是你的dataset的所有的key应该被bunny-redis的内存完全容纳。
 
 由于一般key都较小，比如key是平均100个字节，那么1G的内存可存放10个Million的Key。1TB的内存，可以容纳10个G的key。
 
-如果你进一步用Hash的方式存放更多的field，并且Hash是用Ziplist数据结构，将可以存放的更多的键值（准确地说是field）。假设Ziplist的设置是一个Hash key可以存放10个field，相当于又增加了10倍的field容量。详细可参考：[BunnyRedis里的ziplist](https://github.com/szstonelee/bunnyredis/wiki/Config-ziplist)
+如果你进一步用Hash的方式存放field，并且Hash是用ziplist数据结构，将可以存放的更多的键值（准确地说是field）。假设ziplist的设置是一个Hash key可以存放10个field，相当于又增加了10倍的field容量。详细可参考：[BunnyRedis里的ziplist](https://github.com/szstonelee/bunnyredis/wiki/Config-ziplist)
 
 注意：
 
@@ -83,7 +81,9 @@ BunnyRedis，只对两种数据结构存盘，一个是string（也含Geo，Bitm
 
 Hash存盘策略又细分两种，一种是上面的ziplist，另外一种是大Hash。具体可以参考[BunnyRedis中Hash的存盘策略](https://github.com/szstonelee/bunnyredis/wiki/Hash-storage)
 
-其他数据结构，如String是数字，List，Set，Sorted Set(Zset)，Stream，不存盘。
+其他数据结构，如String是数字，List，Set，Sorted Set(Zset)，Stream，bunny-rediss不存盘。但是：整个相关的log会存储在Kafka里，所以这些数据结构所对应的数据，即使全部bunny-redis掉电，也不会丢失。
+
+而且，一般而言，List，Sorted Set，Stream，都应该说是操作很频繁的数据结构，存盘对于性能的影响太大。对于足够旧的数据，建议你主动删除。
 
 ## BunnyRedis的性能
 
