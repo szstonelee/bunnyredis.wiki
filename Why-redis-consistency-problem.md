@@ -157,6 +157,6 @@ BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解�
 
 1. 客户无负担，任意读写
 2. 对于读和写，均是scale out
-3. 我们不用对每个write，立刻进行磁盘的fsync，没有data loss的风险
+3. 我们不用对每个write，立刻进行磁盘的fsync，没有data loss的风险，同时提高性能
 
 详细，可以参考：[BunyRedis架构](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-architecture)
