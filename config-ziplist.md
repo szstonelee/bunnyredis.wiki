@@ -29,11 +29,9 @@ hash-max-ziplist-entries=10
 hash-max-ziplist-value=1000
 ```
 
-那么，只要这个Hash key，里面的field数量小于等于10，同时整个Hash总字节的小于等于1000字节，那么bunny-redis就用ziplist保存它，因为这个Hash key可以保存到磁盘。
+那么，只要这个Hash key，里面的field数量小于等于10，同时每个field对应的value的字节小于等于1000字节，那么bunny-redis就用ziplist保存它，因为这个Hash key可以保存到磁盘。
 
-注意：Hash总字节，并不是所有field对应的value的字节综合，也不是field长度加value长度，它只是一个大致的估算，和field字节数以及field对应的value字节数相关，即越多的field，或者越大的value，Hash总字节越大。你可以粗略认为field+value总和大致就是Hash总字节。
-
-如果我们操作一个Hash key，只要field总数超过10，或者总字节数超过1000，那么这个Hash key将不用ziplist构造，而且这个过程是不可逆的。即当一个Hash key不再用ziplist构造，那么即使你减少了一些field，它也不能再变回ziplist数据结构，它未来只能是纯hash数据结构。
+如果我们操作一个Hash key，只要field总数超过10，或者某个value字节数超过1000，那么这个Hash key将不用ziplist构造，而且这个过程是不可逆的。即当一个Hash key不再用ziplist构造，那么即使你减少了一些field（或者减少value大小），它也不能再变回ziplist数据结构，它未来只能是纯hash数据结构。
 
 当纯hash存在时，bunny-redis将挑选最多16个最大的纯hash，保留其全部field在内存，但是将部分value存入磁盘。即你可以将纯hash当做string对待，只是key name是Hash name + field name，而value是field value。
 
