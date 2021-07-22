@@ -25,6 +25,18 @@ BunnyRedis大的方面可以分两层：
 1. 第一层：bunny-redis集群。它兼容Redis协议，因此你原来的Redis client不用发生任何改变
 2. 第二层：Kafka。可以单机，也可以多机集群。如果细分，Kafka可再分两层。Kafka broker和内部Zookeeper
 
+## 一致性原理 Half Master/Master
+
+在[Redis的一致性问题](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-consistency-problem)分析里，有详细的是说明，这里只是重复一个引用。
+
+```
+即你的整个集群cluster系统里，必须至少有一个组件（一般是底层组件）不采用master/master模式，
+从而保证一致性。
+
+但是其他依赖这个底层集群组件的上层集群组件，可以用master/master模式，
+从而可以达到整个系统的强一致，同时获得master/master的好处。
+```
+
 ## bunny-redis是多机集群的（cluster）
 
 bunny-redis服务进程，可以有任意多个，并且任意启停。

@@ -148,7 +148,7 @@ BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解�
 从而保证一致性。
 
 但是其他依赖这个底层集群组件的上层集群组件，可以用master/master模式，
-从而可以达到整个系统的强一致。
+从而可以达到整个系统的强一致，同时获得master/master的好处。
 ```
 
 即在BunnyRedis系统里，分两层。对用户的那一层组件集群，称之为bunny-redis集群，是master/master模式，而下面的支撑集群组件，即Kafka集群（可以再细分为Kafka broker集群和Zookeeper集群），不是master/master模式的。
