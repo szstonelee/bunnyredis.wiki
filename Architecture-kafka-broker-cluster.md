@@ -18,13 +18,13 @@
 
 ## 说明
 
-增对仅是bunny-redis是多机集群，我们希望Kafka broker也是多机集群，而只让Zookeeper是单进程。
+我们不仅希望bunny-redis是多机集群，也希望Kafka broker也是多机集群，而只让Zookeeper是单进程。
 
 bunny-redis的集群，上一页应有了说明，请参考：[bunny-redis集群](https://github.com/szstonelee/bunnyredis/wiki/Architecture-bunnyredis-cluster)
 
-这里，我们针对有一定负载的的Kafka broker进行多机集群。这样，即使一个Kafka broker死了，只要剩下一台Kafka broker，整个系统还是正常工作，这就进一步提高哦了High Availability。
+这里，我们针对有一定负载的的Kafka broker进行多机集群。这样，即使一个Kafka broker死了，只要有一台Kafka broker活着，整个系统还是正常工作，这就进一步提高哦了High Availability。
 
-关于Kafka broker集群的安装，请参考：[Kafka broker集群安装](https://github.com/szstonelee/bunnyredis/wiki/Kafka-broker-cluster)
+但Kafka broker配置成集群，并不简单。关于Kafka broker集群的安装，请参考：[Kafka broker集群安装](https://github.com/szstonelee/bunnyredis/wiki/Kafka-broker-cluster)
 
 ## 几个提示
 
