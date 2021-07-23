@@ -43,7 +43,7 @@ bunny-redis服务进程，可以有任意多个，并且任意启停。
 
 启动很简单，在一台机器上，带上正确的Kafka的Zookeeper参数。具体请参考：[如何启动bunny-redis](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-startup)
 
-停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。但停止bunny-redis可能会影响对应的redis client。但可以用Envoy Proxy来实现自动故障转移，即Client Auto Failover。
+停止也很简单，随时ctrl-c，或者kill。不会有数据丢失的风险。因为历史write数据都在Kakfa的log里面。但停止bunny-redis可能会影响对应的Redis client。但可以用Envoy Proxy来实现基于客户端的自动故障转移，即Client Auto Failover。
 
 ## bunny-redis依赖Kafka(Zookeeper)
 

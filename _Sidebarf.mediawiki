@@ -25,6 +25,7 @@
 ** [[Config bunnymem | 配置参数：bunnymem]]
 ** [[Config rocksdb parent folder | 配置参数：rocksdb-parent-folder]]
 ** [[Config ziplist | 配置参数：ziplist]]
+** [[Hash storage | Hash的存盘策略]]
 ** [[Build from source | 源码编译]]
 ** [[Zookeeper cluster | 配置多台Zookeeper集群]]
 ** [[Kafka broker cluster | 配置多台Kafka broker集群]]
