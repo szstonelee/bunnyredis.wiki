@@ -2,7 +2,7 @@
 
 ## 前言
 
-[Martin Kleppmann](martin.kleppmann.com)，《数据密集型应用系统涉及》（[Designing Data-Intensive Applications](https://item.jd.com/12437624.html)）的作者，在[一次演讲中](https://www.youtube.com/watch?v=v2RJQELoM6Y)，用了一个标题**Is Kafka a Database**，他的答案是：**Yes**。
+[Martin Kleppmann](martin.kleppmann.com)，《数据密集型应用系统设计》（[Designing Data-Intensive Applications](https://item.jd.com/12437624.html)）的作者，在[一次演讲中](https://www.youtube.com/watch?v=v2RJQELoM6Y)，用了一个标题**Is Kafka a Database**，他的答案是：**Yes**。
 
 某种程度，BunnyRedis是这个思想的一个实践，因为BunnyRedis可以简化抽象为：
 
