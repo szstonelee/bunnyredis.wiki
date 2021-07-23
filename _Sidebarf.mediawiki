@@ -5,6 +5,7 @@
 ** [[Why redis persistency problem | Redis磁盘存储的问题]]
 ** [[Why redis ha problem | Redis的High Availablity问题]]
 ** [[Why redis consistency problem | Redis的一致性Consistency问题]]
+** [[Kafka is Database | Kafka is Database]]
 * [[Quick start | 快速安装和运行]]
 ** [[Install bunnyredis | 下载和安装BunnyRedis]]
 ** [[Install kafka | 如何安装Kafka]]
