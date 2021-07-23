@@ -81,7 +81,7 @@ BunnyRedis，只对两种数据结构存盘，一个是string（也含Geo，Bitm
 
 Hash存盘策略又细分两种，一种是上面的ziplist，另外一种是大Hash。具体可以参考[BunnyRedis中Hash的存盘策略](https://github.com/szstonelee/bunnyredis/wiki/Hash-storage)
 
-其他数据结构，如String是数字，List，Set，Sorted Set(Zset)，Stream，bunny-rediss不存盘。但是：整个相关的log会存储在Kafka里，所以这些数据结构所对应的数据，即使全部bunny-redis掉电，也不会丢失。
+其他数据结构，如String是数字，List，Set，Sorted Set(Zset)，Stream，bunny-redis不存盘。但是：整个相关的log会存储在Kafka里，所以这些数据结构所对应的数据，即使全部bunny-redis掉电，也不会丢失。
 
 而且，一般而言，List，Sorted Set，Stream，都应该说是操作很频繁的数据结构，存盘对于性能的影响太大。对于足够旧的数据，建议你主动删除。
 

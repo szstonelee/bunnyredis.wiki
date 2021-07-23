@@ -23,7 +23,7 @@
 
 相关的说明和测试：
 
-[Kafka的搭建（含Zoookeeper）](https://github.com/szstonelee/bunnyredis/wiki/Install-Kafka)
+[Kafka的搭建（含Zookeeper）](https://github.com/szstonelee/bunnyredis/wiki/Install-Kafka)
 
 [bunny-redis集群的搭建](https://github.com/szstonelee/bunnyredis/wiki/Install-bunnyredis)
 
