@@ -198,7 +198,7 @@ Kafka很庞大，我也无力对整个系统进行剖析，我只是做几个简
 
 不光BunnyRedis是： Redis + Kafka
 
-更重要的是：BunnyRedis依赖Kafka，从而实现了Half Master/Master这种架构，详细可参考：
+更重要的是：BunnyRedis依赖Kafka，从而实现了**Half Master/Master**这种架构，详细可参考：
 
 1. [Redis的一致性问题](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-consistency-problem)
 
