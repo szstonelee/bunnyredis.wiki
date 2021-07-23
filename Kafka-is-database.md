@@ -81,7 +81,7 @@ SSD真正的麻烦在于写放大Write Amplification，因为SSD内部也是bloc
 
 对于Log不利的地方在于：如果我们希望通过一个key找到对应的数据，我们就不是O(1)操作，而是O(N)操作，不管这个Log是在内存上，还是在磁盘上。
 
-所以，对于Log，我们想实现key的检索，我们需要添加其他数据结构，比如Hash或Tree。用Hash的O(1)，以及Tree的lg(N)来避免Log的O(N)的key检索。
+所以，对于Log，我们想实现key的检索，我们需要添加其他数据结构，比如Hash或Tree。用Hash的O(1)，以及Tree的O(lg(N))来避免Log的O(N)的key检索。
 
 ## 什么是Database?
 
@@ -97,7 +97,7 @@ SSD真正的麻烦在于写放大Write Amplification，因为SSD内部也是bloc
 
 ### 单机系统
 
-我们来看一下一个单进程的MySQL。
+我们来看一下单进程的MySQL。
 
 MySQL有两个著名的Log，一个是redo log，一个是binlog。
 
@@ -105,7 +105,7 @@ MySQL有两个著名的Log，一个是redo log，一个是binlog。
 
 redo log，是数据库将修改的结果，记录在一个Log文件上。它的好处在于，避免了对于整个dataset的修改和即时落盘（fsync）的要求。
 
-假设我们数据库很大，有1TB，但一个Transaction修改的数据一般并不大，我们假设每个Transaction只修改了1K数据，但每个Transaction修改的位置，对于整个1TB dataset而言，是随机的。
+假设我们数据库很大，有1TB，但一个Transaction修改的数据一般并不大，我们假设每个Transaction只修改了1K数据，每个Transaction修改的位置，对于整个1TB dataset而言，是随机的。
 
 如果我们每次修改1K字节，我们都要落盘的话，这个同步fsync操作，是非常大的cost，对于HDD，它要不停地移动磁头，对于SSD，它有写放大。
 
@@ -113,7 +113,7 @@ redo log，是数据库将修改的结果，记录在一个Log文件上。它的
 
 所以，一个优化的方案如下：
 
-我们对于整个数据集的改变，先将修改的数据只修改对应的内存页page，并不马上刷盘。晚些时候再在后台，通过集中的方式写盘（比如15分钟一次刷盘，将修改的内存页page，即dirt page，写到对应的磁盘页page）。
+我们对于整个数据集的改变，先将要改的数据只修改对应的内存页page，并不马上刷盘。晚些时候再在后台，通过集中的方式写盘（比如15分钟一次刷盘，将修改的内存页page，即dirt page，写到对应的磁盘页page）。
 
 同时，我们对于修改的数据，写到redo log里，并快速地刷盘（比如：1秒钟1次刷盘），这样，万一掉电，损失的数据较小。
 
@@ -125,9 +125,9 @@ redo log，是数据库将修改的结果，记录在一个Log文件上。它的
 
 3. 对于SSD，我们可以将一次一次零碎的写盘请求，集中大批量发送，从而提高SSD的并发度
 
-4. 同时，降低了Latency和提高了Throughput
+4. 同时，异步写盘降低了Latency和提高了Throughput
 
-所以，redo log是个冗余。如果不发生掉电事件，它可以不存在。但为了避免掉电损失数据，以及顾虑每次都对page进行及时刷盘所带来的性能惩罚，我们做了个优化，利用Log对于磁盘的友好，来提高整个系统的性能同时将数据丢失降低到较小。
+所以，redo log是个冗余。如果不发生掉电事件，它可以不存在。但为了避免掉电损失全部的数据，以及顾虑每次都对page进行及时同步式地刷盘所带来的性能惩罚，我们做了个优化，利用Log对于磁盘的友好，来提高整个系统的性能Throughput同时将数据丢失data loss降低到较小。
 
 #### binlog
 
@@ -157,9 +157,9 @@ binlog是为另外一个目的服务的：它不是为当前这个机器上的�
 
 从上面两个图我们可以看出，Aurora在实现集群方案时，充分利用了Log
 
-1. 在计算和存储分离的核心，是Log
+1. 计算和存储分离的核心，是Log
 
-2. 在多机集群同步，还是Log，不管这个集群是计算集群，还是存储集群
+2. 多机集群同步的核心，还是Log，不管这个集群是计算集群，还是存储集群
 
 #### 为什么Log适合集群
 
@@ -167,15 +167,15 @@ binlog是为另外一个目的服务的：它不是为当前这个机器上的�
 
 集群还有重大的要求，两个关键点：
 
-1. 希望所有的data，都是一致的
+1. 希望所有的data，在每个机器上都是一致的
 
-2. 希望任意一个点，都不要只有一个
+2. 希望集群的任意一个组件，都不要只有一个
 
 我们来看看Log，是如何适用这两个需求的
 
 Log是Append-Only的，也就意味，我们不会对历史做出修改。不改的东西，非常容易保证一致性。
 
-Log是高效的，不管是对内存，还是磁盘，而且特别适合磁盘。所以，我们可以让一个机器负责决定，如何wrie这个Log，这样，我们不仅高效，而且一致。
+Log是高效的，不管是对内存，还是磁盘，而且特别适合磁盘。所以，我们可以让集群里的一个而且只有一个机器负责决定，如何wrie这个Log，这样，我们不仅高效，而且一致。
 
 我们希望数据是多份，不要只有一个点才拥有数据，因此，我们可以让Log进行多机拷贝，从而避免单点的风险。
 
@@ -189,13 +189,13 @@ Kafka很庞大，我也无力对整个系统进行剖析，我只是做几个简
 
 2. Kafka是分布式的（Distributed），因此，committed data会在所有集群的机器（node）上都有同样一份拷贝
 
-3. 尽管Kakfa只有一个leader（或者叫master），而且这个master可能变动，而且可能出现brain split现象，但是，它通过集群所有机器的共识（consensus），让committed data保值一致
+3. 尽管Kakfa只有一个leader（或者叫master），而且这个master可能变动，而且可能出现brain split现象（某个时刻有两个机器都认为自己是master），但是，它通过集群所有机器的共识（consensus），让committed data保值一致
 
-4. Kafka这个共识（consensus），并不是通过Raft这种共识协议达成的，因此它还需要依赖Zookeeper这个底层来保证meta data的一致（Zookeeper内部的ZAB协议，类似Raft的基本原理，即大道至同），这是个非常聪明的做法。因为Raft这种共识协议，并不高效（因为Raft做了两件事，即有Log，也有state machine，而且Raft必须依赖磁盘，而Kafka理论上可以不要磁盘）
+4. Kafka这个共识（consensus），并不是通过Raft这种共识协议达成的，因此它还需要依赖Zookeeper这个底层来保证meta data的一致（Zookeeper内部的ZAB协议，类似Raft的基本原理，大道至同），这是个非常聪明的做法。因为Raft这种共识协议，并不高效（因为Raft做了两件事，即有Log，也有state machine，而且Raft必须依赖磁盘，而Kafka理论上可以不要磁盘）
 
 ## BunnyRedis向Kafka学习
 
-不光BunnyRedis是： Redis + Kafka
+不光BunnyRedis简单抽象为： Redis + Kafka
 
 更重要的是：BunnyRedis依赖Kafka，从而实现了**Half Master/Master**这种架构，详细可参考：
 

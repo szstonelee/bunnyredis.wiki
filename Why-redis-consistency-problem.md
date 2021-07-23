@@ -129,7 +129,7 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 
 最后，在Distributed System里，对于单一master集群系统，如果某个时刻两个node都认为自己是master（即使这只是一个很短的时间窗口），这个场景叫做**brain split**。在brain split时，如果发生了数据写入，你会发现对于一致性，这是无解的（也就是上面分析的那些master/master问题）。
 
-## master/slave还可能发生数据丢失data losss
+## master/slave还可能发生数据丢失data loss
 
 我们用多机组成集群，有一个很大的需求，就是希望解决data loss问题。在Redis限于内存里讲到过，因为性能问题，我们无法做到对每个一个write，都做fsync的磁盘处理，我们希望通过内存+网络的多机来化解这个磁盘性能瓶颈。
 
