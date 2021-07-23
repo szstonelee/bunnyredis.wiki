@@ -14,7 +14,7 @@ BunnyRedis是在Redis的源码上改的，并用到了Kafka，它为了实现下
 
 3. Consistency: 它是强一致，即集群里的各个机器的数据都是完全一样的，即使多个Redis clients同时向几个bunny-redis服务器发出write的命令
 
-4. Compatibility: 所有的Redis的数据结构(String,Bitmap,Geo,HyperLogLog,Hash,List,Set,Sorted Set or ZSet,Stream)都得以保留，并且绝大部分的Redis命令都是可以使用(包括Pipeline、Transaction、Pub/Sub、ACL、Admin)，这样你前端的Redis客户软件几乎不用更改就具备了集群和存储能力；如果访问模式是典型互联网访问模型即有冷热数据之分的话，性能和原生的Redis基本一样；当前不兼容的特性有：TTL，Block operatioon，Lua script、Module；而Redis Replication, Sentinel, Cluster，AOF/RDB不支持也无需支持(BunnyRedis的功能已经替代)
+4. Compatibility: 所有的Redis的数据结构(String,Bitmap,Geo,HyperLogLog,Hash,List,Set,Sorted Set or ZSet,Stream)都得以保留，并且绝大部分的Redis命令都是可以使用(包括Pipeline、Transaction、Pub/Sub、ACL、Admin)，这样你前端的Redis客户软件几乎不用更改就具备了集群和存储能力；如果访问模式是典型互联网访问模型即有冷热数据之分的话，性能和原生的Redis基本一样；当前不兼容的特性有：TTL，Block operation，Lua script、Module；而Redis Replication, Sentinel, Cluster，AOF/RDB不支持也无需支持(BunnyRedis的功能已经替代)
 
 5. Cost: 首先是磁盘替代内存，节省了大量的费用，以前用20个Redis Cluster机器所支持的集群，现在2台机器即可；其次是不用master/slave模式，避免浪费一半的机器，bunny-redis是master/master模式，即任何一个node都自由读写且所有node的数据一致；最后是不用云存储，从而节省后端的机器开销和相应的网络开销，因为云存储也是成本，需要很多机器，而且一般是多个机器来支持一份数据的多个copy
 
