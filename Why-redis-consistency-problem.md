@@ -86,7 +86,7 @@ s1就不知道该如何进行下一步？
 
 即任何修改（write）只能到一台标志为master的机器上执行，然后由这个master将同步信息发给另外一个slave，这样，就保证了数据一致性。
 
-换言之，如果你看了上面master/masster的这么多问题，master/slave本质是针对master/master的一个简单性优化
+换言之，如果你看了上面master/master的这么多问题，master/slave本质是针对master/master的一个简化
 ```
 1. 排序order：只在一台指定的机器上计算次序（也就是承认机器有差异，并不平等），
 因此对于distribute system就只有一个次序，从而避免了各个自以为是从而发生不一致
@@ -127,7 +127,7 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 1. 互相检查的时机如何选择，因为双方的通信是异步的，可能会出现暂时的不等，
 2. 如果确实发现了双方同步计数不一致，又改如何处理这个不一致，难道双方将历史的log全部对账一遍吗？
 
-最后，在Distributed System里，对于单一master集群系统，如果某个时刻两个node都认为自己是master（即使这只是一个很短的时间窗口），这个场景叫做*8brain split**。在brain split时，如果发生了数据写入，你会发现对于一致性，这是无解的（也就是上面分析的那些master/master问题）。
+最后，在Distributed System里，对于单一master集群系统，如果某个时刻两个node都认为自己是master（即使这只是一个很短的时间窗口），这个场景叫做**brain split**。在brain split时，如果发生了数据写入，你会发现对于一致性，这是无解的（也就是上面分析的那些master/master问题）。
 
 ## master/slave还可能发生数据丢失data losss
 
@@ -139,7 +139,9 @@ s1是master，s2是slave。s1收到v1请求，然后通过同步，将s2同步�
 
 BunnyRedis的组件bunny-redis，采用了master/master模式，它是如何解决这个consistency问题的？
 
-这是由于BunnyRedis启用了Kafka，而Kafka，并不是master/master模式，Kafka broker集群，在任何时间只有一个leader（你可以认为就是master的别称），而且所有被committed的data，必须在所有的Kafka broker里存在，才能被确认成committed。
+这是由于BunnyRedis启用了Kafka，而Kafka，并不是master/master模式。
+
+Kafka broker集群，在任何时间只有一个leader（你可以认为就是master的别称），而且所有被committed的data，必须在所有的Kafka broker里存在，才能被确认成committed。
 
 我称之为**Half Master/Master**模式。
 
