@@ -8,7 +8,7 @@ string比较简单，唯一要注意的是：在Redis里，Geo, HyperLogLog, Bit
 
 除了string是整数类型（比如：set abc 123），其他值value都可能存盘，也就是说，可以不占内存空间。
 
-比较复杂的是Hash，因为Hash可能存盘，也可能不存盘。这涉及到Hash在Redi内部的编码encoding。
+比较复杂的是Hash，因为Hash可能存盘，也可能不存盘。这涉及到Hash在Redis内部的编码encoding。
 
 Redis在内部，对于Hash，有两种编码方式，一个是ziplist，一个是纯hash（即Hash Table）。
 
@@ -42,11 +42,11 @@ BunnyRedis对于所有的ziplist的Hash都存盘，但对于非ziplist的Hash（
 
 ## 如何查看ziplist和大Hash的存盘分布
 
-在[相关调试公积金](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里，有一个命令，可以直接查看有多少比例的ziplist存盘，以及有哪些大Hash存盘，这些大Hash，又有多少比例的field存盘。
+在[相关调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里，有一个命令，可以直接查看有多少比例的ziplist存盘，以及有哪些大Hash存盘，这些大Hash，又有多少比例的field存盘。
 
 由于bunny-redis可以任意重启，所以，你如果对当前机器的配置不满意，你完全可以修改ziplist参数书，然后重启bunny-redis，重启的bunny-redis将按新的ziplist参数进行存盘。
 
-每个机器上的ziplist参数也可以配置不同，比如：低端机器的ziplist可以配置低些。或者，你可以将一台机器，用特定的ziplist参数进行实验和测试相关性能，以方便你在生成环境里不停尝试直到找出最适合你的ziplist。
+每个机器上的ziplist参数也可以配置不同，比如：低端机器的ziplist可以配置低些。或者，你可以将一台机器，用特定的ziplist参数进行实验和测试相关性能，以方便你在生产环境里不停尝试直到找出最适合你的ziplist。
 
 ## 建议策略和相关参数
 
@@ -60,8 +60,10 @@ BunnyRedis对于所有的ziplist的Hash都存盘，但对于非ziplist的Hash（
 
 如果你的ziplist选择不当，导致你的dataset里，有大量的Hash，没有被ziplist编码，那对于内存就是灾难。因为至多有16个限制的大Hash才可能存盘，其他的，对应的value都不能存盘，因此其field对应的所有value，都会永久占用内存空间。
 
-但是，你不嫩将ziplist设置得太大，比如将ziplist设置成总和为几百兆甚至几个G的参数，因为ziplist是整体存盘，这也就意味，读一个ziplist的Hash，我们需要从磁盘读几百兆或者几个G的数据，那将是更大的灾难。一般建议：ziplist配置的总和在1M字节以下（可以理解为ziplist field count * ziplist field value max length）。
+但是，你不能将ziplist设置得过大，比如将ziplist设置成总和为几百兆甚至几个G的参数，因为ziplist是整体存盘，这也就意味，读一个ziplist的Hash，我们需要从磁盘读几百兆或者几个G的数据，那将是更大的灾难。一般建议：ziplist配置的总和在1M字节以下（可以理解为：总和 = ziplist field count * ziplist field value max length）。
 
 即对于小的Hash，尽量用ziplist参数，让它们进行ziplist编码。
 
 而对于大的Hash，总数尽量少些，控制在16个以下。让这些大Hash的field多一些没有关系，比如大Hash里存了几百万个field，这是好事。
+
+16个大Hash，可以分布在不同的DB上。Redis可以使用16个DB，所以，可以每个DB都只有1个大Hash，或者1个DB就囊括16个大Hash。
