@@ -50,7 +50,7 @@ Redis支持的磁盘存储，就是常规数据库系统的备份之道，是为
 
 你忽然会问：Redis不是有多机模式吗？比如那个master/slave的Replication模式，还有很强大的cluster模式，是不是解决了这个问题？
 
-不用急，下一页: Redis High Availability Problem，和下下页：Redis Consistency Problem，我们会继续讨论这个问题。
+不用急，下一页: [Redis High Availability Problem](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-ha-problem)，和下下页：[Redis Consistency Problem](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-consistency-problem)，我们会继续讨论这个问题。
 
 ## Redis磁盘的其他问题
 

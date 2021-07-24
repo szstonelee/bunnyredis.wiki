@@ -47,5 +47,5 @@ Redis是个很棒的工具，我非常喜欢。它的众多优点我不做赘述
 
 BunnyRedis用的是传统的数据库的解决方案，即冷热数据分开。冷数据在磁盘，热数据在内存。如果内存里没有数据，再到磁盘上去读取。同时，通过LRU算法，来管理哪些是热数据，哪些是冷数据。
 
-但有人会问？Redis不是支持磁盘吗，比如RDB/AOF存盘文件。是的，这是第二个问题，请看下一页: Redis Persistency Problem。
+但有人会问？Redis不是支持磁盘吗，比如RDB/AOF存盘文件。是的，这是第二个问题，请看下一页: [Redis Persistency Problem](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-persistency-problem)。
 

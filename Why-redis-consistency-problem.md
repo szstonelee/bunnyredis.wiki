@@ -161,4 +161,8 @@ Kafka broker集群，在任何时间只有一个leader（你可以认为就是ma
 2. 对于读和写，均是scale out
 3. 我们不用对每个write，立刻进行磁盘的fsync，没有data loss的风险，同时提高性能
 
-详细，可以参考：[BunnyRedis架构](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-architecture)
+详细，可以参考：
+
+1. [Kafka is Database](https://github.com/szstonelee/bunnyredis/wiki/BunnyKafka-is-database)
+
+2. [BunnyRedis架构](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-architecture)

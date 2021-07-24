@@ -202,3 +202,5 @@ Kafka很庞大，我也无力对整个系统进行剖析，我只是做几个简
 1. [Redis的一致性问题](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-consistency-problem)
 
 2. [BunnyRedis的一致性](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-consistency)
+
+3. [BunnyRedis是什么](https://github.com/szstonelee/bunnyredis/wiki/Home)
