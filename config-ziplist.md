@@ -1,10 +1,14 @@
 # BunnyRedis的系统参数: ziplist
 
-## ziplist参数实际是两个，一起使用
+## 预备知识
+
+ziplist参数实际是两个，一起使用
 
 一个是**hash-max-ziplist-entries**，一个是**hash-max-ziplist-value**
 
 这两个都是源自Redis，所以，你需要先读Redis关于Ziplist的文档：[Redis用Ziplist内存优化](https://redis.io/topics/memory-optimization)
+
+然后，请参考：[BunnyRedis对于Hash的存盘策略](https://github.com/szstonelee/bunnyredis/wiki/Hash-storages)
 
 ## 说明
 
