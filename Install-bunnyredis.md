@@ -190,7 +190,7 @@ redis-cli -h 192.168.0.11
 redis-cli -p 6380
 ```
 
-然后在前面第一个rediis-cli（连入缺省端口6379，第一个bunny-redis进程），输入Redis命令
+然后在前面第一个redis-cli（连入缺省端口6379，第一个bunny-redis进程），输入Redis命令
 ```
 set abc 123
 ```
@@ -236,7 +236,7 @@ get def
 
 这就说明：bunny-redis进程可以任意启停，也就意味bunny-redis集群可以任意添加和删除集群中的节点
 
-如果你愿意，可以增加、减少、启停任意多的bunny-redis（如果是同机，必须监听不同的端口），甚至可以停止全部的bunny-redis进程然后重新启动，你会发现所有的bunny-redis都有一样的数据而且过往数据不会丢失，不管你用哪个redis-cli以及在里面收入什么Redis读写命令。
+如果你愿意，可以增加、减少、启停任意多的bunny-redis（如果是同机，必须监听不同的端口），甚至可以停止全部的bunny-redis进程然后重新启动，你会发现所有的bunny-redis都有一样的数据而且过往数据不会丢失，不管你用哪个redis-cli以及在里面输入什么Redis读写命令。
 
 这就证明：BunnyRedis的集群是有效的。
 

@@ -1,4 +1,4 @@
-# 搭建最简单一个Kafa系统（含一个Kafka broker和对应的一个Zoookeeper）
+# 搭建最简单一个Kafa系统（含一个Kafka broker和对应的一个Zookeeper）
 
 ## 下载一个较新的Kafka（内含Zookeeper）
 
