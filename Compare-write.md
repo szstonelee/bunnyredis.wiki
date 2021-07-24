@@ -1,4 +1,4 @@
-# 和Redis对于写Write的性能对比
+# 写Write性能和Redis的对比
 
 ## trade off
 
@@ -61,7 +61,7 @@ NOTE: 线程128，ycsb会timeout，因为latency超过ycsb的Jedis的timeout限�
 
 | 线程数(客户端并发数) | Throughput(key) | Throughput(if field) | P95(us) for key | P99(us) for key |
 | -- | -- | -- | -- | -- |
-| 1 | 38310 | 38310 | 30 | 35 |
+| 1 | 38310 | 383100 | 30 | 35 |
 | 2 | 96525 | 965250 | 28 | 41 |
 | 4 | 109565 | 1095650 | 53 | 74 |
 | 8 | 118329 | 1183290 | 100 | 285 |
