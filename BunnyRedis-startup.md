@@ -73,7 +73,7 @@ check_or_set_offset() failed for not same offset, znode = /bunnyredis/offset, zk
 ```
 注意：offset和saved_offset是我机器上的情况，各个机器可能不同，但是共同特征是它们不相等。
 
-这是由于Kafka Log被清除了一些，最大可能是你设置Kafka的Log retention不对或者确实Kafka硬盘满了，被Kafka自动删除了一些Log，请参考：[如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka），导致当前运行的bunny-redis和准备新启动的bunny-redis数据不一致。
+这是由于Kafka Log被清除了一些，最大可能是你设置Kafka的Log retention不对或者确实Kafka硬盘满了，被Kafka自动删除了一些Log，请参考：[如何配置Kafka](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)，导致当前运行的bunny-redis和准备新启动的bunny-redis数据不一致。
 
 请参考[调试工具](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)里的相关章节进行解决。
 

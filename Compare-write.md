@@ -75,7 +75,7 @@ NOTE: 线程128，ycsb会timeout，因为latency超过ycsb的Jedis的timeout限�
 1. Real Redis只要达到2个线程以上，基本接近，然后（16线程后）较稳定地定在最大值120K。Real Redis多连接和单连接比，提升倍数到3倍，而BunnyRedis这个倍数是30多倍，即BunnyRedis更希望多连接（不过这也更符合集群的应用）
 2. BunnyRedis和Real Redis相比，如果是单机，BunnyRedis只能到其30%左右，而双机，BunnyRedis不到其50%。即Real Redis在write上，是BunnyRedis的2倍或3倍的优势。这是BunnyRedis形成集群的牺牲。（但注意：下面有一个优化，可以让BunnyRedis没有差这么多，大家达到几乎同一个数量级）
 3. 从Latency看，Real Redis可以很容易达到小于1ms，因为只有本地的连接（即使用网络，也很容易达到这个指标，网络不过增加200us的round trip）。而BunnyRedis普遍超过1ms，因为BunnyRedis需要和Kafka通信（尽管Kafka其中一个node是安装在本地，但集群Kafka之间需要大量的网络通信）
-4. 但是不管如何，对于write，BunnyRedis不可能做到像read那样简单scale-out。首先，2台机器相对于1台机器，不是倍数的增加；其次，write有一个最高瓶颈，就是Kafka最后的吞吐量，不过从上面的测试室可以估计，这个吞吐量不低。
+4. 但是不管如何，对于write，BunnyRedis不可能做到像read那样简单scale-out。首先，2台机器相对于1台机器，不是倍数的增加；其次，write有一个最高瓶颈，就是Kafka最后的吞吐量，不过从上面的测试可以估计，这个吞吐量不低。
 
 ## 提高BunnyRedis的Write Throughput的技巧
 
