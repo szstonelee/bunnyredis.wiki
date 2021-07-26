@@ -163,6 +163,6 @@ Kafka broker集群，在任何时间只有一个leader（你可以认为就是ma
 
 详细，可以参考：
 
-1. [Kafka is Database](https://github.com/szstonelee/bunnyredis/wiki/BunnyKafka-is-database)
+1. [Kafka is Database](https://github.com/szstonelee/bunnyredis/wiki/Kafka-is-database)
 
 2. [BunnyRedis架构](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-architecture)
