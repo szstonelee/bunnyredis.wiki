@@ -1,7 +1,14 @@
 这是我工作用的备份，不用理会。
 
+
+first build satic
+in 192.168.0.33 /root/release
+ldd check and run ./bunny-redis --zk ... checks
+tar -czf static-bunny-redis.tar.gz bunny-redis
+
+
 tar -czf shared-bunny-redis.tar.gz bunny-redis
-tar -czf static-bunny-redis.tar.gz bunny-redis 
+
 
 
 Kafka FAQ: https://cwiki.apache.org/confluence/display/KAFKA/FAQ#FAQ-ShouldIchoosemultiplegroupidsorasingleonefortheconsumers?
