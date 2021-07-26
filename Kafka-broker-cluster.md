@@ -78,7 +78,7 @@ zookeeper.connect=192.168.0.11:2181,192.168.0.22:2181,192.168.0.33:2181
 
 必须先启动整个系统（所有的机器和进程都运行起来，包括至少一个bunny-redis需要运行，参考下面的测试里面描述的步骤），然后参考这里：[在线修改redisStreamWrite的replication factor](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
 
-第二个办法较简单，前提是你的所有数据都是从零开始，你需要先停止bunny-redis进程，然后让Kafka系统正常运行，即所有Kafka进程（含Zookeeper进程）都在正常运行，然后，手工创建一个replication factor=3的Kafka Topic: redisStreamWrite
+第二个办法较简单，前提是你的所有数据都是从零开始，你需要先停止bunny-redis进程，然后让Kafka系统正常运行，即所有Kafka进程（含Zookeeper进程）都在正常运行，然后，手工创建一个replication factor=3的Kafka Topic: redisStreamWrite（之前先删除redisStreamWrite这个topic）
 
 详细请参考：[在线清除所有的数据（无需重装Kafka系统）](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
 
