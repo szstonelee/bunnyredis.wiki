@@ -5,9 +5,9 @@
 ./bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic redisStreamWrite
 ```
 
-如果Leader是None，这说明Kafka整个集群出了问题. Isr是当前Kafka broker集群有效的node（注意：刚启动的Kafka broker可能需要时间同步数据才能加入到集群，请耐心等待一点时间）
+如果Leader是None，这说明Kafka整个集群出了问题. Isr是当前Kafka broker集群有效的node（注意：刚启动的Kafka broker可能需要时间同步数据才能加入到集群，请耐心等待一点时间）。如果任何显示不对，很可能是你整个集群系统的参数哪个地方犯了错误，请根据本wiki里的教程仔细检查，并且很可能需要删除旧数据下，重新安装整个集群系统。
 
-如果你的kafka broker不只一个，比如有3个正在运行，那么你应该看到输出中```ReplicationFactor: 3```。否则，请用下面的在线修改调整。
+如果你的kafka broker不只一个，比如有3个正在运行，那么你应该看到输出中```ReplicationFactor: 3```。否则，如果是缺省值1，请用下面的在线修改调整。
 
 ## 在线修改redisStreamWrite的replication factor
 
