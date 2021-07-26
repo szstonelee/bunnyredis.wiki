@@ -15,7 +15,7 @@
 7. Redis Sentinel
 8. AOF/RDB
 
-如果是Read命令，那么只发生BunnyRedis集群中的一台机器上；如果是Write命令，分两种情况，有的是针对本机有效，有的是集群有效（不写，即为集群）。集群有效指的是：本命令对于数据仅dataset的修改，将最终一致（Eventual Consistency），反应到所有集群里的所有机器上。
+如果是Read命令，那么只发生BunnyRedis集群中的一台机器上；如果是Write命令，分两种情况，有的是针对本机有效，有的是集群有效（下面列表中，如无特殊注明，即只有Write字样，即为集群有效）。集群有效指的是：本命令对于数据仅dataset的修改，将最终一致（Eventual Consistency），反应到所有集群里的所有机器上。
 
 另外，有些命令不支持。有的是因为BunnyRedis已经替代了这个功能（最明显的就是：Redis Clusster, Redis Sentinel，RDB/AOF），有的是我偷懒没有实现，而且短期内不会实现，因为原因是：
 
