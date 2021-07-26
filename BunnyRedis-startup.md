@@ -29,10 +29,10 @@
 [rocksdb-parent-folder](https://github.com/szstonelee/bunnyredis/wiki/Config-rocksdb-parent-folder)
 [ziplist](https://github.com/szstonelee/bunnyredis/wiki/Config-ziplist)
 
-最后，建议你将这些参数编辑并保存成一个配置文件，和Redis类似，比如copy and edit在GitHub根目录下的br-conf文件到bunny-redis的执行目录，然后这样启动
+最后，建议你将这些参数编辑并保存成一个配置文件，和Redis类似，比如copy and edit在GitHub根目录下的br.conf文件到bunny-redis的执行目录，然后这样启动
 
 ```
-./bunny-redis br-conf
+./bunny-redis br.conf
 ```
 
 br-conf和Redis的配置文件大部分一样，但有些地方不同，详细可参考GitHub根目录下的br-conf模板文件
