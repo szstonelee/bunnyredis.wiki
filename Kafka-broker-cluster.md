@@ -68,13 +68,13 @@ zookeeper.connect=192.168.0.11:2181
 zookeeper.connect=192.168.0.11:2181,192.168.0.22:2181,192.168.0.33:2181
 ```
 
-### 最后，需要在线修改redisStreamWrite的replication factor
+### 最后，需要在线修改redisStreamWrite的replication factor为3，而不是缺省值1
 
-这个不是靠修改配置文件里的，就简单做到的，有点复杂。
+这个不是靠修改配置文件里的就能简单做到的，有点复杂。
 
 有两个办法，任选其一：
 
-第一个办法较复杂，它是在你已运行至少一次bunny-redis进程（会在Kafka里创建一个Topic，名字为redisStreamWrite，同时replication factor=1）
+第一个办法较复杂，它是在你已运行至少一次bunny-redis进程（第一次运行的bunny-redis，会在Kafka里创建一个Topic，名字为redisStreamWrite，同时replication factor=1）
 
 必须先启动整个系统（所有的机器和进程都运行起来，包括至少一个bunny-redis需要运行，参考下面的测试里面描述的步骤），然后参考这里：[在线修改redisStreamWrite的replication factor](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
 
