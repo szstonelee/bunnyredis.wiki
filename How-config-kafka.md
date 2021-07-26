@@ -72,7 +72,7 @@ zookeeper.connect=localhost:2181
 
 ### 2.3 broker id
 
-如果Kafka集群不只一台，需要修改broker.id。请给集群里的每一个Kafka一个唯一数字ID，比如：0，1，2，。。。
+如果Kafka集群不只一台，需要修改broker.id。请给集群里的每一个Kafka一个唯一数字ID，比如：0，1，2，。。。（建议不用0，以区分缺省值，即单个Kafka broker）
 
 如果只有一台，不用修改此值（保持原来的0）。
 
