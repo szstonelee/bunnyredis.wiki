@@ -6,6 +6,8 @@
 
 如果你是全新安装一个系统，那么首先要清理过去的所有旧数据，只要有旧数据存在，就可能导致整个系统出现怪异的想象。请参考[这个帮助，全部清除所有的旧数据，包括Kafka, Zookeeper](https://github.com/szstonelee/bunnyredis/wiki/Brand-new-kafka)
 
+**而且，一旦你搭建系统由于配置错误，导致集群无法运行或者bunny-redis出现怪现象，能解决的办法就是用上面的删除旧数据，然后重新安装整个Kafka集群系统。发现错误，希望修改配置参数成为正确的参数，然后重新启动整个系统，这个办法绝大部分时候是不可以的（不要心存侥幸，我已经吃过很多亏了，血淋淋的），必须删除旧系统，重新安装。**
+
 其次，你首先必须确定你的Zookeeper是否也是集群，如果Zookeeper是集群，请先[安装Zookeeper集群](https://github.com/szstonelee/bunnyredis/wiki/Zookeeper-cluster)，并测试通过。
 
 而且，Kafka多机集群配置相当复杂，任何一个参数搞错了，整个系统都会工作不起来，或者状况非常奇怪。
