@@ -93,7 +93,7 @@ BunnyRedis，通过value存放在磁盘，可以让你的dataset的大小，远�
 
 详细可参考：[性能评测](https://github.com/szstonelee/bunnyredis/wiki/One-node-benchmark)
 
-但是，这是有代价的（trade off）。相比Redis，写的throoughput和latency都有不足。可参考[和Redis写的性能对比](https://github.com/szstonelee/bunnyredis/wiki/Compare-write)。但由于常规应用读多写少，这种场景下，BunnyRedis是比较适合的。
+但是，这是有代价的（trade off）。相比Redis，写的throughput和latency都有不足。可参考[和Redis写的性能对比](https://github.com/szstonelee/bunnyredis/wiki/Compare-write)。但由于常规应用读多写少，这种场景下，BunnyRedis是比较适合的。
 
 ## BunnyRedis的三种集群模式
 

@@ -26,7 +26,7 @@ master/slave的问题在于：只有一个master能接受写write。这会让客
 
 但是：master/slave方式对于read可以很好地scale-out，但对于write，却不能做到。
 
-至于Redis为什么只能一主多从，这涉及一个consistency问题，我会在下一页：Redis Consistency Problem，来分析这个问题。
+至于Redis为什么只能一主多从，这涉及一个consistency问题，我会在下一页：[Redis Consistency Problem](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-consistency-problem)，来分析这个问题。
 
 ## BunnyRedis的解决方案
 
