@@ -54,7 +54,7 @@
 ./bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic redisStreamWrite
 ```
 
-然后保证北京和上海的机房可以正常通信
+然后保证北京和深圳的机房可以正常通信
 
 ## 修改MirrorMaker的配置文件
 
