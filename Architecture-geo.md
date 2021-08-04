@@ -38,11 +38,10 @@
                           / (读写)                                   \  (只读或不读)
                         /                                             \
                       /                                                \ 
-  *************************                          | MirrorMaker |   **************************
-  *  BunnyRedis(Beijing)  *   -> Replicate(consume)                    *  BunnyRedis(Shenzhen)  *
-  *************************                          | MirrorMaker |   **************************
-  
-  ```
+*************************                          | MirrorMaker |   **************************
+*  BunnyRedis(Beijing)  *   -> Replicate(consume)                    *  BunnyRedis(Shenzhen)  *
+*************************                          | MirrorMaker |   **************************  
+```
 
 ## 操作方法
 
@@ -165,7 +164,7 @@ find . -name DefaultReplicationPolicy.java
 ```
 bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list localhost:9092 --topic redisStreamWrite
 ```
-如果北京的集群正常运作，不停有写，在深圳这边应该用上面的命令看到offset在不停变化，而且recodd总数（offset的差值）应该差不多
+如果北京的集群正常运作，不停有写，在深圳这边应该用上面的命令看到offset在不停变化，而且record总数（offset的差值）应该差不多
 
 注意：北京、深圳的Kafak是两个不同的集群，所以其offset的起点可能不同。比如：北京的Kafka曾经发生了Log删除（由于磁盘不够或者配置错误，如用缺省配置7天自动删除），那么北京的offset的起始值，可能不是0。但深圳的offset起始值开始时应该是0
 
