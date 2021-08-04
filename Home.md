@@ -20,7 +20,7 @@ BunnyRedis是在Redis的源码上改的(基于Redis 6.2.2版本)，并用到了K
 
 6. Simplicity: 启停服务非常简单，运行执行文件或者ctrl-c or kill进程即可。但毕竟是分布式系统，还是比单机Redis要复杂很多，但比Redis Cluster要简单，你需要学习和熟悉后端Kafka的搭建，但一般而言，Kafka系统搭建成功，就很稳定以及很少改动，这时可以任意scale-out前面的bunny-redis而且操作极其简单
 
-7. Multi-Pattern: 你可以用一台Linux机器就搭建整个系统；机器配置不需要很高配置，一般几个G内存和几十个G磁盘即可；也可以让一台机器作为Kafka后端，然后启动多个bunny-redis进程从而实现最简单的集群；最后，如果想达到最高的HA理想境界，可以搭建Kafka多机集群（含Zookeeper多机集群），即没有任何一个组件是单点故障（Single Point of Failure），让运维安心睡觉
+7. Multi-Pattern: 你可以用一台Linux机器就搭建整个系统；机器配置不需要很高配置，一般几个G内存和几十个G磁盘即可；也可以让一台机器作为Kafka后端，然后启动多个bunny-redis进程从而实现最简单的集群；最后，如果想达到最高的HA理想境界，可以搭建Kafka多机集群（含Zookeeper多机集群），即没有任何一个组件是单点故障（Single Point of Failure），让运维安心睡觉。同时，可以支持跨很大区域的异地多活和多机房
 
 8. Extensibility: 可以附加Envoy Proxy实现整个服务的自动故障监测和自动故障转移，即客户端的Auto Failover；可以再用Proxy实现分片（shard）集群，即多个BunnyRedis集群再形成一个更大的集群向外统一服务，从而拥有无限的读写能力；可以用Kubernete实现自动扩容或缩容
 
