@@ -56,7 +56,7 @@
 
 然后保证北京和深圳的机房可以正常通信
 
-## 修改MirrorMaker的配置文件
+### 修改MirrorMaker的配置文件
 
 MirrorMaker只能部署在深圳，配置文件位于Kafka目录下的config/connect-mirror-maker.properties
 
@@ -101,7 +101,7 @@ config.storage.replication.factor=3
 sz.producer.compression.type=lz4
 ```
 
-## 修改MirrorMaker的源代码
+### 修改MirrorMaker的源代码
 
 由于MirrorMaker缺省在remote端（producer端，或深圳）形成的Kafka topic是bj.redisStreamWrite，这将使bunny-redis找不到对应的topic（深圳的bunny-redis进程反而会在深圳的Kafka集群里，自动生成一个空数据的全新的redisStreamWrite topic，导致复制失败）
 
@@ -144,7 +144,7 @@ find . -name DefaultReplicationPolicy.java
 ```
 注意：编译需要相当长的时间（十来分钟、甚至几十分钟）
 
-## 运行和检查
+### 运行和检查
 可以在多个机器上，运行上面修改源码和编译通过的Kafka MirrorMaker（注意：配置文件config/connect-mirror-maker.properties仔细检查）
 
 运行命令：
