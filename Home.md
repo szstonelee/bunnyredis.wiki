@@ -6,7 +6,7 @@ BunnyRedis是什么？
 BunnyRedis is based on Redis and Kafka. It is Distributed-Redis with storage and consistency.
 ```
 
-BunnyRedis是在Redis的源码上改的，并用到了Kafka，它为了实现下面几个目的：
+BunnyRedis是在Redis的源码上改的(基于Redis 6.2.2版本)，并用到了Kafka，它为了实现下面几个目的：
 
 1. Distributed: 可以多机运行形成集群，这样，万一性能不够，可以scale-out，同时提高了HA -- High Availability
 
