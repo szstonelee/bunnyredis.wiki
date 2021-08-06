@@ -12,6 +12,7 @@ Redis在这方面做得并不好。
 
 1. Redis Client App复杂，必须支持两边的读写，要用到两个数据库客户端库
 2. 当有并发时，会出现不一致。详细可参考下面这个图
+3. 当写入一个数据库后但写入另外一个数据库前，Redis Client App发生crash，我们会在另外一个数据库里丢失数据
 
 注：下图中国地区可能看，解决办法是：sudo vi /etc/hosts add a line of: 199.232.68.133 raw.githubusercontent.com
 
