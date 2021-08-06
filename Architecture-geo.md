@@ -186,4 +186,4 @@ bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list localhost:9092 -
 
 3. 深圳的BunnyRedis集群是冗余的。某种程度额而言，这是一种浪费。如果你不想浪费，有两个办法：其一，是让Redis client只读深圳的BunnyRedis，这是你自己的程序的逻辑保证；其二，就是，通过key的划分，让深圳的可写的key不会出现在北京的集群上，即某种程度的shard，这也是你程序的逻辑保证
 
-4. 可不可以在地理位置很近的两个机房布置一个BunnyRedis集群？比如类似AWS的Zone的多机房。这是可以的，但对提升HA意义不大，关键是Zookeeper集群是quorom，即三个Zookeeper集群节点，两个在北京一号机房，一个在北京二号机房，如果发生故障在北京一号机房，那么BunnyRedis还是会停止写入（读永远保证）。只有故障发生在北京二号机房，才能避免这个灾难。所以，近地理的双机房，是非常有限地提升了HA，而不是全面保证HA。所以，我个人不建议这样部署，还是在北京一号机房和北京二号机房部署两个BunnyRedis集群，再通过Kafka MirrorMaker来做Replication，从而提高HA。
+4. 可不可以在地理位置很近的两个机房布置一个BunnyRedis集群？比如类似AWS的Zone的多机房。这是可以的，但对提升HA意义不大，关键是Zookeeper集群是quorum，即三个Zookeeper集群节点，两个在北京一号机房，一个在北京二号机房，如果发生故障在北京一号机房，那么BunnyRedis还是会停止写入（读永远保证）。只有故障发生在北京二号机房，才能避免这个灾难。所以，近地理的双机房，是非常有限地提升了HA，而不是全面保证HA。所以，我个人不建议这样部署，还是在北京一号机房和北京二号机房部署两个BunnyRedis集群，再通过Kafka MirrorMaker来做Replication，从而提高HA。
