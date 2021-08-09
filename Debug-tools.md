@@ -179,17 +179,24 @@ bin/kafka-delete-records.sh --bootstrap-server localhost:9092 --offset-json-file
 
 唯一的用处是：解决Kafka log目录的磁盘。如果你的Kafka Log占磁盘快满了，而且你愿意牺牲前面的数据的话，可以用这个方法来解决。
 
-但这时，如果你启动新的bunyy-redis，会无法启动，bunny-redis给出下面的错误信息提示：
+## 如果kafka删除一批数据，导致新的bunny-redis无法启动， check_or_set_offset() failed
+
+有两种情况会导致这种情况发生
+
+1. 如上面的手工删除Kafka一批记录
+2. 你的Kafka配置中，导致Kafka自动删除过期的数据（一般应该是磁盘满，但如果配置错误，可能是7天以上的数据都会被删除）
+
+这时，如果你启动新的bunyy-redis，会无法启动，bunny-redis给出下面的错误信息提示：
 
 ```
 check_or_set_offset() failed for not same offset, znode = /bunnyredis/offset, zk_server = 127.0.0.1:2181, offset = 2, saved_offset = 0
 ```
 
-这是因为：BunnyRedis是一个强一致系统，如果其他的bunny-redis含有头部两个记录的数据，而新启动的bunny-redis没有，那么bunny-redis会监测到这个冲突，从而决绝启动，保证整个系统的强一致。
+这是因为：BunnyRedis是一个强一致系统，如果其他的bunny-redis含有头部两个记录的数据，而新启动的bunny-redis没有，那么bunny-redis会监测到这个冲突，从而拒绝启动，保证整个系统的强一致（算是一个warning）。
 
 那么如何解决这个问题？
 
-方法是，你必须手工修改BunnyRedis的meta data，让系统强一直。
+方法是，你必须手工修改BunnyRedis的meta data，让系统强一致。即你必须手工确认，确实丢失了一批数据。这个meta data，存储在Zookeeper中，你必须用Zookeeper的一个工具，cli_mt，来手工设置新的meta data。
 
 首先停止所有的正在运行的bunny-redis进程，如果不停止，那么正在运行的bunny-redis会和后面新启动的bunny-redis的数据不一致。
 
