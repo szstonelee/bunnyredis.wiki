@@ -80,7 +80,9 @@ zookeeper.connect=localhost:2181
 
 缺省是/tmp/kafka-logs，如果你希望Kafka写log到指定的盘和目录，请修改此值。
 
-NOTE: kafka目录里不允许有lost+found子目录，如果有，请删除之
+NOTE: 
+1. Kafka工作目录里不允许有lost+found子目录，如果有，请删除之
+2. Kafka工作目录不允许有多个Kafka进程共享用，即使用子目录分割也不行
 
 ### 2.5 Log Retention
 
@@ -92,13 +94,13 @@ NOTE: kafka目录里不允许有lost+found子目录，如果有，请删除之
 
 我们知道，BunnyRedis是依靠Kafka存储所有的log的，如果log丢失了，也就意味你的数据丢失了（当然，对于正在运行的机器没有任何影响）。如果新启动的机器，将不可能参加到cluster，因为所有的机器的数据不统一，新加入的机器不能获得所有的log，因此也就不能获得所有的数据。如果全部停止bunny-redis，再全部重启，新的机器可以加入，但是，所有的机器的数据都丢失了被删除log所对应的数据。
 
-所以，强烈建议你修改此值，使log.retention.bytes有效，并使log.retention.bytes接近你可用磁盘的最大容量，如下
+所以，强烈建议你修改此值，使log.retention.bytes有效，并使log.retention.hours无效（设置为-1）。建议log.retention.bytes接近你可用磁盘的最大容量，如下
 ```
-#log.retention.hours=168
+log.retention.hours=-1
 log.retention.bytes=<你Kafka存储硬盘的可用最大容量，注意：不是磁盘的最大容量>
 ```
 
-比如：Kafka log.dirs在一个专用磁盘，有1000G，那么log.retention.bytes可以设置为999G(999*2^30=1072668082176)，设置成990G可能更安全（因为我不知道Kafka的计算逻辑，而且Kafka检查磁盘容量是一个后台任务，根据log.retention.check.interval.ms这个参数定时检查）。另外，注意：很多磁盘的容量标签并不是真正可用值（比如：1G算1000000000，而不是2的30次方）
+比如：Kafka log.dirs在一个专用磁盘，有1000G，那么log.retention.bytes可以设置为999G(999*2^30=1072668082176)，设置成990G可能更安全（因为Kafka中，log.segment.bytes还需要用一定额外的容量。我不知道Kafka具体的计算逻辑，而且Kafka检查磁盘容量是一个后台任务，根据log.retention.check.interval.ms这个参数定时检查）。另外，注意：很多磁盘的容量标签并不是真正可用值（比如：1G算1000000000，而不是2的30次方）
 
 而log.segment.bytes参数，就用缺省值1G(1073741824)好了。
 
