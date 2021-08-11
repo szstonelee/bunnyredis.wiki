@@ -8,7 +8,7 @@ BunnyRedis is based on Redis and Kafka. It is Distributed-Redis with storage and
 
 BunnyRedis是在Redis的源码上改的(基于Redis 6.2.2版本)，并用到了Kafka，它为了实现下面几个目的：
 
-1. Distributed: 可以多机运行形成集群，这样，万一性能不够，可以scale-out，同时提高了HA -- High Availability
+1. Distributed: 可以多机运行形成集群，这样，万一性能不够，可以scale-out，同时提高了HA -- High Availability。而且，不像Redis Cluster或者Redis Replication，发生任何意外（只要有最后1台Kafka broker活着），它都不会丢失数据
 
 2. Storage: 支持磁盘存储，使得可用的dataset超越内存的限制，可以有超过内存十倍或百倍的数据
 
