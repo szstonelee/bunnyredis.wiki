@@ -17,6 +17,7 @@
 ** [[BunnyRedis consistency | BunnyRedis的一致性]]
 ** [[Architecture geo | 异地多活和多机房]]
 ** [[Architecture other db | 对接异构数据库]]
+** [[Architecture balance failover | 负载平衡和自动恢复]]
 * '''性能测试和对比'''
 ** [[One node benchmark | 单机环境下的性能测试]]
 ** [[Three nodes benchmark | 三机环境下的性能测试]]
