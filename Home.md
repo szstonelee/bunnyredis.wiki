@@ -6,7 +6,7 @@ BunnyRedis是什么？
 BunnyRedis is based on Redis and Kafka. It is Distributed-Redis with storage and consistency.
 ```
 
-BunnyRedis是在Redis的源码上改的(基于Redis 6.2.2版本)，并用到了Kafka，它为了实现下面几个目的：
+BunnyRedis（OpenSource, 免费无限制使用）是在Redis的源码上改的(基于Redis 6.2.2版本)，并用到了Kafka，它为了实现下面几个目的：
 
 1. Distributed: 可以多机运行形成集群，这样，万一性能不够，可以scale-out，同时提高了HA -- High Availability。而且，不像Redis Cluster或者Redis Replication，发生任何意外（只要有最后1台Kafka broker活着），它都不会丢失数据
 
@@ -22,7 +22,7 @@ BunnyRedis是在Redis的源码上改的(基于Redis 6.2.2版本)，并用到了K
 
 7. Multi-Pattern: 你可以用一台Linux机器就搭建整个系统；机器配置不需要很高配置，一般几个G内存和几十个G磁盘即可；也可以让一台机器作为Kafka后端，然后启动多个bunny-redis进程从而实现最简单的集群；最后，如果想达到最高的HA理想境界，可以搭建Kafka多机集群（含Zookeeper多机集群），即没有任何一个组件是单点故障（Single Point of Failure），让运维安心睡觉。同时，可以支持跨很大区域的异地多活和多机房
 
-8. Extensibility: 可以附加Envoy Proxy实现整个服务的自动故障监测和自动故障转移，即客户端的Auto Failover；可以再用Proxy实现分片（shard）集群，即多个BunnyRedis集群再形成一个更大的集群向外统一服务，从而拥有无限的读写能力；可以用Kubernete实现自动扩容或缩容
+8. Extensibility: 可以附加Envoy Proxy实现整个服务的自动故障监测和自动故障转移，即客户端的Auto Failover；可以再用Proxy实现分片（shard）集群，即多个BunnyRedis集群再形成一个更大的集群向外统一服务，从而拥有无限的读写能力；可以用Kubernete实现自动扩容或缩容；可以支持多机房和异地多活；可以对接其他异性系统（如MySQL、ElasticSearch等）
 
 根据你的需要，请访问下面的连接，或者点击右边的Wiki目录菜单
 
