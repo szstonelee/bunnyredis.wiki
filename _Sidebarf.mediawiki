@@ -1,5 +1,5 @@
 '''Contents'''
-* [[Home | BunnyRedis Wiki]]
+* [[Home | BunnyRedis是什么？]]
 * '''为什么开发BunnyRedis'''
 ** [[Why redis limited to mem | Redis数据受限内存且内存太贵]]
 ** [[Why redis persistency problem | Redis磁盘存储的问题]]
