@@ -245,3 +245,49 @@ debugevict reporthash
 ```
 
 注意：这个命令会对整个数据集进行全扫描，所以如果数据集很大的话（比如：几百G），可能需要秒级时间。所以建议只有系统不忙的时候进行这个操作。
+
+## 多机集群Kafka数据恢复一个节点的挽救方案
+
+如果多机集群下，Kafka系统都能正常运行，但突然有一个Kafka broker异常，怎么启动都不起来，可以尝试用Kafka broker同步（replication）的方式拯救这个Kafka broker。
+
+方法很简单：
+
+首先确保这个Kafka broker的配置文件正确（config/server.properties）。
+
+然后，在这个broker的存盘目录，即这个配置文件里的```log.dirs=```
+
+将这个目录下的所有文件彻底清除干净，比如```rf * -rf```
+
+重启启动这个Kafka broker。
+
+顺利的话，你将看到这个broker在同步，如果用
+```
+./bin/kafka-topics.sh --zookeeper localhost:2181 --describe --topic redisStreamWrite
+```
+开始时，isr是没有这个节点，等同步完成，将可以看到这个节点。
+
+NOTE: 同步时，对于新启动的bunny-redis节点可能会有影响，可能出现下面的错误信息
+```
+Kafka cluster(broker) have more than 1 nodes but topic redisStreamWrite replication factor = 1 is too low! 
+```
+但你用上面的工具查看时，可以发现replication factor并不是1。这个不是bug，只要耐心等待Kafka broker同步完成，即isr列表里出现了这个node，即说明Kafka broker同步完成，然后再次尝试启动bunny-redis进程，就会发现问题解决。
+
+## Kafka集群中所有节点都磁盘慢的一个挽救方案
+
+如果Kafka集群里所有节点都磁盘满（原因是你配置错误，请参考wiki文档里关于磁盘的配置参数）。
+
+这时，我们希望能挽救一批数据，可以尝试用下面的方法解决。
+
+在Kafka的工作数据目录（config/server.properties里的log.dirs=描述），进入这个目录，可以看到有一个子目录，叫redisStreamWrite-0。
+
+然后进入这个目录，ls可以看到很多文件，但它们有一个特殊的规律，就是：
+
+每个segment文件，都有三个后缀名，分别是：.log, .timeindex, .index（可能还有其他类型的文件，但不是我们的重点）
+
+然后对log文件进行排序，找到最小那个数字名字的log文件，并删除对应的这三个后缀名文件
+
+再尝试启动这个broker节点
+
+如果这个broker节点可以启动成功，那么再用上面"多机集群Kafka数据恢复一个节点的挽救方案"的那个操作方法，恢复其他节点。
+
+
