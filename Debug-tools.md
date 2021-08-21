@@ -16,6 +16,7 @@
 ```
 Kafka cluster(broker) have more than 1 nodes but topic redisStreamWrite replication factor = 1 is too low! Please reference the WIKI (check github.com/szstonelee/bunnyredis/wiki/Debug-tools) to increase the replication factor of redisStreamWrite.
 ```
+NOTE: 如果Kafka在做broker做完全同步（一般是整个broker重建），也可能出现这个错误，但你用上面的工具检查发现replication factor并不是1。这是正常的，请等待broker同步完成。具体可参考下面的【多机集群Kafka数据恢复一个节点的挽救方案】。
 
 这时，你需要做下面的操作才能让bunny-redis重新跑起来
 
