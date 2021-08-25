@@ -15,7 +15,7 @@
 ** [[BunnyRedis architecture | BunnyRedis架构总览]]
 ** [[Architecture bunnyredis cluster | 一、仅有bunny-redis是多个集群]]
 ** [[Architecture kafka broker cluster | 二、Kafka broker也是多个集群]]
-** [[Architecture zookeeper cluster | 三、Zookeeper最后也是多个集群]]
+** [[Architecture zookeeper cluster | 三、Zookeeper也是多个集群]]
 ** [[Architecture geo | 四、异地多活和多机房]]
 ** [[Architecture other db | 五、对接异构数据库]]
 ** [[Architecture balance failover | 六、负载平衡和自动恢复]]
