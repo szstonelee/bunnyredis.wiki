@@ -27,7 +27,7 @@
 ** [[How config kafka | 如何配置Kafka]]
 ** [[BunnyRedis startup | 如何启动bunny-redis]]
 ** [[Config bunnymem | 配置参数：bunnymem]]
-** [[Config rocksdb parent folder | 配置参数：rocksdb-parent-folder]]
+** [[Config rocksdb parent folder | 配置参数：RocksDB存盘目录]]
 ** [[Config ziplist | 配置参数：ziplist]]
 ** [[Hash storage | Hash的存盘策略]]
 ** [[Build from source | 源码编译]]
