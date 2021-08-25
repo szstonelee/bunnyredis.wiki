@@ -193,6 +193,8 @@ Kafka很庞大，我也无力对整个系统进行剖析，我只是做几个简
 
 4. Kafka这个共识（consensus），并不是通过Raft这种共识协议达成的，因此它还需要依赖Zookeeper这个底层来保证meta data的一致（Zookeeper内部的ZAB协议，类似Raft的基本原理，大道至同），这是个非常聪明的做法。因为Raft这种共识协议，并不高效（因为Raft做了两件事，即有Log，也有state machine，而且Raft必须依赖磁盘，而Kafka理论上可以不要磁盘）
 
+如果想详细了解这个不同，请参考我的另外一个文章，[分布式思考：少就是多，多就是少](https://zhuanlan.zhihu.com/p/402990609)
+
 ## BunnyRedis向Kafka学习
 
 不光BunnyRedis简单抽象为： Redis + Kafka
