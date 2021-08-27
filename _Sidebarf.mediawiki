@@ -40,6 +40,7 @@
 ** [[Create swap | 创建操作系统的盘交换]]
 ** [[Improve by pipeline transaction | 用Pipeline和Transaction提速]]
 * '''杂记'''
+** [[Related articles | 相关文章]]
 ** [[Debug tools | 相关调试工具]]
 ** [[How add 4 letter command to zookeeper | 启用4 letter command For ZK]]
 ** [[Install ycsb | 安装ycsb和相关说明]]
