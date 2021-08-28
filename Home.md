@@ -31,4 +31,4 @@ BunnyRedis（OpenSource, 免费无限制使用）是在Redis的源码上改的(�
 * [Performance: 性能测试和对比](https://github.com/szstonelee/bunnyredis/wiki/One-node-benchmark)
 * [Manual: 操作手册](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
 * [如何优化BunnyRedis的运行](https://github.com/szstonelee/bunnyredis/wiki/Prevent-oom)
-* [杂记：其他相关资料](https://github.com/szstonelee/bunnyredis/wiki/Debug-tools)
+* [杂记：其他相关资料](https://github.com/szstonelee/bunnyredis/wiki/Related-articles)
