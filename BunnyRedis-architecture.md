@@ -107,5 +107,5 @@ BunnyRedis可以灵活地组建不同模式的集群，最少一台机器即可�
 ## BunnyRedis支持的其他架构模式
 
 1. [异地多活和多机房](https://github.com/szstonelee/bunnyredis/wiki/Architecture-geo)
-2. [对接异构数据库]((https://github.com/szstonelee/bunnyredis/wiki/Architecture-other-db)
+2. [对接异构数据库](https://github.com/szstonelee/bunnyredis/wiki/Architecture-other-db)
 3. [负载平衡和自动恢复](https://github.com/szstonelee/bunnyredis/wiki/Architecture-balance-failover)
