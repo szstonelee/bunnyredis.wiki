@@ -273,7 +273,7 @@ Kafka cluster(broker) have more than 1 nodes but topic redisStreamWrite replicat
 ```
 但你用上面的工具查看时，可以发现replication factor并不是1。这个不是bug，只要耐心等待Kafka broker同步完成，即isr列表里出现了这个node，即说明Kafka broker同步完成，然后再次尝试启动bunny-redis进程，就会发现问题解决。
 
-## Kafka集群中所有节点都磁盘慢的一个挽救方案
+## Kafka集群中所有节点都磁盘满的一个挽救方案
 
 如果Kafka集群里所有节点都磁盘满（原因是你配置错误，请参考wiki文档里关于磁盘的配置参数）。
 
