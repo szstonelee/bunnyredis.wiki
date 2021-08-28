@@ -28,6 +28,7 @@ BunnyRedis（OpenSource, 免费无限制使用）是在Redis的源码上改的(�
 
 * [Why BunnyRedis: 为什么要开发BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Why-redis-limited-to-mem)
 * [Quick Start: 快速下载和运行BunnyRedis](https://github.com/szstonelee/bunnyredis/wiki/Quick-start)
+* [Architecture: BunnyRedis支持的多种架构（六种）](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-architecture)
 * [Performance: 性能测试和对比](https://github.com/szstonelee/bunnyredis/wiki/One-node-benchmark)
 * [Manual: 操作手册](https://github.com/szstonelee/bunnyredis/wiki/How-config-kafka)
 * [如何优化BunnyRedis的运行](https://github.com/szstonelee/bunnyredis/wiki/Prevent-oom)
