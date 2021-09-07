@@ -206,3 +206,5 @@ Kafka很庞大，我也无力对整个系统进行剖析，我只是做几个简
 2. [BunnyRedis的一致性](https://github.com/szstonelee/bunnyredis/wiki/BunnyRedis-consistency)
 
 3. [BunnyRedis是什么](https://github.com/szstonelee/bunnyredis/wiki/Home)
+
+4. [从Raft角度看Half Master/Master(两层解耦)](https://zhuanlan.zhihu.com/p/407603154)
