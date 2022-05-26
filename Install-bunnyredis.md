@@ -50,7 +50,7 @@ wget https://github.com/szstonelee/bunnyredis/raw/master/download/static-bunny-r
 
 如果GitHub太慢，可以尝试用一个GitHub镜像站点，地址如下
 ```
-wget https://hub.fastgit.org/szstonelee/bunnyredis/raw/master/download/static-bunny-redis.tar.gz
+wget https://hub.fastgit.xyz/szstonelee/bunnyredis/raw/master/download/static-bunny-redis.tar.gz
 ```
 
 当用上面的方式下载成功后，解压请用
@@ -69,7 +69,7 @@ wget https://gihub.com/szstonelee/bunnyredis/raw/master/download/shared-bunny-re
 
 或用镜像站点
 ```
-wget https://hub.fastgit.org/szstonelee/bunnyredis/raw/master/download/shared-bunny-redis.tar.gz
+wget https://hub.fastgit.xyz/szstonelee/bunnyredis/raw/master/download/shared-bunny-redis.tar.gz
 ```
 
 解压
@@ -93,7 +93,7 @@ ls bunny-redis
 
 上面源文件的下载可以用GitHub镜像站点
 ```
-git clone https://hub.fastgit.org/szstonelee/bunnyredis.git
+git clone https://hub.fastgit.xyz/szstonelee/bunnyredis.git
 ```
 
 源码编译需要很复杂的开发环境，[这里是在CentOS下编译的帮助](https://github.com/szstonelee/bunnyredis/wiki/Build-from-source)

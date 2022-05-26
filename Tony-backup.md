@@ -219,7 +219,7 @@ find /usr -name libuuid.a
 # lz4
 
 ```
-git clone https://hub.fastgit.org/lz4/lz4.git
+git clone https://hub.fastgit.xyz/lz4/lz4.git
 cd lz4
 make
 make install
@@ -235,7 +235,7 @@ apt install libtool -y
 ```
 
 ```
-git clone https://hub.fastgit.org/akheron/jansson.git
+git clone https://hub.fastgit.xyz/akheron/jansson.git
 cd jansson
 autoreconf -i
 ./configure
@@ -247,7 +247,7 @@ find /usr -name libjansson.a
 # CPPUNit
 
 ```
-git clone https://hub.fastgit.org/hvoigt/cppunit.git
+git clone https://hub.fastgit.xyz/hvoigt/cppunit.git
 cd cppunit
 autoreconf -if
 ./configure
@@ -266,7 +266,7 @@ apt install maven -y
 
 NOTE: autoreconf -if will report an error with CPPUNIT(cppunit.m4 not available anymore) 
 ```
-git clone https://hub.fastgit.org/apache/zookeeper.git
+git clone https://hub.fastgit.xyz/apache/zookeeper.git
 cd zookeeper
 # NOTE: CentOS does not need exports
 export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
@@ -301,7 +301,7 @@ make
 make install
 ```
 
-ref: https://hub.fastgit.org/apache/zookeeper/tree/master/zookeeper-client/zookeeper-client-c
+ref: https://hub.fastgit.xyz/apache/zookeeper/tree/master/zookeeper-client/zookeeper-client-c
 
 # Cyrus-Sasl (sasl2)
 ```
@@ -324,12 +324,12 @@ Please use /usr/local/lib/libsasl2.a
 
 Ref: 
 https://www.cyrusimap.org/sasl/sasl/installation.html#installation-quick
-https://hub.fastgit.org/cyrusimap/cyrus-sasl/tree/master/doc/legacy
+https://hub.fastgit.xyz/cyrusimap/cyrus-sasl/tree/master/doc/legacy
 
 # Librdkafka
 
 ```
-git clone -b v1.7.0 https://hub.fastgit.org/edenhill/librdkafka.git
+git clone -b v1.7.0 https://hub.fastgit.xyz/edenhill/librdkafka.git
 cd librdkafka
 ./configure --enable-static
 make
@@ -396,14 +396,14 @@ gcc test.c /usr/local/lib/librdkafka-static.a  -lpthread  -lm -ldl  -lz /usr/loc
 ```
 
 ref:
-https://hub.fastgit.org/edenhill/librdkafka
+https://hub.fastgit.xyz/edenhill/librdkafka
 
 # gflags
 
 NOTE: gflags is for RocksDB
 
 ```
-git clone https://hub.fastgit.org/gflags/gflags.git
+git clone https://hub.fastgit.xyz/gflags/gflags.git
 cd gflags
 git checkout v2.0
 ./configure
@@ -415,7 +415,7 @@ find /usr -name libgflags.a
 # RocksDB
 
 ```
-git clone -b v6.20.3 https://hub.fastgit.org/facebook/rocksdb.git
+git clone -b v6.20.3 https://hub.fastgit.xyz/facebook/rocksdb.git
 cd rocksdb
 make static_lib -j2
 make install
@@ -424,13 +424,13 @@ find /usr -name librocksdb.a
 
 
 Ref:
-https://hub.fastgit.org/facebook/rocksdb/blob/master/INSTALL.md
+https://hub.fastgit.xyz/facebook/rocksdb/blob/master/INSTALL.md
 
 # other
 
 ## openSSL
 
-ref: https://hub.fastgit.org/openssl/openssl
+ref: https://hub.fastgit.xyz/openssl/openssl
 
 # last
 

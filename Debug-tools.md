@@ -86,7 +86,7 @@ cli_mt是编译Zookeeper C Client后得到的一个工具，请参考：
 
 以及
 
-[官方帮助](https://hub.fastgit.org/apache/zookeeper/tree/master/zookeeper-client/zookeeper-client-c)
+[官方帮助](https://hub.fastgit.xyz/apache/zookeeper/tree/master/zookeeper-client/zookeeper-client-c)
 
 use cli_mt, then
 ```

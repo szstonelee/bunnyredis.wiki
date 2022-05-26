@@ -111,7 +111,7 @@ sz.producer.compression.type=lz4
 
 1. 下载Kafka 2.7版本的源码
 ```
-git clone -b 2.7 https://hub.fastgit.org/apache/kafka.git
+git clone -b 2.7 https://hub.fastgit.xyz/apache/kafka.git
 cd kafka
 ```
 
@@ -138,7 +138,7 @@ find . -name DefaultReplicationPolicy.java
 ```
 
 3. 编译
-参考https://hub.fastgit.org/apache/kafka，具体如下
+参考https://hub.fastgit.xyz/apache/kafka，具体如下
 ```
 ./gradlew jar
 ```

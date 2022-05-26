@@ -2,7 +2,7 @@
 
 如果从源码编译，需要下面的库支持
 
-下面的连接用了GitHub的镜像站点hub.fastgit.org，你也可以用真正的源github.com
+下面的连接用了GitHub的镜像站点hub.fastgit.xyz，你也可以用真正的源github.com
 
 # OS
 
@@ -75,7 +75,7 @@ find /usr -name libuuid.so
 # lz4
 
 ```
-git clone https://hub.fastgit.org/lz4/lz4.git
+git clone https://hub.fastgit.xyz/lz4/lz4.git
 cd lz4
 make
 make install
@@ -86,7 +86,7 @@ find /usr -name liblz4.so
 # JANSSON
 
 ```
-git clone https://hub.fastgit.org/akheron/jansson.git
+git clone https://hub.fastgit.xyz/akheron/jansson.git
 cd jansson
 git checkout 2.10
 autoreconf -i
@@ -100,7 +100,7 @@ find /usr -name libjansson.so
 # CPPUnit
 
 ```
-git clone https://hub.fastgit.org/hvoigt/cppunit.git
+git clone https://hub.fastgit.xyz/hvoigt/cppunit.git
 cd cppunit
 autoreconf -if
 ./configure
@@ -112,7 +112,7 @@ find /usr -name cppunit.m4
 # Zookeeper C library
 
 ```
-git clone https://hub.fastgit.org/apache/zookeeper.git
+git clone https://hub.fastgit.xyz/apache/zookeeper.git
 cd zookeeper
 mvn clean package -DskipTests
 cd zookeeper-client
@@ -129,7 +129,7 @@ find /usr -name libzookeeper_mt.so
 # Librdkafka
 
 ```
-git clone -b v1.7.0 https://hub.fastgit.org/edenhill/librdkafka.git
+git clone -b v1.7.0 https://hub.fastgit.xyz/edenhill/librdkafka.git
 cd librdkafka
 ./configure --enable-static
 make
@@ -141,7 +141,7 @@ find /usr -name librdkafka.so
 # gflags
 
 ```
-git clone https://hub.fastgit.org/gflags/gflags.git
+git clone https://hub.fastgit.xyz/gflags/gflags.git
 cd gflags
 git checkout v2.0
 ./configure
@@ -154,7 +154,7 @@ find /usr -name libgflags.so
 # RocksDB
 
 ```
-git clone -b v6.20.3 https://hub.fastgit.org/facebook/rocksdb.git
+git clone -b v6.20.3 https://hub.fastgit.xyz/facebook/rocksdb.git
 cd rocksdb
 make static_lib -j2
 make install
@@ -164,7 +164,7 @@ find /usr -name librocksdb.a
 # BunnyRedis
 
 ```
-git clone https://hub.fastgit.org/szstonelee/bunnyredis.git
+git clone https://hub.fastgit.xyz/szstonelee/bunnyredis.git
 export LD_LIBRARY_PATH=/usr/local/lib
 cd bunnyredis
 cd src
